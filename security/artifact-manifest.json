@@ -60,12 +60,26 @@
         },
         "remaining_risks": [
           "No public PyPI attestation or signature to independently verify build provenance.",
-          "SBOM advisory coverage is partial and native behavior was not evaluated."
+          "SBOM advisory coverage is partial; successful lint does not establish general native behavior."
         ]
       },
       "approval": {
         "download": "APPROVED AND COMPLETED ON CODEX CLOUD",
-        "installation_and_execution": "PENDING OWNER APPROVAL"
+        "installation_and_execution": "APPROVED AND COMPLETED ON CODEX CLOUD"
+      },
+      "installation_and_execution": {
+        "date": "2026-12-01",
+        "result": "PASS",
+        "source": "Verified local wheel in staging outside Git checkout",
+        "method": "Platform pip targeting a separate unprivileged venv with --no-index --no-deps --require-hashes",
+        "installed_distributions": [
+          "ruff==0.17.6"
+        ],
+        "installed_binary_sha256": "8fb6a01bcc4c3e610aeb445642d4dbd928889bb0aee66aad50bbf9606414757d",
+        "version_output": "ruff 0.17.6",
+        "lint_command": "ruff check .",
+        "lint_exit_code": 0,
+        "lint_result": "All checks passed!"
       }
     }
   ]

@@ -1,6 +1,6 @@
 # Thẩm định dependency M0
 
-**Ruff Linux · Nguồn, byte thực và cấu trúc wheel PASS · Chờ duyệt cài và chạy.** Kiểm tra ngày 2026-12-01 dùng PyPI, GitHub Advisory Database và kiểm tra tĩnh wheel đã tải trong cloud. Foundation và unit test dùng thư viện chuẩn. Ruff chỉ phục vụ lint M0. [Lock](../../requirements-dev.lock) chỉ khóa Ruff cho CPython 3.12 trên Linux x86_64 với glibc từ 2.17. Pytest và artifact Windows vẫn là ứng viên hoãn. [Manifest xác minh](../../security/artifact-manifest.json)
+**Ruff Linux · Nguồn, byte thực, kiểm tra tĩnh, cài offline và lint PASS.** Kiểm tra ngày 2026-12-01 dùng PyPI, GitHub Advisory Database và wheel đã duyệt trên Codex Cloud. Foundation và unit test dùng thư viện chuẩn. Ruff chỉ phục vụ lint M0. [Lock](../../requirements-dev.lock) chỉ khóa Ruff cho CPython 3.12 trên Linux x86_64 với glibc từ 2.17. Pytest và artifact Windows vẫn là ứng viên hoãn. [Manifest xác minh](../../security/artifact-manifest.json)
 
 ## Gói đề xuất
 
@@ -60,5 +60,11 @@ Tìm kiếm từng package tên chính xác trên GitHub Advisory Database khôn
 ## Phạm vi phê duyệt
 
 1. **Duyệt tải — đã hoàn tất.** Một wheel Ruff 0.17.6 Linux x86_64 đã được tải vào staging ngoài checkout và xác minh theo phạm vi trên.
-2. **Duyệt cài và chạy — đang chờ.** Khi được duyệt, kiểm tra lại SHA-256 rồi cài offline vào venv quyền thường với `--no-index --find-links /workspace/scratch/lfa-m0-wheelhouse --only-binary=:all: --require-hashes --no-deps -r requirements-dev.lock`. Đối chiếu hash của binary đã cài với manifest trước khi gọi đúng đường dẫn binary trong venv với `check .`. Cài đặt và lint chưa chạy.
+2. **Duyệt cài và chạy — đã hoàn tất trên cloud.** Chủ sở hữu chấp nhận rủi ro còn lại cho đúng wheel đã xác minh. Phê duyệt giới hạn trong Codex Cloud.
 3. **Phạm vi hoãn.** Các gói Pytest và artifact Windows chưa thuộc yêu cầu duyệt hiện tại. Unit test tiếp tục chạy bằng `unittest`. Windows dùng quy trình phê duyệt và xác minh riêng khi đến mốc tương ứng. [Kế hoạch Windows](../INSTALL_WINDOWS.md)
+
+## Cài và chạy trên Codex Cloud
+
+- **PASS — cài offline.** Kiểm tra lại 10.645.279 byte và SHA-256 của wheel ngay trước khi cài. Tạo venv dev quyền thường, ngoài checkout tại `/workspace/scratch/lfa-m0-ruff-venv`. Pip có sẵn trên cloud được dùng với `--python` để cài vào venv, cùng `--no-index --no-deps --require-hashes --only-binary=:all:` và nguồn staging local. Kiểm tra metadata trong venv thấy đúng một distribution là Ruff 0.17.6.
+- **PASS — binary sau cài.** SHA-256 `8fb6a01bcc4c3e610aeb445642d4dbd928889bb0aee66aad50bbf9606414757d` khớp cả mục ELF trong wheel lẫn manifest. Gọi trực tiếp binary trong venv để xác nhận `ruff 0.17.6` và chạy `check .`. Ruff báo `All checks passed!` với mã thoát 0. Không cần sửa mã.
+- **Giới hạn.** Chữ ký, provenance và toàn bộ đồ thị advisory native vẫn **NOT VERIFIED**. Kết quả thực thi chỉ ghi nhận lần chạy lint đã duyệt trên cloud.

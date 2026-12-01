@@ -7,3 +7,4 @@
 - Thêm unit tests chạy được bằng unittest và mock engine chỉ dùng trong kiểm thử.
 - Ghi đánh giá tương thích Python và danh mục wheel phát triển kèm hash kỳ vọng. Việc tải, cài và thực thi đang chờ duyệt.
 - Giữ `unittest` cho M0 và thu hẹp lock phát triển còn Ruff Linux x86_64. Hoãn Pytest và các phụ thuộc của nó đến khi có nhu cầu cụ thể.
+- Xác minh wheel Ruff 0.17.6, cài offline vào venv dev và đối chiếu binary đã cài trước khi chạy. Lint, 15 unittest và hai smoke test cấu hình đạt trên Codex Cloud.

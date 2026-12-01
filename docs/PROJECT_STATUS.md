@@ -1,30 +1,26 @@
 # Project status
 
-**M0 Foundation · CLOUD · V0.1.0 đang phát triển · PARTIAL · Installation Approval Gate**
+**M0 Foundation · CLOUD · V0.1.0 đang phát triển · Kiểm tra kỹ thuật PASS · Chờ nghiệm thu**
+
+## Definition of Done M0
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| Package nguồn | **PASS**. Sáu module Python parse được, entry point chạy từ `src/` và không khai báo runtime dependency. |
+| Config và loopback | **PASS**. URL cố định ở `127.0.0.1`, cấu hình port/log level được xác thực. M0 chưa có HTTP listener hoặc adapter thật. |
+| Logging | **PASS**. Console ghi sự kiện cố định, không lặp giá trị cấu hình sai và không sửa root logger. |
+| Engine interface và mock | **PASS**. Interface độc lập transport. Mock chỉ nằm trong test và có ca kiểm tra job, hủy, timeout, cleanup. |
+| Unit và smoke tests | **PASS**. 15 unittest, 0 lỗi, 0 skip tại CPython 3.12.14 trên Debian 13 x86_64. Smoke cho cấu hình hợp lệ và sai lần lượt trả 0 và 2. |
+| Ruff và lock | **PASS**. Wheel Linux Ruff 0.17.6 khớp size/SHA-256 trước cài, cài offline theo lock và xác minh binary sau cài. `ruff check .` trả 0. Không cần sửa mã nguồn. |
+| Git, tài liệu và secret scan | **PASS** trong phạm vi M0. Review diff, mode tệp, Git exclusions và sáu nhóm mẫu credential. Wheel và venv ngoài checkout Git. [Hồ sơ bảo mật](security/DEPENDENCY_AUDIT.md) · [Manifest](../security/artifact-manifest.json) |
+| Giới hạn | Chữ ký, provenance, toàn bộ đồ thị advisory native, Windows, ComfyUI và GPU **NOT VERIFIED**. Build/cài package sản phẩm, CI, Pytest và secret scan chuyên dụng **NOT RUN**. |
+| Nghiệm thu/merge | **BLOCKED** cho PR M0 vào `main` trong khi S0 chưa vào `main`. Nhánh M0 sẵn sàng để chủ sở hữu review. |
 
 ## GitHub ngày 2026-12-01
 
-| Ref hoặc commit | Quan sát |
-| --- | --- |
-| `main` | `75d17af31ce6eccfb837276429ad09438dfbcf5f`. Trùng HEAD mặc định từ GitHub và kết quả fetch. S0 chưa vào main. |
-| `docs/s0-cloud-security` | `e41c9d137fd1b1d6c0ecf2d89778417c797ab24f`, con trực tiếp của `75d17af`. |
-| `feat/m0-foundation` trước lượt xác minh wheel | `270214a`, nối tiếp `3ad48cd`, là con trực tiếp của `e41c9d1`. Hồ sơ xác minh wheel được cập nhật trên nhánh M0. |
+- `main` ở `75d17af`, chỉ có README. `docs/s0-cloud-security` ở `e41c9d1`; xác minh S0 chưa vào `main`.
+- `feat/m0-foundation` bắt đầu lượt xác minh ở `a520747`. Kết quả cài đặt, lint và hồ sơ nghiệm thu được cập nhật trên nhánh này. GitHub CLI GraphQL trả `Forbidden`.
+- Trên điện thoại, mở hoặc dùng lại PR có base `main`, compare `docs/s0-cloud-security`, review và tự merge S0. Nếu có tùy chọn, **Create a merge commit** giữ ancestry S0. [Mở PR S0 thủ công](https://github.com/hoangbacay/local-fashion-ai/compare/main...docs/s0-cloud-security?expand=1)
+- Review riêng M0 qua diff từ nhánh S0. Sau khi S0 merge, xác minh lại base và danh sách file trước khi tạo PR M0 vào `main`. Nếu S0 squash/rebase, đối chiếu nội dung S0 trên `main` rồi tạo nhánh mới từ `main` để cherry-pick riêng các commit M0. [Diff M0 từ S0](https://github.com/hoangbacay/local-fashion-ai/compare/docs/s0-cloud-security...feat/m0-foundation)
 
-GitHub CLI GraphQL trả `Forbidden`. [Mở PR S0 thủ công](https://github.com/hoangbacay/local-fashion-ai/compare/main...docs/s0-cloud-security?expand=1). Trên điện thoại, chọn base `main` và compare `docs/s0-cloud-security`, xem **Files changed** gồm 12 tệp, chọn **Create pull request**, rồi review và tự merge khi đạt. Nếu GitHub cho chọn, **Create a merge commit** giữ ancestry của S0 và đơn giản hóa PR M0. Giữ nhánh S0 trong lúc đối chiếu M0.
-
-Sau khi chủ sở hữu merge S0, kiểm tra lại ref bằng Git. Nếu `e41c9d1` là ancestor của `origin/main`, kiểm tra danh sách commit và diff ba chấm `origin/main...feat/m0-foundation` trước khi mở PR M0. Nếu GitHub squash/rebase, trước hết xác minh nội dung S0 đã vào `main`, sau đó tạo nhánh review mới từ `origin/main` và cherry-pick riêng commit M0 từ dải `e41c9d1..feat/m0-foundation` theo thứ tự. Chỉ dùng nhánh hiện tại trực tiếp cho PR vào main khi diff đã loại đúng phạm vi S0. [Diff M0 từ S0](https://github.com/hoangbacay/local-fashion-ai/compare/docs/s0-cloud-security...feat/m0-foundation)
-
-## Kết quả
-
-| Hạng mục | Kết quả |
-| --- | --- |
-| Diff S0 | **PASS**. 12 tệp UTF-8 thường, mode 100644 và 233 dòng thêm. Diff sạch whitespace, chỉ có tài liệu và .gitignore. Rà soát 6 nhóm mẫu credential không thấy khớp. Secret scan đầy đủ **NOT RUN**. |
-| Foundation trên cloud | **PASS** 15 unit tests với unittest trên Debian 13 x86_64, Python 3.12.14. Smoke lệnh cấu hình trả 0 với input hợp lệ và 2 với input sai, log sự kiện cố định. |
-| Toolchain | Ruff chưa cài và chưa chạy, chờ phê duyệt. Unit tests tiếp tục dùng unittest. Pytest được hoãn. Build/install package và CI **NOT RUN**. |
-| Artifact M0 | **PASS** cho đúng một wheel Ruff Linux. Nguồn, kích thước và SHA-256 thực, ZIP/RECORD, metadata, LICENSE và nội dung tĩnh đều đã đối chiếu. Wheel nằm ngoài checkout Git. [Manifest](../security/artifact-manifest.json) |
-| Provenance và advisory | PyPI ghi Trusted Publishing và `yanked=false`. Không thấy advisory áp dụng trong tra cứu Ruff và 27 tên crate đã chọn. Attestation, chữ ký, toàn bộ đồ thị native và hành vi của binary **NOT VERIFIED**. [Hồ sơ dependency](security/DEPENDENCY_AUDIT.md) |
-| Python/AI/phần cứng | [Đánh giá compatibility](PYTHON_COMPATIBILITY.md). Windows 11, ComfyUI runtime, inference và GTX 1660 SUPER **NOT VERIFIED**. |
-
-## Installation Approval Gate
-
-Phê duyệt tải **Ruff 0.17.6** Linux x86_64 đã được thực hiện và kiểm tra. Chờ chủ sở hữu duyệt riêng cài offline wheel đã xác minh vào venv quyền thường trên Codex Cloud và chạy lint bằng đúng binary đã đối chiếu. Windows, Pytest, runtime sản phẩm và M1 nằm ngoài cổng này. [Hồ sơ artifact và phạm vi phê duyệt](security/DEPENDENCY_AUDIT.md)
+Dừng tại checkpoint nghiệm thu M0. M1 chưa bắt đầu.
