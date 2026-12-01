@@ -1,12 +1,20 @@
 # Project status
 
-**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED**
+**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 PARTIAL**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
 - **M1B BLOCKED.** Workflow DRAFT chỉ trong tài liệu. Metadata checkpoint Base do chủ sở hữu cung cấp, nguồn model ngoài allowlist cloud. Artifact, engine thật, Windows và GPU **NOT VERIFIED**. Chưa tải model hoặc runtime. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
+
+## Checkpoint M2 độc lập
+
+- Xác minh M1A trên remote main tại `35c4926` trước khi mở nhánh `feat/m2-backend`.
+- Controller đã có config, preset và seed có kiểu, giới hạn payload/capacity, sở hữu job, theo dõi, hủy, dọn tài nguyên và đối chiếu submit không chắc chắn. Interface imaging tách riêng decode, chuẩn hóa mask và kiểm tra đầu ra. Test doubles chỉ có trong unit tests.
+- **PASS** 42 unittest gồm 7 ca controller, 20 ca adapter và 15 ca Foundation. Ruff và hai smoke test đạt.
+- **BLOCKED** cho decoder/compositing thật. Chờ duyệt tải một wheel Pillow, sau đó xác minh trước khi xin duyệt cài/chạy. [Hồ sơ dependency](IMAGING_DEPENDENCY.md)
+- M2 là checkpoint code độc lập trên nhánh phát triển, chưa đủ điều kiện tích hợp vào main. M1B vẫn chặn phát hành.
 
 ## Definition of Done M0
 
