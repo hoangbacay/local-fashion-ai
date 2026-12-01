@@ -1,0 +1,50 @@
+# Runtime data and external components
+/models/
+/inputs/
+/outputs/
+/logs/
+/temp/
+/wheelhouse/
+/.security/
+/ComfyUI/
+/comfyui/
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+
+# Model weights and downloaded executables
+*.safetensors
+*.ckpt
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.exe
+*.msi
+*.whl
+
+# Python environments, caches and build outputs
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# OS metadata
+.DS_Store
+Thumbs.db

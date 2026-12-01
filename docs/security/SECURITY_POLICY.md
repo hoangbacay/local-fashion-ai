@@ -1,0 +1,11 @@
+# Chính sách bảo mật dự án
+
+- Tiến trình local chạy với quyền thường. Gradio và ComfyUI bind loopback, không share, không public tunnel. Xác minh chính sách telemetry theo phiên bản và kiểm tra offline ở M7.
+- Dùng nguồn chính thức và phiên bản đã khóa. Giữ TLS verification, kiểm tra hash/chữ ký khi có. Không chạy script tải trực tiếp, installer không rõ nguồn, custom nodes hoặc model pickle.
+- Giữ ảnh, log riêng tư và secret ngoài Git/CI. Chỉ dùng quyền GitHub của nền tảng trong repo được cấp. Kiểm tra staged files và lịch sử trước phát hành. Không gửi credential hoặc ảnh qua issue, PR hay chat.
+- Xin duyệt trước khi cài/đổi dependency, tải model/binary, chạy mã ngoài lần đầu, mở mạng, dùng tài nguyên trả phí, đổi kiến trúc lớn, quyền hoặc visibility, merge và release. Việc tải, cài/chạy và kiểm thử GPU trên PC phải được duyệt theo các cổng riêng.
+- Không thay thiết lập Windows, Defender, Firewall, SmartScreen, UAC, driver hoặc cấp quyền quản trị để chạy app. Xem [kế hoạch Windows](../INSTALL_WINDOWS.md).
+
+## Xử lý sự cố và báo cáo
+
+Khi gặp checksum sai, chữ ký lỗi, secret bị lộ, artifact đáng ngờ, truy cập bất ngờ hoặc lỗ hổng nghiêm trọng, dừng thao tác liên quan, giữ bằng chứng trong phạm vi được phép và báo riêng cho chủ sở hữu. Báo revision, thành phần, triệu chứng, phạm vi và đề xuất xử lý đã lược bỏ dữ liệu nhạy cảm. Không chạy lại artifact, khôi phục file cách ly hoặc tự xóa bằng chứng. Nếu secret từng được commit, dừng phát hành và phối hợp thu hồi/đổi secret trước khi xử lý lịch sử. Chờ quyết định của chủ sở hữu để tiếp tục công việc liên quan.
