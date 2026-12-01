@@ -6,3 +6,4 @@
 - Thêm logging console với sự kiện cố định và engine interface độc lập transport.
 - Thêm unit tests chạy được bằng unittest và mock engine chỉ dùng trong kiểm thử.
 - Ghi đánh giá tương thích Python và danh mục wheel phát triển kèm hash kỳ vọng. Việc tải, cài và thực thi đang chờ duyệt.
+- Giữ `unittest` cho M0 và thu hẹp lock phát triển còn Ruff Linux x86_64. Hoãn Pytest và các phụ thuộc của nó đến khi có nhu cầu cụ thể.

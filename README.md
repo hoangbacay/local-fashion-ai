@@ -14,5 +14,5 @@ Lệnh đầu chỉ kiểm tra cấu hình và trả mã 0 khi hợp lệ hoặc
 `LFA_ENGINE_PORT` mặc định là `8188` và chỉ thay đổi port của `127.0.0.1`.
 `LFA_LOG_LEVEL` mặc định là `INFO` và nhận `DEBUG`, `INFO`, `WARNING`, `ERROR` hoặc `CRITICAL`.
 
-Khi toolchain dự án được duyệt và cài đặt, chạy `python -m pytest` và `python -m ruff check .`.
+M0 dùng `unittest` cho bộ test hiện tại. Sau khi Ruff được phê duyệt, xác minh và cài, chạy `python -m ruff check .`.
 Xem [tình trạng milestone](docs/PROJECT_STATUS.md) và [đánh giá tương thích Python](docs/PYTHON_COMPATIBILITY.md).
