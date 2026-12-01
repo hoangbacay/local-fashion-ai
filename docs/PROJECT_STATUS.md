@@ -1,6 +1,12 @@
 # Project status
 
-**M0 Foundation · CLOUD · V0.1.0 đang phát triển · Kiểm tra kỹ thuật PASS · Chủ sở hữu duyệt có điều kiện theo V3.2**
+**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED**
+
+- **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
+- **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
+- **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
+- **M1B BLOCKED.** Workflow DRAFT chỉ trong tài liệu. Metadata checkpoint Base do chủ sở hữu cung cấp, nguồn model ngoài allowlist cloud. Artifact, engine thật, Windows và GPU **NOT VERIFIED**. Chưa tải model hoặc runtime. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
+- **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
 ## Definition of Done M0
 
@@ -19,6 +25,5 @@
 ## GitHub ngày 2026-12-01
 
 - Chủ sở hữu duyệt V3.2 cho repository Public. GitHub công khai hiển thị không có ruleset áp dụng hoặc legacy branch protection trên main.
-- S0 đã tích hợp fast-forward từ `75d17af` đến `e41c9d1`. Đã xác minh lại ref remote main sau push. Dùng fast-forward thông thường cho M0 sau rà soát các tree sẽ công bố.
-- Kiểm tra lại `unittest`, Ruff đã xác minh hash và hai smoke test trước khi tích hợp. Kết quả 15 PASS, 0 FAIL, 0 SKIP, lint và smoke PASS.
-- Chỉ bắt đầu M1 sau khi remote main chứa M0. Các cổng phê duyệt mới về artifact, chi phí, quyền và triển khai PC vẫn có hiệu lực.
+- S0 đã tích hợp fast-forward từ `75d17af` đến `e41c9d1`. M0 đã tích hợp fast-forward từ `e41c9d1` đến `8dea917` sau rà soát 62 blob văn bản qua sáu nhóm mẫu credential. Đã xác minh riêng commit remote main sau mỗi push.
+- Kiểm tra lại `unittest`, Ruff đã xác minh hash và hai smoke test trước khi tích hợp. Kết quả M0 là 15 PASS, 0 FAIL, 0 SKIP, lint và smoke PASS. Sau đó mới mở nhánh M1.

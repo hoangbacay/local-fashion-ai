@@ -1,6 +1,7 @@
 # Chính sách bảo mật dự án
 
 - Tiến trình local chạy với quyền thường. Gradio và ComfyUI bind loopback, không share, không public tunnel. Xác minh chính sách telemetry theo phiên bản và kiểm tra offline ở M7.
+- Theo V3.3, workflow DRAFT chỉ có trong tài liệu hoặc test. Production từ chối gửi job trước khi có workflow và checkpoint đã xác minh. M1B vẫn chặn phát hành và triển khai PC.
 - Dùng nguồn chính thức và phiên bản đã khóa. Giữ TLS verification, kiểm tra hash/chữ ký khi có. Không chạy script tải trực tiếp, installer không rõ nguồn, custom nodes hoặc model pickle.
 - Repository Public đã được duyệt. Giữ ảnh, log riêng tư, secret, wheel, binary, model và venv ngoài Git/CI. Kiểm tra diff, tệp staged và phạm vi lịch sử liên quan trước mọi push. Chỉ dùng quyền GitHub đã cấp và tuân thủ quy tắc nhánh, PR và review bắt buộc khi tích hợp.
 - Xin duyệt trước khi tải artifact mới, cài/đổi dependency, chạy mã ngoài lần đầu, mở mạng, dùng tài nguyên trả phí, đổi kiến trúc lớn, quyền hoặc visibility và phát hành. Việc tải, cài/chạy và kiểm thử GPU trên PC phải được duyệt theo các cổng riêng.

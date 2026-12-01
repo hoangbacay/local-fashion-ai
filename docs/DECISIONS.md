@@ -4,7 +4,9 @@
 | --- | --- |
 | Cloud-first, local-first | Đã xác định. S0–M6 làm trên cloud, M7 mới xác minh trực tiếp Windows/GPU khi được duyệt. |
 | GitHub Public và tự động hóa V3.2 | Chủ sở hữu chấp thuận giữ Public. Tự động commit, push và tích hợp có điều kiện sau test, rà soát bảo mật/diff và theo quy tắc nhánh. Kiểm chứng remote main trước khi bắt đầu mốc kế tiếp. Quyền này không thay đổi các cổng duyệt artifact, chi phí, PC và phát hành. |
+| Checkpoint V3.3 | Tích hợp M1A khi contract, kiểm thử và rà soát bảo mật đạt. M1B giữ cổng model, workflow và runtime. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main. SD 1.5 Base chỉ là phương án dự phòng chưa duyệt. |
 | MVP text-based inpainting | Đã xác định. Một adapter ComfyUI dùng native nodes. Mock chỉ dùng trong test. |
+| Contract M1 | Pin source ComfyUI v0.47.0 cho adapter HTTP loopback. Graph cố định với hai PNG tạm và mask đỏ. Chỉ gửi checkpoint safetensors do operator duyệt. Workflow DRAFT và chưa có artifact model xác minh. [Contract](COMFYUI_CONTRACT.md) · [Model](MODEL_VERIFICATION.md) |
 | CPython 3.12 cho Foundation cloud | Dùng 3.12.14 có sẵn để kiểm thử mã nguồn trên Linux với dữ liệu tổng hợp. M0 dùng thư viện chuẩn. |
 | CPython 3.14 x64 bản có GIL cho ứng dụng Windows | Ưu tiên tạm thời vì lịch cập nhật binary chính thức và metadata Windows của Gradio, Pillow và các wheel native chính. Chốt sau khi khóa dependency và kiểm thử trên Windows. Môi trường Python của ComfyUI theo revision engine đã thẩm định. [Bằng chứng tương thích](PYTHON_COMPATIBILITY.md) |
 | Cấu hình, logging và contract ở M0 | Địa chỉ engine mặc định là loopback cố định, chỉ cấu hình port và log level qua biến môi trường. Console ghi sự kiện cố định. Engine interface độc lập transport. Mock nằm trong unit tests. |

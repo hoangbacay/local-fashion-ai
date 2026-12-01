@@ -17,6 +17,8 @@ Chủ sở hữu chấp thuận giữ repository GitHub ở chế độ Public. 
 
 ## Runtime mục tiêu
 
+V3.3 cho phép nghiệm thu M1A bằng contract và kiểm thử cloud, rồi triển khai phần backend M2 độc lập sau khi xác minh M1A trên remote main. M1B vẫn là cổng bắt buộc cho engine, model, workflow, inference và triển khai PC. SD 1.5 Base là ứng viên dự phòng chưa được duyệt. Workflow DRAFT không được dùng để gửi job production.
+
 Windows 11, GTX 1660 SUPER 6 GB GDDR6, RAM từ 64 GB. Baseline đề xuất 512 × 512, batch 1, 20 steps, CFG 7, Euler, scheduler Normal, seed cấu hình được và ưu tiên low VRAM. Chỉ bổ sung 512 × 768 sau kiểm thử. Xác minh tương thích driver, PyTorch, CUDA runtime và ComfyUI trước khi chốt. Xử lý OOM bằng thông báo rõ và lựa chọn cấu hình đã kiểm chứng. Chuyển CPU cần quyết định rõ của người dùng.
 
 Ứng dụng sau cài đặt hướng tới inference offline, UI và engine bind loopback, không cần cloud login hoặc API tạo ảnh trả phí. Windows/GPU, tốc độ và chất lượng inference chờ xác minh thực tế.

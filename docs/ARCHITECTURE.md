@@ -20,3 +20,5 @@ Engine mặc định `http://127.0.0.1:8188`. Dùng endpoint cố định trên 
 Giới hạn ảnh, workflow, số job và thời gian giữ tệp sẽ được chốt và kiểm thử ở milestone tương ứng. Đặt batch 1 cho profile 6 GB. Khi engine báo OOM, giải phóng tài nguyên do ứng dụng sở hữu và thông báo cấu hình nhỏ hơn đã kiểm chứng. Chỉ công bố hiệu năng quan sát được trên máy đã kiểm thử.
 
 Cloud phát triển với fixture tổng hợp trên CPU. CI dự kiến dùng Linux và Windows GitHub-hosted, không tự tải model. Inference trên GPU, offline và hiệu năng thuộc M7. Xem [threat model](security/THREAT_MODEL.md).
+
+M1 đã triển khai adapter thư viện chuẩn theo [contract ComfyUI v0.47.0](COMFYUI_CONTRACT.md). Client chỉ dọn history theo ID. Staging và ảnh đầu ra do engine quản lý trong thư mục riêng. Giao tiếp engine thật và [checkpoint](MODEL_VERIFICATION.md) chưa được xác minh.

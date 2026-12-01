@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.2.0 — đang phát triển
+
+- Tách M1A và M1B theo V3.3. Giữ workflow DRAFT ngoài đường chạy production và ghi hồ sơ model dự phòng.
+- Thêm adapter REST loopback dùng thư viện chuẩn và graph native cố định cho ComfyUI v0.47.0.
+- Thêm mock HTTP tests cho health, upload, kết quả, timeout và hủy theo ID. Workflow còn DRAFT, checkpoint và inference thật chờ xác minh.
+
 ## V0.1.0 — đang phát triển
 
 - Ghi quy trình V3.2 cho repository Public, tự động hóa GitHub có điều kiện và cổng chuyển milestone sau khi xác minh remote main.

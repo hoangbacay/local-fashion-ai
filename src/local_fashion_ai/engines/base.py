@@ -8,6 +8,8 @@ from typing import Protocol, runtime_checkable
 class EngineError(RuntimeError):
     """A sanitized engine failure safe to present to the caller."""
 
+    job_id: str | None = None
+
 
 class EngineTimeoutError(EngineError):
     """The client deadline elapsed. Work may still be running in the engine."""
