@@ -5,10 +5,8 @@ from enum import StrEnum
 from threading import Lock
 from typing import Protocol
 
+from local_fashion_ai._image_envelope import ImageEnvelopeError, inspect_image
 from local_fashion_ai.engines.base import EngineError, FashionEngine, InpaintingRequest, JobStatus
-
-_MAX_IMAGE_BYTES = 16 * 1024 * 1024
-_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 class BackendError(RuntimeError):
@@ -68,6 +66,12 @@ class PreparedImages:
     mask: bytes = field(repr=False)
 
 
+@dataclass(frozen=True, slots=True)
+class _OwnedJob:
+    prepared: PreparedImages
+    dimensions: tuple[int, int]
+
+
 class ImageProcessor(Protocol):
     """Trusted decoder and privacy boundary. A concrete implementation requires approval."""
 
@@ -76,15 +80,17 @@ class ImageProcessor(Protocol):
         ...
 
     def finalize(self, source: PreparedImages, generated: bytes) -> bytes:
-        """Decode the result, composite outside the mask and return a metadata-free PNG."""
+        """Composite and return a metadata-free PNG on the prepared image canvas."""
         ...
 
 
-def _validate_bytes(data: bytes, *, png: bool = False) -> None:
-    if not isinstance(data, bytes) or not 1 <= len(data) <= _MAX_IMAGE_BYTES:
-        raise BackendError("Invalid image payload size.")
-    if png and not data.startswith(_PNG_SIGNATURE):
-        raise BackendError("Expected a normalized PNG.")
+def _image_dimensions(
+    data: bytes, *, png: bool = False, metadata_free: bool = False
+) -> tuple[int, int]:
+    try:
+        return inspect_image(data, png=png, metadata_free=metadata_free)
+    except ImageEnvelopeError as error:
+        raise BackendError(str(error)) from None
 
 
 class FashionController:
@@ -96,12 +102,12 @@ class FashionController:
         self._settings = settings
         self._engine = engine
         self._imaging = imaging
-        self._jobs: dict[str, PreparedImages] = {}
+        self._jobs: dict[str, _OwnedJob] = {}
         self._lock = Lock()
 
     def start(self, image: bytes, mask: bytes, options: FashionOptions) -> str:
-        _validate_bytes(image)
-        _validate_bytes(mask)
+        _image_dimensions(image)
+        _image_dimensions(mask)
         if not isinstance(options, FashionOptions):
             raise BackendError("Invalid fashion options.")
         with self._lock:
@@ -113,8 +119,18 @@ class FashionController:
             prepared = self._imaging.prepare(image, mask)
             if not isinstance(prepared, PreparedImages):
                 raise BackendError("Invalid prepared image pair.")
-            _validate_bytes(prepared.image, png=True)
-            _validate_bytes(prepared.mask, png=True)
+            width, height = _image_dimensions(prepared.image, png=True, metadata_free=True)
+            dimensions = width, height
+            if (
+                not (64 <= width <= 768 and 64 <= height <= 768)
+                or width % 8
+                or height % 8
+                or width * height > 512 * 768
+            ):
+                raise BackendError("Prepared image exceeds the working canvas limits.")
+            if _image_dimensions(prepared.mask, png=True, metadata_free=True) != dimensions:
+                raise BackendError("Prepared image and mask dimensions differ.")
+            owned_job = _OwnedJob(prepared, dimensions)
             request = InpaintingRequest(
                 image=prepared.image,
                 mask=prepared.mask,
@@ -127,11 +143,11 @@ class FashionController:
             except EngineError as error:
                 # Preserve ownership for reconciliation when the send outcome is unknown.
                 if self._valid_job_id(error.job_id) and error.job_id not in self._jobs:
-                    self._jobs[error.job_id] = prepared
+                    self._jobs[error.job_id] = owned_job
                 raise
             if not self._valid_job_id(job_id) or job_id in self._jobs:
                 raise BackendError("Engine returned an invalid or duplicate job ID.")
-            self._jobs[job_id] = prepared
+            self._jobs[job_id] = owned_job
             return job_id
 
     @staticmethod
@@ -143,7 +159,7 @@ class FashionController:
             and all(c.isalnum() or c in "_-" for c in job_id)
         )
 
-    def _owned_job(self, job_id: str) -> PreparedImages:
+    def _owned_job(self, job_id: str) -> _OwnedJob:
         if not self._valid_job_id(job_id) or job_id not in self._jobs:
             raise BackendError("Unknown job.")
         return self._jobs[job_id]
@@ -160,13 +176,15 @@ class FashionController:
 
     def result(self, job_id: str) -> bytes:
         with self._lock:
-            prepared = self._owned_job(job_id)
+            owned_job = self._owned_job(job_id)
             if self._engine.get_status(job_id) is not JobStatus.SUCCEEDED:
                 raise BackendError("Job has no completed output.")
             generated = self._engine.get_output(job_id)
-            _validate_bytes(generated, png=True)
-            result = self._imaging.finalize(prepared, generated)
-            _validate_bytes(result, png=True)
+            if _image_dimensions(generated, png=True) != owned_job.dimensions:
+                raise BackendError("Generated image dimensions differ from the working canvas.")
+            result = self._imaging.finalize(owned_job.prepared, generated)
+            if _image_dimensions(result, png=True, metadata_free=True) != owned_job.dimensions:
+                raise BackendError("Final image dimensions differ from the working canvas.")
             return result
 
     def cleanup(self, job_id: str) -> None:

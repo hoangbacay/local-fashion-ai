@@ -12,8 +12,8 @@
 
 - Xác minh M1A trên remote main tại `35c4926` trước khi mở nhánh `feat/m2-backend`.
 - Controller đã có config, preset và seed có kiểu, giới hạn payload/capacity, sở hữu job, theo dõi, hủy, dọn tài nguyên và đối chiếu submit không chắc chắn. Interface imaging tách riêng decode, chuẩn hóa mask và kiểm tra đầu ra. Test doubles chỉ có trong unit tests.
-- **PASS** 42 unittest gồm 7 ca controller, 20 ca adapter và 15 ca Foundation. Ruff và hai smoke test đạt.
-- **BLOCKED** cho decoder/compositing thật. Chờ duyệt tải một wheel Pillow, sau đó xác minh trước khi xin duyệt cài/chạy. [Hồ sơ dependency](IMAGING_DEPENDENCY.md)
+- **PASS** 49 unittest gồm 14 ca controller, 20 ca adapter và 15 ca Foundation. Ruff và hai smoke test đạt.
+- **BLOCKED** cho decoder/compositing thật. Guard stdlib PNG/JPEG/WebP đã có kiểm thử. Wheel Pillow Linux đã xác minh tĩnh, đang chờ duyệt cài và chạy. Provenance đầy đủ và toàn bộ advisory native chưa xác minh. [Hồ sơ dependency](IMAGING_DEPENDENCY.md)
 - M2 là checkpoint code độc lập trên nhánh phát triển, chưa đủ điều kiện tích hợp vào main. M1B vẫn chặn phát hành.
 
 ## Definition of Done M0

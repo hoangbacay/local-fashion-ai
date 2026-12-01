@@ -81,6 +81,61 @@
         "lint_exit_code": 0,
         "lint_result": "All checks passed!"
       }
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "repository": "https://github.com/python-pillow/Pillow",
+      "registry": "PyPI",
+      "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "format": "CPython wheel with native extensions",
+      "platform": "CPython 3.12 Linux x86_64",
+      "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "python_requires": ">=3.11",
+      "license_expression": "MIT-CMU",
+      "python_dependencies": [],
+      "purpose": "M2 image decoding and compositing",
+      "published_at_utc": "2026-10-16T22:15:50.093577Z",
+      "verification": {
+        "date": "2026-12-01",
+        "result": "PASS",
+        "scope": "PyPI metadata, byte integrity, ZIP framing, RECORD, METADATA, package tags and license notices",
+        "expected_size_bytes": 7144542,
+        "actual_size_bytes": 7144542,
+        "expected_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+        "actual_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+        "core_metadata_sha256": "dba7fdfe24e302f46bae562f55d66cc367c0618abae9894a1ebec93dc8f0e511",
+        "zip_member_count": 144,
+        "record_hashed_member_count": 138,
+        "license_sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+      },
+      "publishing": {
+        "trusted_publishing_reported_by_pypi": true,
+        "yanked": false,
+        "pypi_provenance_attestation_published": true,
+        "publishing_commit_reported_by_pypi": "293218ad059d994baf1777d882911bed6a49704a",
+        "dsse_signature_under_supplied_certificate": "PASS",
+        "full_cryptographic_provenance": "NOT VERIFIED",
+        "unverified": [
+          "Trusted certificate chain",
+          "Rekor inclusion"
+        ]
+      },
+      "security_review": {
+        "native_modules": 8,
+        "bundled_native_libraries": 18,
+        "native_linkage_review": "PASS for static ELF headers, dependency names and relative search paths",
+        "embedded_sbom_sha256": {
+          "auditwheel.cdx.json": "d4c7d41b4eac586f935c189dc49205b127137c39f2babc54ac5d34fe4afc1e0e",
+          "pillow-13.0.0.cdx.json": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44"
+        },
+        "full_native_advisory_review": "NOT VERIFIED",
+        "decoder_runtime": "NOT RUN"
+      },
+      "approval": {
+        "download": "APPROVED AND COMPLETED ON CODEX CLOUD",
+        "installation_and_execution": "PENDING OWNER APPROVAL"
+      }
     }
   ]
 }
