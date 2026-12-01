@@ -1,0 +1,1 @@
+"""Local Fashion AI foundation."""

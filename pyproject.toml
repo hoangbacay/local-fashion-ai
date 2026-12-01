@@ -1,0 +1,18 @@
+[project]
+name = "local-fashion-ai"
+version = "0.1.0"
+description = "Local-first fashion inpainting foundation"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

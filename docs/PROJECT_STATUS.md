@@ -1,28 +1,25 @@
 # Project status
 
-**S0 · CLOUD · Chưa phát hành · Chờ chủ sở hữu nghiệm thu**
+**M0 Foundation · CLOUD · V0.1.0 đang phát triển · PARTIAL**
 
-## Môi trường quan sát ngày 2026-12-01
+## Git và môi trường
 
-| Hạng mục | Bằng chứng |
+- Repository `hoangbacay/local-fashion-ai`. Chủ sở hữu báo đã nghiệm thu và merge S0. Ngày 2026-12-01, `git ls-remote` và `git fetch` vẫn quan sát `origin/main` ở `75d17af31ce6eccfb837276429ad09438dfbcf5f`. Commit S0 `e41c9d1` và các tài liệu S0 chưa có trên ref này.
+- Nhánh `feat/m0-foundation` bắt đầu từ commit S0. So sánh với `docs/s0-cloud-security` để review riêng diff M0. Khi xác minh S0 trên `main`, đối chiếu lại base trước khi mở PR M0 vào `main`. GitHub CLI GraphQL trả `Forbidden`.
+- Cloud Debian 13 x86_64 có CPython 3.12.14 và Git 2.56.1. Policy mạng `restricted/enforced` dùng preset sẵn có. M0 dùng interpreter hiện hữu cho tests với dữ liệu tổng hợp. [Tương thích Python và engine](PYTHON_COMPATIBILITY.md)
+
+## Kết quả
+
+| Hạng mục | Kết quả |
 | --- | --- |
-| Repository | Origin HTTPS `hoangbacay/local-fashion-ai`. Checkout ban đầu ở nhánh `work`, sạch, chỉ có README.md. HEAD `75d17af31ce6eccfb837276429ad09438dfbcf5f` trùng `main` remote theo `git ls-remote`. |
-| Cloud | Debian GNU/Linux 13, Linux x86_64, tiến trình UID 1000. Checkout và Git metadata có thể ghi. Nhánh S0 `docs/s0-cloud-security` đã tạo. |
-| Công cụ | Git 2.56.1, Python 3.12.14, có module `pip` và `venv`. Python 3.11, Pytest và Ruff không hiện diện theo kiểm tra đã chạy. Không có manifest, app, CI hoặc bộ test ở baseline. |
-| Mạng | Cloud báo `restricted` và `enforced`, preset `package_managers`, không có host custom. Git đọc được repository qua HTTPS. Dry-run push nhánh S0 thành công. GitHub CLI GraphQL trả `Forbidden`; `api.github.com` không nằm trong allowlist hiệu lực đã quan sát. |
-| Cloud onboarding | Checkout có sẵn. S0 dùng tool hiện hữu và không chạy service, vì vậy chưa cần `install_script` hoặc `start_skill`. |
-| GPU/Windows | Không thấy `nvidia-smi` hoặc `/dev/nvidia0` trong cloud. Cloud GPU inference, Windows 11 mục tiêu và GTX 1660 SUPER đều **NOT VERIFIED**. Chưa truy cập PC. |
+| Foundation | Cấu trúc package `src/`, config, logging console, lệnh kiểm tra cấu hình và engine interface. Mock chỉ xuất hiện trong `tests/unit/`. |
+| Linux unit test | **PASS** 15, **FAIL** 0, **SKIP** 0 bằng unittest. |
+| Smoke test | **PASS** cả hai đường chạy. Config hợp lệ trả mã 0, config sai trả mã 2 và log sự kiện cố định. |
+| Toolchain | Pytest và Ruff **NOT RUN**. Chưa chạy build/install package hoặc CI. Dùng mã nguồn qua `PYTHONPATH=src`. |
+| Security | Đã xác minh metadata dependency, đối chiếu hash kỳ vọng và tra cứu advisory. Xác minh byte/chữ ký wheel đã tải, cài toolchain và secret scan đầy đủ **NOT RUN**. |
+| AI và phần cứng | Inference, Windows 11 và GTX 1660 SUPER **NOT VERIFIED**. Chưa truy cập PC. M0 không có implementation ComfyUI. |
 
-## Kết quả kiểm tra
+## Phê duyệt và bước tiếp theo
 
-- **PASS** cho đối chiếu Git với main, xác minh Git read, tạo nhánh S0 và kiểm tra công cụ/policy cloud.
-- **PASS** cho kiểm tra staged diff, 16 liên kết nội bộ, 33 đường dẫn cần ignore và 5 đường dẫn cần giữ khả dụng. Rà soát nội dung staged không thấy dấu hiệu private key hoặc GitHub token theo mẫu phổ biến. Secret scan đầy đủ **NOT RUN**.
-- **NOT RUN** cho test ứng dụng, lint, audit dependency và CI. `python3 -I -B -m unittest discover -v` chạy discovery và tìm thấy 0 test.
-- **NOT APPLICABLE** cho thử chạy app, ComfyUI hoặc xác minh artifact đã cài ở S0. Không tải model/binary hoặc cài dependency trong phiên S0.
-- Không có kết quả benchmark. Chưa xác minh version lock, model, pháp lý hoặc license cụ thể.
-
-## Bàn giao
-
-- [Đặc tả](PROJECT_SPEC.md), [kiến trúc](ARCHITECTURE.md), [roadmap](ROADMAP.md), [quyết định](DECISIONS.md) và [kế hoạch test](TEST_PLAN.md).
-- [Threat model](security/THREAT_MODEL.md), [chính sách bảo mật](security/SECURITY_POLICY.md), [ứng viên và kế hoạch xác minh artifact](security/ARTIFACT_VERIFICATION.md), [kế hoạch Windows](INSTALL_WINDOWS.md).
-- PR S0 hướng tới `main`. Chủ sở hữu review và quyết định merge. M0 bắt đầu khi được giao, sau đó xác minh phiên bản và trình nhóm artifact cần duyệt trước khi tải/cài/chạy theo phạm vi tương ứng.
+- Chủ sở hữu duyệt tải bộ sáu wheel phát triển Linux x86_64. Sau khi xác minh artifact thực tế, cần duyệt riêng để cài và thực thi Pytest/Ruff trong cloud venv. [Danh sách, nguồn, hash và hồ sơ advisory](security/DEPENDENCY_AUDIT.md)
+- Xác minh S0 trên `main` trước khi mở PR M0 vào đó. Sau khi toolchain được duyệt, chạy Pytest và Ruff theo [hướng dẫn](../README.md). Tiếp tục M1 khi M0 được nghiệm thu và được giao.
