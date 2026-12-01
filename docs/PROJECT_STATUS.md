@@ -1,6 +1,6 @@
 # Project status
 
-**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS**
+**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 PARTIAL**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -14,6 +14,13 @@
 - **PASS** 55 unittest (49 hồi quy và 6 ca Pillow), 0 FAIL, 0 SKIP. Ruff và hai smoke test Foundation đạt.
 - Pillow 13.0.0 cài offline với lock một wheel. 138 tệp cài khớp byte. Test chạy trong network namespace riêng có seccomp chặn socket, môi trường sạch và không có capability hiệu lực. Provenance đầy đủ và toàn bộ advisory native vẫn **NOT VERIFIED**. [Hồ sơ Pillow](IMAGING_DEPENDENCY.md)
 - Inference thật và triển khai Windows vẫn chưa xác minh. M1B tiếp tục chặn chạy job production và phát hành.
+
+## M3 UI
+
+- Bắt đầu sau khi xác minh M2 trên remote main tại `fb7743e`.
+- Trạng thái giao diện, preset/màu/seed và khóa thao tác fail-closed có kiểm thử độc lập. Bố cục và contract upload local đã ghi. [Thiết kế UI](UI_DESIGN.md)
+- **PASS** 60 unittest (55 M2 và hồi quy + 5 UI), Ruff và smoke tests. Gradio, listener, upload UI và browser smoke **NOT RUN**.
+- Chờ nhóm phê duyệt dependency runtime UI. M1B vẫn chặn chạy inference production.
 
 ## Definition of Done M0
 
