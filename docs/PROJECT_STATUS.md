@@ -1,6 +1,6 @@
 # Project status
 
-**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 PARTIAL**
+**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -8,13 +8,12 @@
 - **M1B BLOCKED.** Workflow DRAFT chỉ trong tài liệu. Metadata checkpoint Base do chủ sở hữu cung cấp, nguồn model ngoài allowlist cloud. Artifact, engine thật, Windows và GPU **NOT VERIFIED**. Chưa tải model hoặc runtime. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
-## Checkpoint M2 độc lập
+## M2 Backend
 
-- Xác minh M1A trên remote main tại `35c4926` trước khi mở nhánh `feat/m2-backend`.
-- Controller đã có config, preset và seed có kiểu, giới hạn payload/capacity, sở hữu job, theo dõi, hủy, dọn tài nguyên và đối chiếu submit không chắc chắn. Interface imaging tách riêng decode, chuẩn hóa mask và kiểm tra đầu ra. Test doubles chỉ có trong unit tests.
-- **PASS** 49 unittest gồm 14 ca controller, 20 ca adapter và 15 ca Foundation. Ruff và hai smoke test đạt.
-- **BLOCKED** cho decoder/compositing thật. Guard stdlib PNG/JPEG/WebP đã có kiểm thử. Wheel Pillow Linux đã xác minh tĩnh, đang chờ duyệt cài và chạy. Provenance đầy đủ và toàn bộ advisory native chưa xác minh. [Hồ sơ dependency](IMAGING_DEPENDENCY.md)
-- M2 là checkpoint code độc lập trên nhánh phát triển, chưa đủ điều kiện tích hợp vào main. M1B vẫn chặn phát hành.
+- **PASS trong phạm vi cloud implementation.** Controller, preset, job ownership, xử lý PNG/JPEG/WebP, EXIF, mask, PNG không metadata và compositing trên canvas nguồn. Kiểm tra từng pixel ở vùng mask bằng 0 trên fixture RGBA tổng hợp.
+- **PASS** 55 unittest (49 hồi quy và 6 ca Pillow), 0 FAIL, 0 SKIP. Ruff và hai smoke test Foundation đạt.
+- Pillow 13.0.0 cài offline với lock một wheel. 138 tệp cài khớp byte. Test chạy trong network namespace riêng có seccomp chặn socket, môi trường sạch và không có capability hiệu lực. Provenance đầy đủ và toàn bộ advisory native vẫn **NOT VERIFIED**. [Hồ sơ Pillow](IMAGING_DEPENDENCY.md)
+- Inference thật và triển khai Windows vẫn chưa xác minh. M1B tiếp tục chặn chạy job production và phát hành.
 
 ## Definition of Done M0
 

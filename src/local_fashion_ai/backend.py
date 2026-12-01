@@ -64,6 +64,9 @@ class FashionOptions:
 class PreparedImages:
     image: bytes = field(repr=False)
     mask: bytes = field(repr=False)
+    source_image: bytes | None = field(default=None, repr=False)
+    source_mask: bytes | None = field(default=None, repr=False)
+    source_dimensions: tuple[int, int] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +83,7 @@ class ImageProcessor(Protocol):
         ...
 
     def finalize(self, source: PreparedImages, generated: bytes) -> bytes:
-        """Composite and return a metadata-free PNG on the prepared image canvas."""
+        """Composite and return a metadata-free PNG on the oriented source canvas."""
         ...
 
 
@@ -183,8 +186,9 @@ class FashionController:
             if _image_dimensions(generated, png=True) != owned_job.dimensions:
                 raise BackendError("Generated image dimensions differ from the working canvas.")
             result = self._imaging.finalize(owned_job.prepared, generated)
-            if _image_dimensions(result, png=True, metadata_free=True) != owned_job.dimensions:
-                raise BackendError("Final image dimensions differ from the working canvas.")
+            expected = owned_job.prepared.source_dimensions or owned_job.dimensions
+            if _image_dimensions(result, png=True, metadata_free=True) != expected:
+                raise BackendError("Final image dimensions differ from the source canvas.")
             return result
 
     def cleanup(self, job_id: str) -> None:

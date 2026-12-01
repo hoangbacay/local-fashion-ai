@@ -1,6 +1,6 @@
 # Đề nghị artifact cho bộ giải mã M2
 
-**Đã xác minh tĩnh · Chờ duyệt cài/chạy.** Controller và interface ảnh hiện chỉ dùng thư viện chuẩn. Cần decoder để xác minh pixel, chuẩn hóa EXIF, giới hạn kích thước giải mã, căn mask, composite và loại metadata. Kiểm thử controller dùng test doubles.
+**Đã xác minh tĩnh và kiểm thử offline trên Codex Cloud.** Controller và interface ảnh hiện chỉ dùng thư viện chuẩn. Cần decoder để xác minh pixel, chuẩn hóa EXIF, giới hạn kích thước giải mã, căn mask, composite và loại metadata. Kiểm thử controller dùng test doubles.
 
 | Hạng mục | Metadata đã đối chiếu |
 | --- | --- |
@@ -15,7 +15,7 @@
 
 Rà soát ngày 2026-12-01. PyPI Release JSON không trả advisory gắn với pin. Tám advisory gần nhất đã đọc trong GitHub Advisory Database ghi bản vá 13.0.0, gồm lỗi PNG EXIF và libopenjp2 đi kèm. Đây là kết quả theo phạm vi tra cứu. Xem phạm vi xác minh tĩnh bên dưới. Hành vi decoder vẫn chưa xác minh. [Advisory PNG](https://github.com/advisories/GHSA-g4qv-2jxx-769h) · [Advisory libopenjp2](https://github.com/advisories/GHSA-78g4-xqwv-q3g8)
 
-Cổng tiếp theo xin cài offline và kiểm thử đúng wheel Linux đã xác minh. Wheel nằm ở staging ngoài checkout. [URL artifact chính thức](https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+Wheel nằm ở staging ngoài checkout. Cài và chạy đã được duyệt cho Codex Cloud, với hash khóa riêng. [Lock imaging](../requirements-imaging.lock) [URL artifact chính thức](https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
 
 ## Kết quả xác minh wheel
 
@@ -30,4 +30,12 @@ Cổng tiếp theo xin cài offline và kiểm thử đúng wheel Linux đã xá
 - Nhận bytes local và giới hạn định dạng ngay tại `Image.open(..., formats=("PNG", "JPEG", "WEBP"))`. Xác nhận định dạng phát hiện. Từ chối TIFF, GIF, EPS, PDF, JPEG2000 và các định dạng ngoài danh sách. Chỉ nhận bytes, không dùng URL hoặc đường dẫn từ người dùng.
 - Guard stdlib kiểm tra khung tệp, dung lượng, kích thước khai báo và tín hiệu animation trước decode. Decoder vẫn phải giới hạn pixel và peak RAM, chuyển `DecompressionBombWarning` thành lỗi, xác minh một frame, từ chối ảnh cắt cụt và hoàn tất decode trong worker có giới hạn thời gian/tài nguyên. Tính peak RAM gồm RGBA, mask và các buffer tạm.
 - Áp EXIF orientation, căn mask trắng chỉnh sửa/đen giữ nguyên, composite pixel gốc ngoài mask. Tạo PNG mới và loại metadata nguồn, giữ bytes nguồn bất biến.
-- Chỉ dùng dữ liệu tổng hợp. Decoder, mask/compositing, thời hạn worker, hành vi native và so sánh pixel ngoài mask **NOT RUN**. Pillow chưa được cài, import hoặc thực thi.
+- Chỉ dùng dữ liệu tổng hợp. Decoder và so sánh pixel ngoài mask đã kiểm thử bằng fixture tổng hợp trên cloud. Worker triển khai Windows và hành vi native ngoài phạm vi whitelist vẫn chưa xác minh.
+
+## Kiểm thử cloud đã duyệt
+
+Cài đúng wheel vào venv ngoài Git bằng `--no-index --no-deps --require-hashes`. Đối chiếu 138 tệp đã cài với wheel và chạy `PIL.__version__` trong tiến trình cô lập mạng. Bản sao dùng kiểm thử chứa source và fixture tổng hợp, không có checkout Git hoặc credential truyền vào. Linux network namespace riêng và seccomp từ chối socket sau exec. Giới hạn phiên kiểm thử gồm 1 GiB không gian địa chỉ, 75 giây CPU và timeout bên ngoài 85 giây. Không xác nhận cách ly filesystem bổ sung, runtime Windows hoặc khả năng lặp lại các giới hạn đó khi triển khai sản phẩm.
+
+Giới hạn đầu vào 16 MiB, cạnh 8.192 pixel, tối đa 16.777.216 pixel khai báo và ngân sách ảnh chuẩn hóa 64 MiB trước load. Đã kiểm thử allowlist thật, cảnh báo bomb thành lỗi, ảnh cắt cụt/đa khung, EXIF, mask, mất metadata và giữ từng pixel ngoài mask. Không có tệp riêng tư, model hoặc ComfyUI runtime.
+
+Tái rà soát advisory trước cài: CVE-2026-75466 ở API công cụ TurboJPEG đọc PNG; hai symbol bị ảnh hưởng không có trong libjpeg đi kèm. CVE-2026-107080 thuộc encoder JPEG2000. Các advisory TIFF đã đọc thuộc codec hoặc công cụ ngoài whitelist. Bản kiểm thử chỉ mở PNG/JPEG/WebP và xuất PNG. Kết quả vẫn giới hạn, không suy ra toàn bộ native stack an toàn.

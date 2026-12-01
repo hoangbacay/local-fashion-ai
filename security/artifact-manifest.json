@@ -130,11 +130,19 @@
           "pillow-13.0.0.cdx.json": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44"
         },
         "full_native_advisory_review": "NOT VERIFIED",
-        "decoder_runtime": "NOT RUN"
+        "decoder_runtime": "PASS for synthetic JPEG, PNG and WebP tests in the approved offline namespace"
       },
       "approval": {
         "download": "APPROVED AND COMPLETED ON CODEX CLOUD",
-        "installation_and_execution": "PENDING OWNER APPROVAL"
+        "installation_and_execution": "APPROVED AND COMPLETED ON CODEX CLOUD"
+      },
+      "installation_and_execution": {
+        "date": "2026-12-01",
+        "result": "PASS",
+        "mode": "Separate venv, no index, no dependencies, required hashes, network namespace and socket-denying seccomp; clean environment, no effective capabilities",
+        "installed_files_verified": 138,
+        "version_output": "Pillow 13.0.0",
+        "test_scope": "Synthetic decoder and composition fixtures only"
       }
     }
   ]
