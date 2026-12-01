@@ -1,0 +1,2077 @@
+{
+  "status": "METADATA_CANDIDATE_NOT_APPROVED",
+  "target": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "os": "Linux",
+    "machine": "x86_64",
+    "glibc": "2.41"
+  },
+  "roots": {
+    "gradio": "6.32.0",
+    "pillow": "13.0.0"
+  },
+  "scope": "No extras. Expected wheel hashes are registry values, not results of hashing wheel bytes. No M3 artifact fetched or installed.",
+  "advisory_observation": {
+    "github_package_names_reviewed": 52,
+    "github_unique_advisories_reviewed": 277,
+    "matching_package_release_ranges": [],
+    "cross_package_hits": {
+      "GHSA-2qfp-q593-8484": "Scrapy <=2.13.3, not a pin in this graph",
+      "GHSA-5v8v-66v8-mwm7": "NuGet runtime using Brotli; no affected PyPI brotli pin declared",
+      "GHSA-7mj9-2mp8-4m2p": "httpcore2 <2.10.0 despite HTTPX2 in advisory title; candidate is 2.17.0"
+    },
+    "limitations": "Published package metadata only. This does not audit native bundled libraries, runtime or code behavior."
+  },
+  "candidates": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+      "size_bytes": 5286,
+      "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "upload_time_utc": "2026-11-18T11:06:54.096802Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "fastapi",
+        "typer"
+      ],
+      "source_repository": "https://github.com/fastapi/annotated-doc",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/annotated-doc/0.0.7/json",
+      "pypi_expected_core_metadata_sha256": "7b36072110a2525e9689d3acf2d2e88876cfe231a44512ceb584ca06267c0276",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+      "size_bytes": 13427,
+      "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "upload_time_utc": "2026-07-23T20:16:12.938651Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "pydantic"
+      ],
+      "source_repository": "https://github.com/annotated-types/annotated-types",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "pypi_expected_core_metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+      "size_bytes": 134521,
+      "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "upload_time_utc": "2026-11-01T11:20:05.590351Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\""
+      ],
+      "required_by": [
+        "fastapi",
+        "gradio",
+        "httpx",
+        "httpx2",
+        "starlette"
+      ],
+      "source_repository": "https://github.com/agronholm/anyio",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/anyio/4.16.0/json",
+      "pypi_expected_core_metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/anyio/4.16.0/anyio-4.16.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "agronholm/anyio",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-3w57-8xmc-8v26",
+        "GHSA-5p39-cfhj-2xmp",
+        "GHSA-82r6-8w77-94w6"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.1",
+      "filename": "brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b6/cc/b0b5b6b1ff4544bec3a702d5ad2e0badf22db296d16277a6ee59dabaffdc/brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 1420478,
+      "expected_sha256": "4b9dd0173ca5e01d1eb307d3c184fe8c09bdc168ede560889b1018d216d38c61",
+      "upload_time_utc": "2026-10-22T13:58:00.484584Z",
+      "requires_python": null,
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/google/brotli",
+      "declared_author": "The Brotli Authors",
+      "pypi_release_metadata": "https://pypi.org/pypi/brotli/1.2.1/json",
+      "pypi_expected_core_metadata_sha256": "9d45cb1ed6b59c80fedb4aa893fa11c1bc8e9127e6b0bebe58e0adf5a330e6aa",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-2qfp-q593-8484",
+        "GHSA-5v8v-66v8-mwm7",
+        "GHSA-9v8h-qqgm-4m35"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "size_bytes": 127913,
+      "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "upload_time_utc": "2026-11-20T23:37:48.117638Z",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "httpcore",
+        "httpx"
+      ],
+      "source_repository": "https://github.com/certifi/python-certifi",
+      "declared_author": "Kenneth Reitz",
+      "pypi_release_metadata": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "pypi_expected_core_metadata_sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+      "license": "MPL-2.0",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "certifi/python-certifi",
+            "workflow": "release.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-248v-346w-9cwc",
+        "GHSA-43fp-rhv2-5gv8",
+        "GHSA-6q48-6c7w-9gw2",
+        "GHSA-xqr8-7jwr-rhp7"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "size_bytes": 126163,
+      "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "upload_time_utc": "2026-11-06T17:36:59.287013Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "uvicorn"
+      ],
+      "source_repository": "https://github.com/pallets/click",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/click/8.5.1/json",
+      "pypi_expected_core_metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/click/8.5.1/click-8.5.1-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "pallets/click",
+            "workflow": "publish.yaml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "filename": "fastapi-0.165.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bcecaec9/fastapi-0.165.0-py3-none-any.whl",
+      "size_bytes": 159475,
+      "expected_sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+      "upload_time_utc": "2026-11-18T19:15:35.345110Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "annotated-doc>=0.0.2",
+        "anyio>=4.1.0",
+        "opentelemetry-api>=1.44.0",
+        "pydantic>=2.9.0",
+        "starlette>=1.6.0",
+        "typing-extensions>=4.8.0",
+        "typing-inspection>=0.4.2"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/fastapi/fastapi",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/fastapi/0.165.0/json",
+      "pypi_expected_core_metadata_sha256": "db3959068d80abd178a31cc99ce9398d38abad7960d95458b7dde2c82b37cb9d",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-8h2j-cgx8-6xv7",
+        "GHSA-qf9m-vfgh-m389"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.2",
+      "filename": "filelock-4.3.2-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl",
+      "size_bytes": 244905,
+      "expected_sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "upload_time_utc": "2026-11-27T22:58:31.010906Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/tox-dev/filelock",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/filelock/4.3.2/json",
+      "pypi_expected_core_metadata_sha256": "64c1959acbca5fe7e975e4c64b2ff0d91a10b752fed23b30fb1a219e3a6a5e4e",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/filelock/4.3.2/filelock-4.3.2-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "tox-dev/filelock",
+            "workflow": "release.yaml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-2g95-wg33-c5x2",
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-6627-m3xw-93mp",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9c4x-gm8v-wgc4",
+        "GHSA-9j6q-wvj5-jgjg",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-crv4-6mhj-j5jh",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fj95-fr6c-h845",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jqc4-5cvw-7w85",
+        "GHSA-m462-7rxw-wvpg",
+        "GHSA-qmgc-5h2g-mvrw",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-w853-jp5j-5j7f",
+        "GHSA-wfhq-q4j2-c37m"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "size_bytes": 221738,
+      "expected_sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "upload_time_utc": "2026-09-18T17:50:41.341146Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "gradio-client",
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/fsspec/filesystem_spec",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+      "pypi_expected_core_metadata_sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-27vj-qcqg-25rc"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "gradio",
+      "version": "6.32.0",
+      "filename": "gradio-6.32.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/fd/a1/b9fd9e9ca76ebb88ae503a2383661bbb3a37db87f51a457fcc6090e3d974/gradio-6.32.0-py3-none-any.whl",
+      "size_bytes": 31390743,
+      "expected_sha256": "0d5170c3dfa445ee932979ecf0abac43a3814b603868d4d2c6efec5b5605372c",
+      "upload_time_utc": "2026-11-12T20:36:47.971927Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "anyio<5.0,>=3.0",
+        "brotli>=1.2.1",
+        "fastapi<1.0,>=0.115.2",
+        "gradio-client==2.7.2",
+        "groovy~=0.1",
+        "hf-gradio<1.0,>=0.4.1",
+        "httpx<1.0,>=0.24.1",
+        "huggingface-hub<3.0,>=1.16.0",
+        "jinja2<4.0",
+        "markupsafe<4.0,>=2.0",
+        "numpy<3.0,>=1.0",
+        "orjson~=3.0",
+        "packaging",
+        "pandas<4.0,>=1.0",
+        "pillow<14.0,>=8.0",
+        "pydantic<=3.0,>=2.0",
+        "pydub<1.0",
+        "python-multipart<1.0,>=0.0.18",
+        "pytz>=2017.2",
+        "pyyaml<7.0,>=5.0",
+        "safehttpx<0.2.0,>=0.1.7",
+        "semantic-version~=2.0",
+        "starlette<2.0,>=1.0.1",
+        "tomlkit<0.15.0,>=0.12.0",
+        "typer<1.0,>=0.12",
+        "typing-extensions~=4.0",
+        "uvicorn>=0.14.0"
+      ],
+      "required_by": [],
+      "source_repository": "https://github.com/gradio-app/gradio",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/gradio/6.32.0/json",
+      "pypi_expected_core_metadata_sha256": "401a37c56028cb8879317135fb7c0da0d80507c4544b55152a8bf88ee3cbbc8b",
+      "license": "Apache-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/gradio/6.32.0/gradio-6.32.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "gradio-app/gradio",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-26jh-r8g2-6fpr",
+        "GHSA-279j-x4gx-hfrh",
+        "GHSA-34rf-p3r3-58x2",
+        "GHSA-37qc-qgx6-9xjv",
+        "GHSA-39mp-8hj3-5c49",
+        "GHSA-3c67-5hwx-f6wx",
+        "GHSA-3f95-mxq2-2f63",
+        "GHSA-3gf9-wv65-gwh9",
+        "GHSA-3qqg-pgqq-3695",
+        "GHSA-3x5j-9vwr-8rr5",
+        "GHSA-3x9g-xfj5-fq84",
+        "GHSA-48cq-79qq-6f7x",
+        "GHSA-4q3c-cj7g-jcwf",
+        "GHSA-576c-3j53-r9jj",
+        "GHSA-5cpq-9538-jm2j",
+        "GHSA-6655-8ph2-63j3",
+        "GHSA-6qm2-wpxq-7qh2",
+        "GHSA-6v6g-j5fq-hpvw",
+        "GHSA-77xq-6g77-h274",
+        "GHSA-7hp7-4p35-3cx2",
+        "GHSA-7v2w-h4gh-w5cv",
+        "GHSA-7xmc-vhjp-qv5q",
+        "GHSA-89v2-pqfv-c5r9",
+        "GHSA-8c87-gvhj-xm8m",
+        "GHSA-8jw3-6x8j-v96g",
+        "GHSA-973g-55hp-3frw",
+        "GHSA-9v2f-6vcg-3hgv",
+        "GHSA-f3h9-8phc-6gvh",
+        "GHSA-f8xq-q7px-wg8c",
+        "GHSA-g6c9-f4xm-9j4x",
+        "GHSA-g9cj-cfpp-4g2x",
+        "GHSA-gqvf-3hgp-5hxv",
+        "GHSA-gvv6-33j7-884g",
+        "GHSA-h3h8-3v2v-rg7m",
+        "GHSA-hm3c-93pg-4cxw",
+        "GHSA-hmx6-r76c-85g9",
+        "GHSA-j2jg-fq62-7c3h",
+        "GHSA-j36p-7w88-g82j",
+        "GHSA-j757-pf57-f8r4",
+        "GHSA-jmh7-g254-2cq9",
+        "GHSA-m842-4qm8-7gpq",
+        "GHSA-pfjf-5gxr-995x",
+        "GHSA-pgfv-gvc5-prfg",
+        "GHSA-prpg-p95c-32fv",
+        "GHSA-qh6x-j82h-vpf9",
+        "GHSA-r364-m2j9-mf4h",
+        "GHSA-rhm9-gp5p-5248",
+        "GHSA-rhq2-3vr9-6mcr",
+        "GHSA-rvfh-h6c7-fc3c",
+        "GHSA-rvgh-pr46-x7gg",
+        "GHSA-v4q9-qgqf-7jwp",
+        "GHSA-wmjh-cpqj-4v6x",
+        "GHSA-xcgp-r7r8-2hc9",
+        "GHSA-xh2x-3mrm-fwqm"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "gradio-client",
+      "version": "2.7.2",
+      "filename": "gradio_client-2.7.2-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b5/56/ce1104ac287709af37628c4bd3b24f0e78c925facda3dc8915d10b787846/gradio_client-2.7.2-py3-none-any.whl",
+      "size_bytes": 64458,
+      "expected_sha256": "12c9d2d940df28eb8dce58eef61f5e808265ad87bbbca53704d1330aa701e5e2",
+      "upload_time_utc": "2026-10-02T18:35:43.078896Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "fsspec",
+        "httpx>=0.24.1",
+        "huggingface-hub<3.0,>=1.16.0",
+        "packaging",
+        "typing-extensions~=4.0"
+      ],
+      "required_by": [
+        "gradio",
+        "hf-gradio"
+      ],
+      "source_repository": "https://github.com/gradio-app/gradio",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/gradio-client/2.7.2/json",
+      "pypi_expected_core_metadata_sha256": "c379185aa00cd6e8b762e23dededf8e4f9c85853ae715ef29112323b551a6c31",
+      "license": "Apache-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/gradio-client/2.7.2/gradio_client-2.7.2-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "gradio-app/gradio",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "groovy",
+      "version": "0.1.2",
+      "filename": "groovy-0.1.2-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/28/27/3d6dcadc8a3214d8522c1e7f6a19554e33659be44546d44a2f7572ac7d2a/groovy-0.1.2-py3-none-any.whl",
+      "size_bytes": 14090,
+      "expected_sha256": "7f7975bab18c729a257a8b1ae9dcd70b7cafb1720481beae47719af57c35fa64",
+      "upload_time_utc": "2025-02-28T20:24:55.152168Z",
+      "requires_python": ">3.9",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/gradio-app/groovy",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/groovy/0.1.2/json",
+      "pypi_expected_core_metadata_sha256": "4e9483c0c0f3c969f94e12c4484521260387742132520c23d7c8d19e20a99534",
+      "license": "MIT",
+      "license_evidence": "PyPI classifier conflicts with Apache-2.0 text on upstream default branch; exact wheel license unresolved",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "size_bytes": 37515,
+      "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "upload_time_utc": "2025-04-24T03:35:24.344199Z",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "httpcore",
+        "httpcore2",
+        "uvicorn"
+      ],
+      "source_repository": "https://github.com/python-hyper/h11",
+      "declared_author": "Nathaniel J. Smith",
+      "pypi_release_metadata": "https://pypi.org/pypi/h11/0.16.0/json",
+      "pypi_expected_core_metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-vqfr-h8mv-ghfj"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "hf-gradio",
+      "version": "0.4.1",
+      "filename": "hf_gradio-0.4.1-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/30/2d/afff2ee87e75d8eb85c92bb8cf0e15b05c23c2ebd8fd8dec781d8601ed7f/hf_gradio-0.4.1-py3-none-any.whl",
+      "size_bytes": 4482,
+      "expected_sha256": "76b8cb8be6abe62d74c1ad2d35b42f0629db89aa9e1a8d033cecfe7c856eeab3",
+      "upload_time_utc": "2026-04-17T19:53:31.827135Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "gradio-client<3.0,>=2.0",
+        "typer"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/gradio-app/hf-gradio",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/hf-gradio/0.4.1/json",
+      "pypi_expected_core_metadata_sha256": "f3ae073ca654ea4a983162903f615d27c3c8880110a627f72097835950dd8263",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/f8/1e/1e8ecc05ef034e9a95c18ed32d2ec07905a7cd2ca611a9d88e25ee1f4850/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 4292483,
+      "expected_sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+      "upload_time_utc": "2026-10-30T10:04:22.875765Z",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/huggingface/xet-core.git",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+      "pypi_expected_core_metadata_sha256": "04d03dbf3d08734ec5a7cc8cfd7d93c05dda453a9ed0b20d83683ecdd64942e7",
+      "license": "Apache-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/hf-xet/1.8.0/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "huggingface/xet-core",
+            "workflow": "release.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+      "size_bytes": 78784,
+      "expected_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "upload_time_utc": "2025-04-24T22:06:20.566605Z",
+      "requires_python": ">=3.8",
+      "active_requirements": [
+        "certifi",
+        "h11>=0.16"
+      ],
+      "required_by": [
+        "httpx"
+      ],
+      "source_repository": "https://github.com/encode/httpcore",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "pypi_expected_core_metadata_sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.17.0",
+      "filename": "httpcore2-2.17.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/ec/0b/617a09b1d9c80717d1ab0c48184504504fa39ec784ee070b0f4aa2107f0a/httpcore2-2.17.0-py3-none-any.whl",
+      "size_bytes": 86100,
+      "expected_sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f",
+      "upload_time_utc": "2026-11-30T15:51:45.914872Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "h11>=0.16",
+        "truststore>=0.10"
+      ],
+      "required_by": [
+        "httpx2"
+      ],
+      "source_repository": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/httpcore2/2.17.0/json",
+      "pypi_expected_core_metadata_sha256": "6058e31daeba5b893bc1d0a697e870719850e85acf70481bb5f89c5b1b5b239b",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/httpcore2/2.17.0/httpcore2-2.17.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "pydantic/httpx2",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-7mj9-2mp8-4m2p"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "filename": "httpx-0.29.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl",
+      "size_bytes": 73532,
+      "expected_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "upload_time_utc": "2026-11-26T15:58:35.703131Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna"
+      ],
+      "required_by": [
+        "gradio",
+        "gradio-client",
+        "safehttpx"
+      ],
+      "source_repository": "https://github.com/encode/httpx",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/httpx/0.29.0/json",
+      "pypi_expected_core_metadata_sha256": "913e53018d89da3a9fd45ff4184940fc975902054997cc11768c2cb23f6da783",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-h8pj-cxx2-jfg2"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.17.0",
+      "filename": "httpx2-2.17.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl",
+      "size_bytes": 100259,
+      "expected_sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+      "upload_time_utc": "2026-11-30T15:51:47.481904Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "anyio>=4.10; sys_platform != \"emscripten\"",
+        "httpcore2==2.17.0; sys_platform != \"emscripten\"",
+        "idna>=3.18",
+        "truststore>=0.10; sys_platform != \"emscripten\"",
+        "typing-extensions>=4.5.0; python_version < \"3.13\""
+      ],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/pydantic/httpx2",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/httpx2/2.17.0/json",
+      "pypi_expected_core_metadata_sha256": "bbb982919f3f2d3d91a09751f2492c20fa9accbcb2e9a231d7ca2928615804ab",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/httpx2/2.17.0/httpx2-2.17.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "pydantic/httpx2",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-7mj9-2mp8-4m2p",
+        "GHSA-8xx6-hgc6-gc2m",
+        "GHSA-f2fp-rgf2-35cp",
+        "GHSA-h4x7-gw46-3wm6",
+        "GHSA-pf96-p4fj-6566"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "2.5.0",
+      "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl",
+      "size_bytes": 863578,
+      "expected_sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "upload_time_utc": "2026-11-26T15:42:19.807476Z",
+      "requires_python": ">=3.10.0",
+      "active_requirements": [
+        "click<9.0.0,>=8.4.2",
+        "filelock>=3.10.0",
+        "fsspec>=2023.5.0",
+        "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+        "httpx2<3,>=2.0.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "tqdm>=4.42.1",
+        "typing-extensions>=4.1.0"
+      ],
+      "required_by": [
+        "gradio",
+        "gradio-client"
+      ],
+      "source_repository": "https://github.com/huggingface/huggingface_hub",
+      "declared_author": "Hugging Face, Inc.",
+      "pypi_release_metadata": "https://pypi.org/pypi/huggingface-hub/2.5.0/json",
+      "pypi_expected_core_metadata_sha256": "e0266a91f9e432aa9169ab1c2f0b5078f8c14330456ca53ebf557d075185ca91",
+      "license": "Apache-2.0",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": "https://pypi.org/integrity/huggingface-hub/2.5.0/huggingface_hub-2.5.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "huggingface/huggingface_hub",
+            "workflow": "release.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "size_bytes": 69583,
+      "expected_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "upload_time_utc": "2026-09-17T14:11:03.168153Z",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "anyio",
+        "httpx",
+        "httpx2"
+      ],
+      "source_repository": "https://github.com/kjd/idna",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/idna/3.20/json",
+      "pypi_expected_core_metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/idna/3.20/idna-3.20-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "kjd/idna",
+            "workflow": "deploy.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-65pc-fj4g-8rjx",
+        "GHSA-jjg7-2v4v-x38h"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "size_bytes": 134899,
+      "expected_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "upload_time_utc": "2025-03-05T20:05:00.369721Z",
+      "requires_python": ">=3.7",
+      "active_requirements": [
+        "MarkupSafe>=2.0"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/pallets/jinja",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/jinja2/3.1.6/json",
+      "pypi_expected_core_metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+      "license": "BSD-3-Clause",
+      "license_evidence": "upstream license at tag 3.1.6; PyPI BSD classifier",
+      "pypi_provenance_url": "https://pypi.org/integrity/jinja2/3.1.6/jinja2-3.1.6-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "pallets/jinja",
+            "workflow": "publish.yaml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-462w-v97r-4m45",
+        "GHSA-8r7q-cvjq-x353",
+        "GHSA-cpwx-vrp4-4pq7",
+        "GHSA-fqh9-2qgg-h84h",
+        "GHSA-g3rq-g295-4j3m",
+        "GHSA-gmj6-6f8f-6699",
+        "GHSA-h5c8-rqwp-cp95",
+        "GHSA-h75v-3vvj-5mfj",
+        "GHSA-hj2j-77xm-mc5v",
+        "GHSA-q2x7-8rv6-6q7h"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+      "size_bytes": 96951,
+      "expected_sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "upload_time_utc": "2026-11-10T16:18:28.975379Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "mdurl~=0.1"
+      ],
+      "required_by": [
+        "rich"
+      ],
+      "source_repository": "https://github.com/executablebooks/markdown-it-py",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/markdown-it-py/4.3.0/json",
+      "pypi_expected_core_metadata_sha256": "d681c81bdf30501ff38f4ada3902d04c447c0949058eea47011308e301e9ef3e",
+      "license": "MIT",
+      "license_evidence": "PyPI classifier",
+      "pypi_provenance_url": "https://pypi.org/integrity/markdown-it-py/4.3.0/markdown_it_py-4.3.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "executablebooks/markdown-it-py",
+            "workflow": "tests.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-jrwr-5x3p-hvc3",
+        "GHSA-vrjv-mxr7-vjf8"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 22985,
+      "expected_sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+      "upload_time_utc": "2026-10-02T23:04:57.521810Z",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "gradio",
+        "jinja2"
+      ],
+      "source_repository": "https://github.com/pallets/markupsafe",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+      "pypi_expected_core_metadata_sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/markupsafe/3.0.4/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "pallets/markupsafe",
+            "workflow": "publish.yaml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "size_bytes": 9979,
+      "expected_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "upload_time_utc": "2022-08-14T12:40:09.779676Z",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "markdown-it-py"
+      ],
+      "source_repository": "https://github.com/executablebooks/mdurl",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/mdurl/0.1.2/json",
+      "pypi_expected_core_metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "license": "MIT",
+      "license_evidence": "upstream license at tag 0.1.2 and PyPI classifier",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 15720599,
+      "expected_sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+      "upload_time_utc": "2026-11-15T21:30:21.273988Z",
+      "requires_python": ">=3.12",
+      "active_requirements": [],
+      "required_by": [
+        "gradio",
+        "pandas"
+      ],
+      "source_repository": "https://github.com/numpy/numpy",
+      "declared_author": "Travis E. Oliphant et al.",
+      "pypi_release_metadata": "https://pypi.org/pypi/numpy/2.5.5/json",
+      "pypi_expected_core_metadata_sha256": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/numpy/2.5.5/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "numpy/numpy-release",
+            "workflow": "wheels.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-2fc2-6r4j-p65h",
+        "GHSA-5545-2q6w-2gh6",
+        "GHSA-6p56-wp2h-9hxr",
+        "GHSA-9fq2-x9r6-wfmf",
+        "GHSA-cw6w-4rcx-xphc",
+        "GHSA-f7c7-j99h-c22f",
+        "GHSA-fpfv-jqm9-f5jm",
+        "GHSA-frgw-fgh6-9g52"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl",
+      "size_bytes": 60335,
+      "expected_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+      "upload_time_utc": "2026-10-29T17:29:06.955093Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "typing-extensions>=4.5.0"
+      ],
+      "required_by": [
+        "fastapi"
+      ],
+      "source_repository": "https://github.com/open-telemetry/opentelemetry-python",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/opentelemetry-api/1.45.2/json",
+      "pypi_expected_core_metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+      "license": "Apache-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "orjson",
+      "version": "3.13.0",
+      "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/ea/8c/bb07c368abbf4021c4cd01c12edb526e00090f7f750ff1b88da6e6b6c7a6/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 130612,
+      "expected_sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641",
+      "upload_time_utc": "2026-10-07T14:08:30.041011Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/ijl/orjson",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/orjson/3.13.0/json",
+      "pypi_expected_core_metadata_sha256": "4b64a33cb3c47299ae9afe9919c67fb5159e89d086857a4fe74c727044c98612",
+      "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/orjson/3.13.0/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": null,
+            "kind": "GitHub",
+            "repository": "ijl/orjson",
+            "workflow": "artifact.yaml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-hx9q-6w63-j58v",
+        "GHSA-pwr2-4v36-6qpr"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "size_bytes": 140049,
+      "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "upload_time_utc": "2026-11-23T21:44:09.531657Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "gradio",
+        "gradio-client",
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/pypa/packaging",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/packaging/26.4/json",
+      "pypi_expected_core_metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/packaging/26.4/packaging-26.4-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "pypa/packaging",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "filename": "pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b3/23/bbcf4ce35c6d19c4b124a988bb7826ce524725468c714e2c25509809cecc/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 12029019,
+      "expected_sha256": "fd9db4e343bdea7949c1daa8c532839ebf3ab00176b435b51cd8528af1e3d045",
+      "upload_time_utc": "2026-11-30T17:13:04.804724Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "numpy>=2.0.2; python_version < \"3.14\"",
+        "python-dateutil>=2.9.0"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/pandas-dev/pandas",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/pandas/3.1.2/json",
+      "pypi_expected_core_metadata_sha256": "463b38570e8d529533e710e4026aba73a541a3a40a3edbbad31a6c68a30f0e49",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/pandas/3.1.2/pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "pandas-dev/pandas",
+            "workflow": "wheels.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 7144542,
+      "expected_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "upload_time_utc": "2026-10-16T22:15:50.093577Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/python-pillow/Pillow",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "pypi_expected_core_metadata_sha256": "dba7fdfe24e302f46bae562f55d66cc367c0618abae9894a1ebec93dc8f0e511",
+      "license": "MIT-CMU",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/pillow/13.0.0/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release-pypi",
+            "kind": "GitHub",
+            "repository": "python-pillow/Pillow",
+            "workflow": "wheels.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-22hg-r758-rrw9",
+        "GHSA-24rc-8hj2-v98c",
+        "GHSA-254f-3936-288h",
+        "GHSA-27h8-gf7j-v5hc",
+        "GHSA-332p-7hrc-92wf",
+        "GHSA-3c5c-7235-994j",
+        "GHSA-3f63-hfp8-52jq",
+        "GHSA-3j72-p6qg-6xp7",
+        "GHSA-3wvg-mj6g-m9cv",
+        "GHSA-3xv8-3j54-hgrp",
+        "GHSA-43fq-w8qq-v88h",
+        "GHSA-44wm-f244-xhp3",
+        "GHSA-4558-3h8r-v8xp",
+        "GHSA-45hq-cxwh-f6vc",
+        "GHSA-462x-pgg6-55fp",
+        "GHSA-4fx9-vc88-q2xc",
+        "GHSA-4rm8-3hmm-39fg",
+        "GHSA-4rr5-89j8-mwwm",
+        "GHSA-4x4j-2g7c-83w6",
+        "GHSA-56pw-mpj4-fxww",
+        "GHSA-57h3-9rgr-c24m",
+        "GHSA-58r4-6rv3-gfh8",
+        "GHSA-5gm3-px64-rw72",
+        "GHSA-5x8w-8jj5-q52h",
+        "GHSA-5x94-69rx-g8h2",
+        "GHSA-5xm2-6676-qcp9",
+        "GHSA-5xmw-vc9v-4wf2",
+        "GHSA-62p4-gmf7-7g93",
+        "GHSA-654x-cwwv-5j9c",
+        "GHSA-65qm-jvmh-6pqg",
+        "GHSA-6r8x-57c9-28j4",
+        "GHSA-74r2-7ff9-mjj2",
+        "GHSA-7534-mm45-c74v",
+        "GHSA-77gc-v2xv-rvvh",
+        "GHSA-78g4-xqwv-q3g8",
+        "GHSA-7mwm-ghpf-9vrm",
+        "GHSA-7r7m-5h27-29hp",
+        "GHSA-8843-m7mw-mxqm",
+        "GHSA-8g5g-8vmr-9782",
+        "GHSA-8ghj-p4vj-mr35",
+        "GHSA-8m9x-pxwq-j236",
+        "GHSA-8v84-f9pq-wr9x",
+        "GHSA-8vj2-vxx3-667w",
+        "GHSA-8xjq-8fcg-g5hw",
+        "GHSA-8xjv-v9xq-m5h9",
+        "GHSA-95q3-8gr9-gm8w",
+        "GHSA-98vv-pw6r-q6q4",
+        "GHSA-9hw9-ch79-4vh6",
+        "GHSA-9hx2-hgq2-2g4f",
+        "GHSA-9j59-75qj-795w",
+        "GHSA-9v9v-9qvf-h2hj",
+        "GHSA-c6hw-5grf-ff96",
+        "GHSA-cfh3-3jmp-rvhc",
+        "GHSA-cfmr-38g9-f2h7",
+        "GHSA-cp9v-662q-vvx9",
+        "GHSA-cqhg-xjhh-p8hf",
+        "GHSA-f2g6-542v-9j58",
+        "GHSA-f4w8-cv6p-x6r5",
+        "GHSA-f5g8-5qq7-938w",
+        "GHSA-fc9g-5qg7-mf45",
+        "GHSA-fj7v-r99m-22gq",
+        "GHSA-g4qv-2jxx-769h",
+        "GHSA-g6rj-rv7j-xwp4",
+        "GHSA-g7cr-3p24-7wf7",
+        "GHSA-g842-9rc4-69pw",
+        "GHSA-gg2r-wvfm-q9rx",
+        "GHSA-h5rf-vgqx-wjv2",
+        "GHSA-hf64-x4gq-p99h",
+        "GHSA-hggx-3h72-49ww",
+        "GHSA-hj69-c76v-86wr",
+        "GHSA-hjfx-8p6c-g7gx",
+        "GHSA-hr8g-f6r6-mr22",
+        "GHSA-hvr8-466p-75rh",
+        "GHSA-j4m9-6w36-pw47",
+        "GHSA-j6f7-g425-4gmx",
+        "GHSA-j7hp-h8jx-5ppr",
+        "GHSA-j7mj-748x-7p78",
+        "GHSA-jg86-v3jv-hrpm",
+        "GHSA-jgpv-4h4c-xhw3",
+        "GHSA-jjj6-mw9f-p565",
+        "GHSA-m2vv-5vj5-2hm7",
+        "GHSA-mrfp-p49p-3hf2",
+        "GHSA-mvg9-xffr-p774",
+        "GHSA-p43w-g3c5-g5mq",
+        "GHSA-p49h-hjvm-jg3h",
+        "GHSA-p4wg-p73j-c528",
+        "GHSA-p8hx-v2p6-rp84",
+        "GHSA-pchr-8j38-3x4p",
+        "GHSA-pg7v-jwj7-p798",
+        "GHSA-phj9-mv4w-65pm",
+        "GHSA-pw3c-h7wp-cvhx",
+        "GHSA-pwv6-vv43-88gr",
+        "GHSA-q45j-58j2-45rg",
+        "GHSA-q4mp-jvh2-76fj",
+        "GHSA-q5hq-fp76-qmrc",
+        "GHSA-r73j-pqj5-w3x7",
+        "GHSA-r7rm-8j6h-r933",
+        "GHSA-r854-96gq-rfg3",
+        "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rwr3-c2q8-gm56",
+        "GHSA-rwv7-3v45-hg29",
+        "GHSA-v9pc-9mvp-x87g",
+        "GHSA-v9pv-5gc8-w2m6",
+        "GHSA-vcqg-3p29-xw73",
+        "GHSA-vj42-xq3r-hr3r",
+        "GHSA-vjc4-5qp5-m44j",
+        "GHSA-vqcj-wrf2-7v73",
+        "GHSA-vx6w-vv9f-6gvg",
+        "GHSA-w4vg-rf63-f3j3",
+        "GHSA-w889-685w-c8fh",
+        "GHSA-whj4-6x5x-4v2j",
+        "GHSA-wjx4-4jcj-g98j",
+        "GHSA-wqgw-9xfh-qf2g",
+        "GHSA-x895-2wrm-hvp7",
+        "GHSA-xcvg-w56q-r89m",
+        "GHSA-xg8h-j46f-w952",
+        "GHSA-xgh8-jp6q-p5x8",
+        "GHSA-xj96-63gp-2gmr",
+        "GHSA-xrcv-f9gm-v42c",
+        "GHSA-xvh5-g6gv-559v"
+      ],
+      "artifact_status": "M2_VERIFIED_REUSE_CANDIDATE"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+      "size_bytes": 494865,
+      "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "upload_time_utc": "2026-11-19T12:57:37.688752Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4"
+      ],
+      "required_by": [
+        "fastapi",
+        "gradio",
+        "typer"
+      ],
+      "source_repository": "https://github.com/pydantic/pydantic",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "pypi_expected_core_metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/pydantic/2.14.4/pydantic-2.14.4-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "pydantic/pydantic",
+            "workflow": "ci.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-5jqp-qgf6-3pvh",
+        "GHSA-mr82-8j83-vxmv"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 2264846,
+      "expected_sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "upload_time_utc": "2026-11-19T12:54:13.244929Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "typing-extensions>=4.16.0"
+      ],
+      "required_by": [
+        "pydantic"
+      ],
+      "source_repository": "https://github.com/pydantic/pydantic/tree/main/pydantic-core",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+      "pypi_expected_core_metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pydub",
+      "version": "0.25.1",
+      "filename": "pydub-0.25.1-py2.py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/a6/53/d78dc063216e62fc55f6b2eebb447f6a4b0a59f55c8406376f76bf959b08/pydub-0.25.1-py2.py3-none-any.whl",
+      "size_bytes": 32327,
+      "expected_sha256": "65617e33033874b59d87db603aa1ed450633288aefead953b30bded59cb599a6",
+      "upload_time_utc": "2021-03-10T02:09:53.503020Z",
+      "requires_python": "",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/jiaaro/pydub",
+      "declared_author": "James Robert",
+      "pypi_release_metadata": "https://pypi.org/pypi/pydub/0.25.1/json",
+      "pypi_expected_core_metadata_sha256": "7f433cfd956d6e2628508f5e8d721e274dc9a3d03935b8bed15d5b56ab398989",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "size_bytes": 1250147,
+      "expected_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "upload_time_utc": "2026-08-17T08:02:44.912148Z",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "rich"
+      ],
+      "source_repository": "https://github.com/pygments/pygments",
+      "declared_author": "Matthäus G. Chajdas",
+      "pypi_release_metadata": "https://pypi.org/pypi/pygments/2.21.0/json",
+      "pypi_expected_core_metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+      "license": "BSD-2-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-5239-wwwm-4pmq",
+        "GHSA-9w8r-397f-prfh",
+        "GHSA-fff8-4w9p-7v76",
+        "GHSA-mrwq-x4v8-fh7p",
+        "GHSA-pq64-v7f5-gqh8"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+      "size_bytes": 92853,
+      "expected_sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "upload_time_utc": "2026-11-01T07:02:40.797470Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "tzdata"
+      ],
+      "required_by": [
+        "pandas"
+      ],
+      "source_repository": "https://github.com/dateutil/dateutil",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/python-dateutil/4.0.0/json",
+      "pypi_expected_core_metadata_sha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/python-dateutil/4.0.0/python_dateutil-4.0.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "dateutil/dateutil",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "filename": "python_multipart-0.0.34-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl",
+      "size_bytes": 32585,
+      "expected_sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+      "upload_time_utc": "2026-11-16T10:40:37.119518Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/Kludex/python-multipart",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/python-multipart/0.0.34/json",
+      "pypi_expected_core_metadata_sha256": "7ae5098b90f36f21872617324c84a25d7d8b44426810d0e3edcd16bea35bff31",
+      "license": "Apache-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/python-multipart/0.0.34/python_multipart-0.0.34-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "Kludex/python-multipart",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-2jv5-9r88-3w3p",
+        "GHSA-59g5-xgcq-4qw3",
+        "GHSA-5rvq-cxj2-64vf",
+        "GHSA-6jv3-5f52-599m",
+        "GHSA-mj87-hwqh-73pj",
+        "GHSA-pp6c-gr5w-3c5g",
+        "GHSA-v9pg-7xvm-68hf",
+        "GHSA-vffw-93wf-4j4q",
+        "GHSA-wp53-j4wj-2cfg"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "filename": "pytz-2026.6-py2.py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b6/25/564f3fc5b70c1398d706c51f2b1470d0ea0b1b2f96fee67877b6f5bdf3b6/pytz-2026.6-py2.py3-none-any.whl",
+      "size_bytes": 506321,
+      "expected_sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+      "upload_time_utc": "2026-10-29T09:05:45.140432Z",
+      "requires_python": null,
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/stub42/pytz.git",
+      "declared_author": "Stuart Bishop",
+      "pypi_release_metadata": "https://pypi.org/pypi/pytz/2026.6/json",
+      "pypi_expected_core_metadata_sha256": "25de974e5d389a44fdedb89074f9ce19de3c7ab685b682e9a945d1ab36fc60a5",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": "https://pypi.org/integrity/pytz/2026.6/pytz-2026.6-py2.py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "stub42/pytz",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "download_url": "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 849249,
+      "expected_sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "upload_time_utc": "2026-11-20T23:35:05.457744Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "gradio",
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/yaml/pyyaml",
+      "declared_author": "Kirill Simonov",
+      "pypi_release_metadata": "https://pypi.org/pypi/pyyaml/6.0.4/json",
+      "pypi_expected_core_metadata_sha256": "ad52ca347a4edcd0d4e10b51cd2e6e7107842313fa10c9206a70ce44ed65a760",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-3pqx-4fqf-j49f",
+        "GHSA-6757-jp84-gxfx",
+        "GHSA-8q59-q68h-6hv4",
+        "GHSA-rprw-h62v-c2w7"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "filename": "rich-15.0.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+      "size_bytes": 310654,
+      "expected_sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "upload_time_utc": "2026-04-12T08:24:02.830783Z",
+      "requires_python": ">=3.9.0",
+      "active_requirements": [
+        "markdown-it-py>=2.2.0",
+        "pygments<3.0.0,>=2.13.0"
+      ],
+      "required_by": [
+        "typer"
+      ],
+      "source_repository": "https://github.com/Textualize/rich",
+      "declared_author": "Will McGugan",
+      "pypi_release_metadata": "https://pypi.org/pypi/rich/15.0.0/json",
+      "pypi_expected_core_metadata_sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "safehttpx",
+      "version": "0.1.7",
+      "filename": "safehttpx-0.1.7-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/2e/a3/0f0b7d78e2f1eb9e8e1afbff1d2bff8d60144aee17aca51c065b516743dd/safehttpx-0.1.7-py3-none-any.whl",
+      "size_bytes": 8959,
+      "expected_sha256": "c4f4a162db6993464d7ca3d7cc4af0ffc6515a606dfd220b9f82c6945d869cde",
+      "upload_time_utc": "2025-10-24T18:30:08.733094Z",
+      "requires_python": ">3.9",
+      "active_requirements": [
+        "httpx"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/gradio-app/safehttpx",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/safehttpx/0.1.7/json",
+      "pypi_expected_core_metadata_sha256": "5be3880c8660a8d390e6ed5c22360612f338d05cb25020e2f6ca1218a7e4f449",
+      "license": "MIT",
+      "license_evidence": "PyPI classifier conflicts with Apache-2.0 text on upstream default branch; exact wheel license unresolved",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "semantic-version",
+      "version": "2.10.0",
+      "filename": "semantic_version-2.10.0-py2.py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/6a/23/8146aad7d88f4fcb3a6218f41a60f6c2d4e3a72de72da1825dc7c8f7877c/semantic_version-2.10.0-py2.py3-none-any.whl",
+      "size_bytes": 15552,
+      "expected_sha256": "de78a3b8e0feda74cabc54aab2da702113e33ac9d9eb9d2389bcf1f58b7d9177",
+      "upload_time_utc": "2022-05-26T13:35:21.206388Z",
+      "requires_python": ">=2.7",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/rbarrois/python-semanticversion",
+      "declared_author": "Raphaël Barrois",
+      "pypi_release_metadata": "https://pypi.org/pypi/semantic-version/2.10.0/json",
+      "pypi_expected_core_metadata_sha256": "7414d469a569046b6a246bfb1f105aab1b7abfdc32a95253f15432ea30159aa6",
+      "license": "BSD-2-Clause",
+      "license_evidence": "upstream license at tag 2.10.0; PyPI BSD classifier",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+      "size_bytes": 9755,
+      "expected_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "upload_time_utc": "2023-10-24T04:13:38.866125Z",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "typer"
+      ],
+      "source_repository": "https://github.com/sarugaku/shellingham",
+      "declared_author": "Tzu-ping Chung",
+      "pypi_release_metadata": "https://pypi.org/pypi/shellingham/1.5.4/json",
+      "pypi_expected_core_metadata_sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa",
+      "license": "ISC License",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "filename": "starlette-1.10.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl",
+      "size_bytes": 80571,
+      "expected_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "upload_time_utc": "2026-10-24T15:04:10.371825Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "anyio<5,>=4.0.0",
+        "typing-extensions>=4.10.0; python_version < \"3.13\""
+      ],
+      "required_by": [
+        "fastapi",
+        "gradio"
+      ],
+      "source_repository": "https://github.com/Kludex/starlette",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/starlette/1.10.0/json",
+      "pypi_expected_core_metadata_sha256": "82f72dde2c5c3c55d45d9461adce5e30973481f7f3e10b59e497bbc5b8abf598",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/starlette/1.10.0/starlette-1.10.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "Kludex/starlette",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-2c2j-9gv5-cj73",
+        "GHSA-3qj8-93xh-pwh2",
+        "GHSA-74m5-2c7w-9w3x",
+        "GHSA-7f5h-v6xp-fcq8",
+        "GHSA-82w8-qh3p-5jfq",
+        "GHSA-86qp-5c8j-p5mr",
+        "GHSA-93gm-qmq6-w238",
+        "GHSA-f96h-pmfr-66vw",
+        "GHSA-jp82-jpqv-5vv3",
+        "GHSA-qj8w-rv5x-2v9h",
+        "GHSA-v5gw-mw7f-84px",
+        "GHSA-wqp7-x3pw-xc5r",
+        "GHSA-x746-7m8f-x49c"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.14.0",
+      "filename": "tomlkit-0.14.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/b5/11/87d6d29fb5d237229d67973a6c9e06e048f01cf4994dee194ab0ea841814/tomlkit-0.14.0-py3-none-any.whl",
+      "size_bytes": 39310,
+      "expected_sha256": "592064ed85b40fa213469f81ac584f67a4f2992509a7c3ea2d632208623a3680",
+      "upload_time_utc": "2026-01-13T01:14:51.965142Z",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/sdispater/tomlkit",
+      "declared_author": "Sébastien Eustace",
+      "pypi_release_metadata": "https://pypi.org/pypi/tomlkit/0.14.0/json",
+      "pypi_expected_core_metadata_sha256": "2404b6a8b042bad3dbd0e0d5c0009fffc351fc718cf77bc1d908b4ead77565b9",
+      "license": "MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "size_bytes": 80199,
+      "expected_sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "upload_time_utc": "2026-09-11T07:25:14.599062Z",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "source_repository": "https://github.com/tqdm/tqdm",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/tqdm/4.70.1/json",
+      "pypi_expected_core_metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+      "license": "MPL-2.0 AND MIT",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": "https://pypi.org/integrity/tqdm/4.70.1/tqdm-4.70.1-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "tqdm/tqdm",
+            "workflow": "test.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-g7vv-2v7x-gj9p",
+        "GHSA-r7q7-xcjw-qx8q"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "size_bytes": 19017,
+      "expected_sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "upload_time_utc": "2026-10-12T22:27:30.377491Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "httpcore2",
+        "httpx2"
+      ],
+      "source_repository": "https://github.com/sethmlarson/truststore",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/truststore/0.10.5/json",
+      "pypi_expected_core_metadata_sha256": "1fd496f290853214e630d96f7163d2dd916f84ebe634b58aa827d6853e8f8610",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/truststore/0.10.5/truststore-0.10.5-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "deploy",
+            "kind": "GitHub",
+            "repository": "sethmlarson/truststore",
+            "workflow": "deploy.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "typer",
+      "version": "0.29.3",
+      "filename": "typer-0.29.3-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/d9/43/a3e7ce867dc4fa852f4223ada99d29bc9ba5faf32496b63ec587cd10a0d7/typer-0.29.3-py3-none-any.whl",
+      "size_bytes": 121082,
+      "expected_sha256": "1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c",
+      "upload_time_utc": "2026-11-26T08:20:49.527450Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "annotated-doc>=0.0.2",
+        "pydantic>=2.5.3",
+        "rich>=13.8.0",
+        "shellingham>=1.3.0"
+      ],
+      "required_by": [
+        "gradio",
+        "hf-gradio"
+      ],
+      "source_repository": "https://github.com/fastapi/typer",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/typer/0.29.3/json",
+      "pypi_expected_core_metadata_sha256": "bb68a603af045fc494ee1855f2ff8bddadcfe5ee950ecc80695400b8adf74201",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": null,
+      "pypi_provenance_claims": [],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "size_bytes": 45571,
+      "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "upload_time_utc": "2026-07-02T08:40:04.659120Z",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "anyio",
+        "fastapi",
+        "gradio",
+        "gradio-client",
+        "httpx2",
+        "huggingface-hub",
+        "opentelemetry-api",
+        "pydantic",
+        "pydantic-core",
+        "starlette",
+        "typing-inspection"
+      ],
+      "source_repository": "https://github.com/python/typing_extensions",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "pypi_expected_core_metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "license": "PSF-2.0",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/typing-extensions/4.16.0/typing_extensions-4.16.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "publish",
+            "kind": "GitHub",
+            "repository": "python/typing_extensions",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+      "size_bytes": 14874,
+      "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "upload_time_utc": "2026-11-04T14:13:22.616254Z",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "typing-extensions>=4.15.0"
+      ],
+      "required_by": [
+        "fastapi",
+        "pydantic"
+      ],
+      "source_repository": "https://github.com/pydantic/typing-inspection",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "pypi_expected_core_metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+      "license": "MIT",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/typing-inspection/0.4.5/typing_inspection-0.4.5-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "pydantic/typing-inspection",
+            "workflow": "ci.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+      "size_bytes": 348210,
+      "expected_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "upload_time_utc": "2026-10-28T09:57:07.276552Z",
+      "requires_python": ">=2",
+      "active_requirements": [],
+      "required_by": [
+        "python-dateutil"
+      ],
+      "source_repository": "https://github.com/python/tzdata",
+      "declared_author": "Python Software Foundation",
+      "pypi_release_metadata": "https://pypi.org/pypi/tzdata/2026.6/json",
+      "pypi_expected_core_metadata_sha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8",
+      "license": "Apache-2.0",
+      "license_evidence": "legacy PyPI License field",
+      "pypi_provenance_url": "https://pypi.org/integrity/tzdata/2026.6/tzdata-2026.6-py2.py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "release",
+            "kind": "GitHub",
+            "repository": "python/tzdata",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "filename": "uvicorn-0.55.0-py3-none-any.whl",
+      "download_url": "https://files.pythonhosted.org/packages/d2/05/3f8e143f2180eb21ed5e28b3c319143960c797c68852744c4d9116480928/uvicorn-0.55.0-py3-none-any.whl",
+      "size_bytes": 87457,
+      "expected_sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "upload_time_utc": "2026-11-28T13:03:49.635032Z",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "click>=7.0",
+        "h11>=0.8"
+      ],
+      "required_by": [
+        "gradio"
+      ],
+      "source_repository": "https://github.com/Kludex/uvicorn",
+      "declared_author": null,
+      "pypi_release_metadata": "https://pypi.org/pypi/uvicorn/0.55.0/json",
+      "pypi_expected_core_metadata_sha256": "279504d2833e541c6b986545e254fd32e20b4251a08c470c020b80259143ba14",
+      "license": "BSD-3-Clause",
+      "license_evidence": "PyPI License-Expression",
+      "pypi_provenance_url": "https://pypi.org/integrity/uvicorn/0.55.0/uvicorn-0.55.0-py3-none-any.whl/provenance",
+      "pypi_provenance_claims": [
+        {
+          "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+          "publisher": {
+            "environment": "pypi",
+            "kind": "GitHub",
+            "repository": "Kludex/uvicorn",
+            "workflow": "publish.yml"
+          }
+        }
+      ],
+      "pypi_vulnerability_count": 0,
+      "github_advisories_reviewed": [
+        "GHSA-33c7-2mpw-hg34",
+        "GHSA-f97h-2pfx-f59f"
+      ],
+      "artifact_status": "PROPOSED_NOT_APPROVED"
+    }
+  ]
+}

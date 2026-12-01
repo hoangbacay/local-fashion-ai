@@ -20,7 +20,7 @@
 - Bắt đầu sau khi xác minh M2 trên remote main tại `fb7743e`.
 - Trạng thái giao diện, preset/màu/seed và khóa thao tác fail-closed có kiểm thử độc lập. Bố cục và contract upload local đã ghi. [Thiết kế UI](UI_DESIGN.md)
 - **PASS** 60 unittest (55 M2 và hồi quy + 5 UI), Ruff và smoke tests. Gradio, listener, upload UI và browser smoke **NOT RUN**.
-- Chờ nhóm phê duyệt dependency runtime UI. M1B vẫn chặn chạy inference production.
+- Hồ sơ Gradio 6.32.0 có 52 wheel ứng viên, gồm Pillow M2. Cổng cài/chạy vẫn đóng. Trước khi trình nhóm runtime, cần làm rõ LICENSE của Groovy 0.1.2 và SafeHTTPX 0.1.7. M1B vẫn chặn chạy inference production. [Hồ sơ UI](UI_DEPENDENCIES.md)
 
 ## Definition of Done M0
 
