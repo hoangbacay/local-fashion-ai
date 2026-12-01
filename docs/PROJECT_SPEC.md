@@ -11,6 +11,10 @@ Local Fashion AI (LFA) là ứng dụng chỉnh sửa trang phục bằng text-b
 - Không hỗ trợ face swap, giả mạo khỏa thân, sexual deepfake, tình dục hóa trẻ vị thành niên hoặc chỉnh sửa nhạy cảm thiếu đồng thuận. Checkbox chỉ ghi nhận lời khai. Rà soát điều khoản, quyền riêng tư và pháp luật Việt Nam trước phát hành (**LEGAL REVIEW REQUIRED**).
 - Thử đồ từ ảnh sản phẩm, thư viện nhân vật/trang phục, lịch sử, tự tạo mask, xuất độ phân giải cao, nhiều engine, bộ cài và batch processing nằm ngoài MVP.
 
+## Phát triển cloud theo V3.2
+
+Chủ sở hữu chấp thuận giữ repository GitHub ở chế độ Public. Codex có thể tự động commit, push và cập nhật main sau khi đạt tiêu chí milestone, rà soát dữ liệu công khai và tuân thủ quy tắc nhánh. Milestone kế tiếp chỉ bắt đầu khi xác minh milestone trước đã tích hợp trên remote main. Tải artifact mới, cài/chạy lần đầu và triển khai trên PC cần phê duyệt riêng.
+
 ## Runtime mục tiêu
 
 Windows 11, GTX 1660 SUPER 6 GB GDDR6, RAM từ 64 GB. Baseline đề xuất 512 × 512, batch 1, 20 steps, CFG 7, Euler, scheduler Normal, seed cấu hình được và ưu tiên low VRAM. Chỉ bổ sung 512 × 768 sau kiểm thử. Xác minh tương thích driver, PyTorch, CUDA runtime và ComfyUI trước khi chốt. Xử lý OOM bằng thông báo rõ và lựa chọn cấu hình đã kiểm chứng. Chuyển CPU cần quyết định rõ của người dùng.

@@ -3,6 +3,7 @@
 | Quyết định | Trạng thái và cơ sở |
 | --- | --- |
 | Cloud-first, local-first | Đã xác định. S0–M6 làm trên cloud, M7 mới xác minh trực tiếp Windows/GPU khi được duyệt. |
+| GitHub Public và tự động hóa V3.2 | Chủ sở hữu chấp thuận giữ Public. Tự động commit, push và tích hợp có điều kiện sau test, rà soát bảo mật/diff và theo quy tắc nhánh. Kiểm chứng remote main trước khi bắt đầu mốc kế tiếp. Quyền này không thay đổi các cổng duyệt artifact, chi phí, PC và phát hành. |
 | MVP text-based inpainting | Đã xác định. Một adapter ComfyUI dùng native nodes. Mock chỉ dùng trong test. |
 | CPython 3.12 cho Foundation cloud | Dùng 3.12.14 có sẵn để kiểm thử mã nguồn trên Linux với dữ liệu tổng hợp. M0 dùng thư viện chuẩn. |
 | CPython 3.14 x64 bản có GIL cho ứng dụng Windows | Ưu tiên tạm thời vì lịch cập nhật binary chính thức và metadata Windows của Gradio, Pillow và các wheel native chính. Chốt sau khi khóa dependency và kiểm thử trên Windows. Môi trường Python của ComfyUI theo revision engine đã thẩm định. [Bằng chứng tương thích](PYTHON_COMPATIBILITY.md) |

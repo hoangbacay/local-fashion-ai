@@ -2,8 +2,8 @@
 
 - Tiến trình local chạy với quyền thường. Gradio và ComfyUI bind loopback, không share, không public tunnel. Xác minh chính sách telemetry theo phiên bản và kiểm tra offline ở M7.
 - Dùng nguồn chính thức và phiên bản đã khóa. Giữ TLS verification, kiểm tra hash/chữ ký khi có. Không chạy script tải trực tiếp, installer không rõ nguồn, custom nodes hoặc model pickle.
-- Giữ ảnh, log riêng tư và secret ngoài Git/CI. Chỉ dùng quyền GitHub của nền tảng trong repo được cấp. Kiểm tra staged files và lịch sử trước phát hành. Không gửi credential hoặc ảnh qua issue, PR hay chat.
-- Xin duyệt trước khi cài/đổi dependency, tải model/binary, chạy mã ngoài lần đầu, mở mạng, dùng tài nguyên trả phí, đổi kiến trúc lớn, quyền hoặc visibility, merge và release. Việc tải, cài/chạy và kiểm thử GPU trên PC phải được duyệt theo các cổng riêng.
+- Repository Public đã được duyệt. Giữ ảnh, log riêng tư, secret, wheel, binary, model và venv ngoài Git/CI. Kiểm tra diff, tệp staged và phạm vi lịch sử liên quan trước mọi push. Chỉ dùng quyền GitHub đã cấp và tuân thủ quy tắc nhánh, PR và review bắt buộc khi tích hợp.
+- Xin duyệt trước khi tải artifact mới, cài/đổi dependency, chạy mã ngoài lần đầu, mở mạng, dùng tài nguyên trả phí, đổi kiến trúc lớn, quyền hoặc visibility và phát hành. Việc tải, cài/chạy và kiểm thử GPU trên PC phải được duyệt theo các cổng riêng.
 - Không thay thiết lập Windows, Defender, Firewall, SmartScreen, UAC, driver hoặc cấp quyền quản trị để chạy app. Xem [kế hoạch Windows](../INSTALL_WINDOWS.md).
 
 ## Xử lý sự cố và báo cáo

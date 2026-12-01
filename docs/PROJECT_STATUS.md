@@ -1,6 +1,6 @@
 # Project status
 
-**M0 Foundation · CLOUD · V0.1.0 đang phát triển · Kiểm tra kỹ thuật PASS · Chờ nghiệm thu**
+**M0 Foundation · CLOUD · V0.1.0 đang phát triển · Kiểm tra kỹ thuật PASS · Chủ sở hữu duyệt có điều kiện theo V3.2**
 
 ## Definition of Done M0
 
@@ -14,13 +14,11 @@
 | Ruff và lock | **PASS**. Wheel Linux Ruff 0.17.6 khớp size/SHA-256 trước cài, cài offline theo lock và xác minh binary sau cài. `ruff check .` trả 0. Không cần sửa mã nguồn. |
 | Git, tài liệu và secret scan | **PASS** trong phạm vi M0. Review diff, mode tệp, Git exclusions và sáu nhóm mẫu credential. Wheel và venv ngoài checkout Git. [Hồ sơ bảo mật](security/DEPENDENCY_AUDIT.md) · [Manifest](../security/artifact-manifest.json) |
 | Giới hạn | Chữ ký, provenance, toàn bộ đồ thị advisory native, Windows, ComfyUI và GPU **NOT VERIFIED**. Build/cài package sản phẩm, CI, Pytest và secret scan chuyên dụng **NOT RUN**. |
-| Nghiệm thu/merge | **BLOCKED** cho PR M0 vào `main` trong khi S0 chưa vào `main`. Nhánh M0 sẵn sàng để chủ sở hữu review. |
+| Nghiệm thu | **PASS** cho các kiểm tra bắt buộc của Foundation trên cloud, được kiểm thử lại theo V3.2. Xác minh remote sau từng lần tích hợp. |
 
 ## GitHub ngày 2026-12-01
 
-- `main` ở `75d17af`, chỉ có README. `docs/s0-cloud-security` ở `e41c9d1`; xác minh S0 chưa vào `main`.
-- `feat/m0-foundation` bắt đầu lượt xác minh ở `a520747`. Kết quả cài đặt, lint và hồ sơ nghiệm thu được cập nhật trên nhánh này. GitHub CLI GraphQL trả `Forbidden`.
-- Trên điện thoại, mở hoặc dùng lại PR có base `main`, compare `docs/s0-cloud-security`, review và tự merge S0. Nếu có tùy chọn, **Create a merge commit** giữ ancestry S0. [Mở PR S0 thủ công](https://github.com/hoangbacay/local-fashion-ai/compare/main...docs/s0-cloud-security?expand=1)
-- Review riêng M0 qua diff từ nhánh S0. Sau khi S0 merge, xác minh lại base và danh sách file trước khi tạo PR M0 vào `main`. Nếu S0 squash/rebase, đối chiếu nội dung S0 trên `main` rồi tạo nhánh mới từ `main` để cherry-pick riêng các commit M0. [Diff M0 từ S0](https://github.com/hoangbacay/local-fashion-ai/compare/docs/s0-cloud-security...feat/m0-foundation)
-
-Dừng tại checkpoint nghiệm thu M0. M1 chưa bắt đầu.
+- Chủ sở hữu duyệt V3.2 cho repository Public. GitHub công khai hiển thị không có ruleset áp dụng hoặc legacy branch protection trên main.
+- S0 đã tích hợp fast-forward từ `75d17af` đến `e41c9d1`. Đã xác minh lại ref remote main sau push. Dùng fast-forward thông thường cho M0 sau rà soát các tree sẽ công bố.
+- Kiểm tra lại `unittest`, Ruff đã xác minh hash và hai smoke test trước khi tích hợp. Kết quả 15 PASS, 0 FAIL, 0 SKIP, lint và smoke PASS.
+- Chỉ bắt đầu M1 sau khi remote main chứa M0. Các cổng phê duyệt mới về artifact, chi phí, quyền và triển khai PC vẫn có hiệu lực.

@@ -13,4 +13,4 @@
 | M7 | V0.9.x | Windows preflight, xác minh artifact trước thực thi, inference và peak VRAM trên GTX 1660 SUPER, offline/privacy và regression. |
 | M8 | V1.0.0 | Đạt tiêu chí cloud và local, hoàn tất rà soát bảo mật/giấy phép, chuẩn bị release để chủ sở hữu duyệt. |
 
-Mỗi mốc có PR riêng. Tiếp tục sau nghiệm thu và chỉ khi được giao mốc kế tiếp. Model, binary, cài đặt và chạy mã ngoài lần đầu cần phê duyệt theo [quy trình artifact](security/ARTIFACT_VERIFICATION.md).
+Mỗi mốc có nhánh riêng. Từ V3.2, có thể tích hợp tự động khi tiêu chí đạt, diff và dữ liệu public đã rà soát và quy tắc nhánh cho phép. Dùng PR khi GitHub yêu cầu. Xác minh remote main sau từng mốc, theo thứ tự S0 rồi M0 trước khi bắt đầu M1. Model, binary, cài đặt và chạy mã ngoài lần đầu cần phê duyệt theo [quy trình artifact](security/ARTIFACT_VERIFICATION.md).

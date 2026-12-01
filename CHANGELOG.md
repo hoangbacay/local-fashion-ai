@@ -2,6 +2,7 @@
 
 ## V0.1.0 — đang phát triển
 
+- Ghi quy trình V3.2 cho repository Public, tự động hóa GitHub có điều kiện và cổng chuyển milestone sau khi xác minh remote main.
 - Tạo cấu trúc package, cấu hình loopback và lệnh kiểm tra cấu hình bằng thư viện chuẩn.
 - Thêm logging console với sự kiện cố định và engine interface độc lập transport.
 - Thêm unit tests chạy được bằng unittest và mock engine chỉ dùng trong kiểm thử.
