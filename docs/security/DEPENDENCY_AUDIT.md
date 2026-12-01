@@ -1,6 +1,6 @@
 # Thẩm định dependency M0
 
-**Metadata PASS · Artifact NOT VERIFIED · Cài đặt NOT RUN.** Lần kiểm tra lại ngày 2026-12-01 dùng PyPI và GitHub Advisory Database trên mạng cloud hiện có. Foundation và unit test dùng thư viện chuẩn. Ruff là công cụ ngoài duy nhất cần cho lint M0. [Lock đề xuất](../../requirements-dev.lock) chỉ khóa wheel Ruff cho CPython 3.12 trên Linux x86_64 với glibc từ 2.17. Pytest và artifact Windows được giữ trong hồ sơ để cân nhắc sau.
+**Ruff Linux · Nguồn, byte thực và cấu trúc wheel PASS · Chờ duyệt cài và chạy.** Kiểm tra ngày 2026-12-01 dùng PyPI, GitHub Advisory Database và kiểm tra tĩnh wheel đã tải trong cloud. Foundation và unit test dùng thư viện chuẩn. Ruff chỉ phục vụ lint M0. [Lock](../../requirements-dev.lock) chỉ khóa Ruff cho CPython 3.12 trên Linux x86_64 với glibc từ 2.17. Pytest và artifact Windows vẫn là ứng viên hoãn. [Manifest xác minh](../../security/artifact-manifest.json)
 
 ## Gói đề xuất
 
@@ -20,11 +20,11 @@ Cloud có CPython 3.12.14, x86_64 và glibc 2.41. Wheel Ruff Linux tương thíc
 
 ## Artifact ứng viên
 
-Bảng ghi kích thước, ngày đăng theo UTC và SHA-256 kỳ vọng từ PyPI Release JSON, đối chiếu cùng PyPI Simple API. Tám wheel đều có trạng thái `yanked=false`. Hash của cả tám tệp văn bản `.whl.metadata` cũng khớp khai báo PEP 658 trên PyPI Simple. Việc kiểm tra chỉ đọc metadata qua HTTPS. Wheel chưa tải, hash của tệp thực và chữ ký mật mã chưa xác minh.
+Bảng ghi kích thước, ngày đăng theo UTC và SHA-256 kỳ vọng từ PyPI Release JSON và PyPI Simple API. Lượt đối chiếu ứng viên xác nhận tám wheel đều có `yanked=false` và tám tệp văn bản `.whl.metadata` khớp khai báo PEP 658. Chỉ wheel Ruff Linux đã được duyệt tải và đối chiếu byte thực ở bước dưới.
 
 | Wheel | Nền tảng và phạm vi | Ngày UTC | Byte | SHA-256 kỳ vọng | Nguồn |
 | --- | --- | --- | ---: | --- | --- |
-| `ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | Linux x86_64, đề nghị duyệt cho lint M0 | 2026-11-19 | 10645279 | `aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4` | [PyPI CDN](https://files.pythonhosted.org/packages/be/48/3df7d81249fd69ee6a49519b149fb5d11e13118fd7d0e8d65329a237087b/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl) |
+| `ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | Linux x86_64, đã tải và kiểm tra tĩnh | 2026-11-19 | 10645279 | `aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4` | [PyPI CDN](https://files.pythonhosted.org/packages/be/48/3df7d81249fd69ee6a49519b149fb5d11e13118fd7d0e8d65329a237087b/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl) |
 | `ruff-0.17.6-py3-none-win_amd64.whl` | Windows x64, dự kiến | 2026-11-19 | 10365847 | `9cd2fd9923e9806b8b6b67a3469e2258e84bd4d21e45d5a1a690afdfb9c8e57d` | [PyPI CDN](https://files.pythonhosted.org/packages/4b/9d/18ba9730addfc7554c70d6f171fb8dc2c08e774d9fb2b98e7946ef845c59/ruff-0.17.6-py3-none-win_amd64.whl) |
 | `pytest-9.2.0-py3-none-any.whl` | Đa nền tảng, hoãn | 2026-10-27 | 411776 | `07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588` | [PyPI CDN](https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl) |
 | `iniconfig-2.3.1-py3-none-any.whl` | Đa nền tảng, phụ thuộc Pytest, hoãn | 2026-10-06 | 7552 | `9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7` | [PyPI CDN](https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl) |
@@ -34,6 +34,12 @@ Bảng ghi kích thước, ngày đăng theo UTC và SHA-256 kỳ vọng từ Py
 | `colorama-0.4.6-py2.py3-none-any.whl` | Windows theo marker Pytest, dự kiến | 2022-10-25 | 25335 | `4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6` | [PyPI CDN](https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl) |
 
 PyPI cung cấp bản ghi PEP 740 cho Pytest, iniconfig, packaging và pluggy. Tên artifact, SHA-256 trong bản ghi và danh tính workflow đều khớp thông tin dự kiến. Với Ruff, Pygments và Colorama, PyPI Simple không liệt kê bản ghi provenance cho wheel đã chọn. Đối chiếu dự án, maintainer công khai và checksum PyPI là bằng chứng hiện có cho các gói này. [Pytest](https://pypi.org/integrity/pytest/9.2.0/pytest-9.2.0-py3-none-any.whl/provenance) · [iniconfig](https://pypi.org/integrity/iniconfig/2.3.1/iniconfig-2.3.1-py3-none-any.whl/provenance) · [packaging](https://pypi.org/integrity/packaging/26.4/packaging-26.4-py3-none-any.whl/provenance) · [pluggy](https://pypi.org/integrity/pluggy/1.7.0/pluggy-1.7.0-py3-none-any.whl/provenance)
+
+## Xác minh tệp Ruff Linux
+
+- **PASS — nguồn và hash.** Hai API PyPI đồng nhất về URL HTTPS chính thức, kích thước, SHA-256 và `yanked=false`. Download trả HTTP 200. Byte thực có kích thước 10.645.279 và SHA-256 `aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4`. Wheel duy nhất nằm trong `/workspace/scratch/lfa-m0-wheelhouse/` ngoài checkout Git. [Chi tiết file trên PyPI](https://pypi.org/project/ruff/0.17.6/#ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
+- **PASS — cấu trúc và nội dung tĩnh.** Đọc chín mục ZIP trong bộ nhớ, gồm tám mục có hash và kích thước khớp với `RECORD`. Không thấy entry ngoài danh sách, đường dẫn bất thường, symlink, tệp mã hóa hoặc executable thừa. `METADATA` khớp PEP 658, ghi Python ≥3.7, MIT và không có `Requires-Dist`. Tag wheel khớp manylinux x86_64. Ba wrapper Python và LICENSE khớp từng byte với tag upstream. Native binary duy nhất có header ELF64 x86-64. Ghi hash riêng của binary trong manifest để đối chiếu nếu cài. [Nguồn upstream 0.17.6](https://github.com/astral-sh/ruff/tree/0.17.6) · [Manifest](../../security/artifact-manifest.json)
+- **PASS — Trusted Publishing do PyPI ghi nhận.** Trang chi tiết của đúng file ghi `Uploaded using Trusted Publishing? Yes`. **NOT VERIFIED — chữ ký và provenance độc lập.** Release JSON ghi `has_sig=false`, PyPI Simple không có provenance và endpoint PyPI Integrity trả 404. Bằng chứng công bố này xác nhận cơ chế upload do registry ghi nhận. Quy trình build và chữ ký vẫn chưa được xác minh độc lập. [Chi tiết file trên PyPI](https://pypi.org/project/ruff/0.17.6/#ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
 
 ## Lỗ hổng đã công bố
 
@@ -49,10 +55,10 @@ PyPI Release JSON trả danh sách `vulnerabilities` rỗng cho cả bảy pin. 
 
 Tìm kiếm từng package tên chính xác trên GitHub Advisory Database không trả kết quả cho [Ruff](https://github.com/advisories?query=ecosystem%3Apip+affects%3Aruff), [iniconfig](https://github.com/advisories?query=ecosystem%3Apip+affects%3Ainiconfig), [packaging](https://github.com/advisories?query=ecosystem%3Apip+affects%3Apackaging), [pluggy](https://github.com/advisories?query=ecosystem%3Apip+affects%3Apluggy) và [Colorama](https://github.com/advisories?query=ecosystem%3Apip+affects%3Acolorama). Đây là kết quả tra cứu theo thời điểm. Quy trình audit cài đặt và rà soát các thành phần đóng gói trong wheel còn **NOT RUN**.
 
-Truy vấn tên Ruff trong hệ Rust cũng không trả kết quả, nhưng không bao phủ các crate được liên kết vào native binary. Không thấy SBOM trong danh sách asset GitHub của release 0.17.6. Do chưa có danh mục thành phần chính xác của wheel, advisory dành cho các crate trong binary vẫn **NOT VERIFIED**. [GitHub Advisory Database](https://github.com/advisories?query=ecosystem%3Arust+affects%3Aruff) · [Release assets](https://github.com/astral-sh/ruff/releases/expanded_assets/0.17.6)
+**PASS trong phạm vi tra cứu — Ruff và một nhóm crate.** Tra cứu lại theo tên Ruff trong PyPI và GitHub Advisory Database không thấy cảnh báo áp dụng. Wheel có SBOM CycloneDX 1.5 với 330 mục thành phần, gồm 314 `required` và 16 `excluded`. Đối chiếu 27 tên crate `required` với 28 phiên bản, đọc 28 advisory và không thấy pin nào trong nhóm kiểm tra nằm trong dải ảnh hưởng. Ví dụ đã kiểm tra `rkyv 0.8.18`, `regex 1.13.1`, `crossbeam-channel 0.5.15` và `zip 9.5.1`. **NOT VERIFIED** cho toàn bộ đồ thị native và hành vi của binary. [GitHub Advisory Database](https://github.com/advisories?query=ecosystem%3Arust+affects%3Aruff) · [Advisory rkyv](https://github.com/advisories/GHSA-vfvv-c25p-m7mm)
 
 ## Phạm vi phê duyệt
 
-1. **Duyệt tải.** Một wheel Ruff 0.17.6 Linux x86_64 trong bảng cho cloud CPython 3.12. Sau khi tải vào `wheelhouse/`, đối chiếu kích thước và SHA-256, kiểm tra nội dung và chữ ký nếu có trước khi xin duyệt bước tiếp theo.
-2. **Duyệt cài và chạy.** Sau xác minh tệp, xin duyệt riêng để cài vào venv quyền thường trong workspace bằng `python -m pip install --no-index --find-links wheelhouse --only-binary=:all: --require-hashes --no-deps -r requirements-dev.lock` rồi chạy `python -m ruff check .`. Các lệnh cài và lint chưa chạy.
+1. **Duyệt tải — đã hoàn tất.** Một wheel Ruff 0.17.6 Linux x86_64 đã được tải vào staging ngoài checkout và xác minh theo phạm vi trên.
+2. **Duyệt cài và chạy — đang chờ.** Khi được duyệt, kiểm tra lại SHA-256 rồi cài offline vào venv quyền thường với `--no-index --find-links /workspace/scratch/lfa-m0-wheelhouse --only-binary=:all: --require-hashes --no-deps -r requirements-dev.lock`. Đối chiếu hash của binary đã cài với manifest trước khi gọi đúng đường dẫn binary trong venv với `check .`. Cài đặt và lint chưa chạy.
 3. **Phạm vi hoãn.** Các gói Pytest và artifact Windows chưa thuộc yêu cầu duyệt hiện tại. Unit test tiếp tục chạy bằng `unittest`. Windows dùng quy trình phê duyệt và xác minh riêng khi đến mốc tương ứng. [Kế hoạch Windows](../INSTALL_WINDOWS.md)

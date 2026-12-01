@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "publisher": "Astral Software",
+      "repository": "https://github.com/astral-sh/ruff",
+      "release": "https://github.com/astral-sh/ruff/releases/tag/0.17.6",
+      "registry": "PyPI",
+      "filename": "ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "format": "Python wheel containing a native executable",
+      "platform": "Linux x86_64, glibc >= 2.17",
+      "url": "https://files.pythonhosted.org/packages/be/48/3df7d81249fd69ee6a49519b149fb5d11e13118fd7d0e8d65329a237087b/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "python_requires": ">=3.7",
+      "license_expression": "MIT",
+      "python_dependencies": [],
+      "purpose": "M0 development-only lint on Codex Cloud",
+      "required_privileges": "Standard user in a project virtual environment",
+      "published_at_utc": "2026-11-19T15:56:09.785169Z",
+      "verification": {
+        "date": "2026-12-01",
+        "environment": "Codex Cloud Debian 13 x86_64, glibc 2.41, CPython 3.12.14",
+        "result": "PASS",
+        "scope": "Source, byte integrity, ZIP and RECORD, metadata, license and static package structure",
+        "expected_size_bytes": 10645279,
+        "actual_size_bytes": 10645279,
+        "expected_sha256": "aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4",
+        "actual_sha256": "aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4",
+        "core_metadata_sha256": "1c69fd41fc379184e6a05c90249589cf7289fb6548219aba2ea5a53594bcdad8",
+        "zip_member_count": 9,
+        "record_hashed_member_count": 8,
+        "upstream_text_files_matched": 4,
+        "license_file_sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18",
+        "native_executable": {
+          "member": "ruff-0.17.6.data/scripts/ruff",
+          "format": "ELF64 little-endian x86-64",
+          "size_bytes": 24536896,
+          "sha256": "8fb6a01bcc4c3e610aeb445642d4dbd928889bb0aee66aad50bbf9606414757d"
+        }
+      },
+      "publishing": {
+        "trusted_publishing_reported_by_pypi": true,
+        "yanked": false,
+        "pypi_signature_published": false,
+        "pypi_provenance_attestation_published": false
+      },
+      "security_review": {
+        "ruff_package_advisory_lookup": "No applicable advisory observed on PyPI or GitHub Advisory Database",
+        "sbom_format": "CycloneDX 1.5",
+        "sbom_sha256": "0b750237e234603778cf4c68103994b515db9526d38d03ea8959af8481ecdb85",
+        "sbom_required_entries": 314,
+        "sbom_excluded_entries": 16,
+        "crate_advisory_review": {
+          "checked_names": 27,
+          "checked_versions": 28,
+          "advisories_reviewed": 28,
+          "applicable_advisories_observed": 0,
+          "full_component_coverage": "NOT VERIFIED"
+        },
+        "remaining_risks": [
+          "No public PyPI attestation or signature to independently verify build provenance.",
+          "SBOM advisory coverage is partial and native behavior was not evaluated."
+        ]
+      },
+      "approval": {
+        "download": "APPROVED AND COMPLETED ON CODEX CLOUD",
+        "installation_and_execution": "PENDING OWNER APPROVAL"
+      }
+    }
+  ]
+}

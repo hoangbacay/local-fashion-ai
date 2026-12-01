@@ -1,6 +1,6 @@
 # Ứng viên và kế hoạch xác minh artifact
 
-Danh sách S0 là đề xuất để thẩm định. Xem hồ sơ M0 cập nhật cho [Python](../PYTHON_COMPATIBILITY.md) và [toolchain phát triển](DEPENDENCY_AUDIT.md). Chưa có artifact nào được duyệt để tải hoặc cài.
+Danh sách S0 là đề xuất để thẩm định. Xem hồ sơ M0 cập nhật cho [Python](../PYTHON_COMPATIBILITY.md) và [toolchain phát triển](DEPENDENCY_AUDIT.md). Riêng wheel Ruff Linux đã được duyệt tải và kiểm tra. Cài đặt và thực thi vẫn chờ duyệt.
 
 | Thành phần | Nguồn tham chiếu của dự án | Mốc và mục đích |
 | --- | --- | --- |
