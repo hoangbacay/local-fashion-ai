@@ -152,8 +152,15 @@ jobs:
           }
 
           $startBatch = Join-Path $scripts 'start.bat'
-          & $startBatch *> $null
-          if ($LASTEXITCODE -eq 0) { throw 'Startup succeeded without the project venv.' }
+          $previousPreference = $ErrorActionPreference
+          try {
+              $ErrorActionPreference = 'Continue'
+              & $startBatch *> $null
+              $startupCode = $LASTEXITCODE
+          } finally {
+              $ErrorActionPreference = $previousPreference
+          }
+          if ($startupCode -eq 0) { throw 'Startup succeeded without the project venv.' }
           Write-Output 'PASS: startup refused to launch without the project venv.'
 
           $existing = Join-Path $project '.venv'
