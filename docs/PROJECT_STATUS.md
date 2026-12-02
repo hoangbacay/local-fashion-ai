@@ -1,6 +1,6 @@
 # Project status
 
-**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS**
+**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 PARTIAL**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -20,6 +20,13 @@
 - **PASS cloud implementation.** Tkinter/ttk là MVP, dùng Pillow đã duyệt. Có dark mode VI/EN, preview/mask Canvas, preset, màu, seed, trạng thái, worker theo job, before/after và export không ghi đè. Engine và GPU chưa xác minh. [Thiết kế UI](UI_DESIGN.md)
 - **PASS** 70 unittest (gồm 9 desktop session và 1 ca file/preview/mask/export), Ruff, hai smoke test Foundation. Entrypoint GUI xử lý thiếu display với exit 2. GUI runtime và Windows **NOT VERIFIED**.
 - Không thêm wheel. Tcl/Tk là runtime native có sẵn trên cloud và cần thẩm định theo bản Windows. Hồ sơ Gradio giữ làm lịch sử. [Dependency desktop](DESKTOP_DEPENDENCIES.md)
+
+## M4 · Checkpoint bảo mật desktop
+
+- M3 đã tích hợp và xác minh trên GitHub tại `991a004` trước khi mở M4.
+- Trước decode, đối chiếu tệp đã chọn với descriptor đã mở và từ chối reparse point ở phần tử cuối. Trước export, xác minh lại PNG chuẩn hóa không có metadata ngoài whitelist và không tạo tệp khi payload sai.
+- **PASS** 73 unittest, gồm 3 hồi quy M4 cho thay tệp, export chứa metadata và hạn polling. Ruff và hai smoke test Foundation **PASS**. Rà soát file Git và mẫu credential đã thực hiện trước push.
+- **PARTIAL**. Kiểm thử GUI Windows, semantics đường dẫn trên Windows, quét secret chuyên dụng và toàn bộ advisory native Tcl/Tk/Pillow chưa xác minh. M1B vẫn chặn inference, đóng gói và triển khai PC. Không cập nhật main cho toàn bộ M4 ở checkpoint này.
 
 ## Definition of Done M0
 

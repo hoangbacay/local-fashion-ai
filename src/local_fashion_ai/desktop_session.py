@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 from threading import Thread
 from time import monotonic
 
-from local_fashion_ai._image_envelope import _MAX_IMAGE_BYTES
+from local_fashion_ai._image_envelope import _MAX_IMAGE_BYTES, ImageEnvelopeError, inspect_image
 from local_fashion_ai.backend import BackendError, FashionController, FashionOptions
 from local_fashion_ai.engines.base import EngineError, JobStatus
 
@@ -63,12 +63,18 @@ def _load_source(path: Path) -> tuple[bytes, tuple[int, int], Preview]:
     from local_fashion_ai.pillow_imaging import _decode
 
     path = _local_path(path)
-    if path.is_symlink() or not path.is_file():
+    selected = path.stat(follow_symlinks=False)
+    reparse_point = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    if not stat.S_ISREG(selected.st_mode) or (
+        getattr(selected, "st_file_attributes", 0) & reparse_point
+    ):
         raise BackendError("Choose a regular image file.")
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     flags |= getattr(os, "O_BINARY", 0)
     with os.fdopen(os.open(path, flags), "rb") as file:
         info = os.fstat(file.fileno())
+        if not os.path.samestat(selected, info):
+            raise BackendError("The selected image changed before opening.")
         if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= _MAX_IMAGE_BYTES:
             raise BackendError("Invalid local image size.")
         data = file.read(_MAX_IMAGE_BYTES + 1)
@@ -118,6 +124,10 @@ def _write_export(path: Path, data: bytes) -> None:
     path = _local_path(path)
     if path.suffix.lower() != ".png":
         raise BackendError("Choose a PNG file.")
+    try:
+        inspect_image(data, png=True, metadata_free=True)
+    except ImageEnvelopeError:
+        raise BackendError("Export requires a validated PNG without metadata.") from None
     # Publish atomically without overwriting an existing file or following its symlink.
     with NamedTemporaryFile(dir=path.parent, prefix=".lfa-", delete=False) as stage:
         temp_path = Path(stage.name)

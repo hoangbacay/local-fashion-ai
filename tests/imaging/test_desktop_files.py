@@ -1,10 +1,14 @@
+import os
 import unittest
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
+from local_fashion_ai.backend import BackendError
 from local_fashion_ai.desktop_session import Stroke, _encode_mask, _load_source, _write_export
 
 
@@ -29,3 +33,33 @@ class DesktopFilesTests(unittest.TestCase):
             _write_export(output, mask)
             self.assertEqual(output.read_bytes(), mask)
             self.assertEqual(sorted(Path(directory).iterdir()), [output, source])
+
+    def test_export_rejects_metadata_and_non_png_before_creating_any_file(self) -> None:
+        with TemporaryDirectory() as directory:
+            target = Path(directory) / "result.png"
+            info = PngInfo()
+            info.add_text("comment", "synthetic metadata")
+            with BytesIO() as buffer, Image.new("RGB", (64, 64)) as image:
+                image.save(buffer, format="PNG", pnginfo=info)
+                with self.assertRaises(BackendError):
+                    _write_export(target, buffer.getvalue())
+            with self.assertRaises(BackendError):
+                _write_export(target, b"not a PNG")
+            self.assertEqual(list(target.parent.iterdir()), [])
+
+    def test_preview_rejects_file_replaced_between_selection_check_and_open(self) -> None:
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "original.png"
+            replacement = Path(directory) / "replacement.png"
+            with Image.new("RGB", (64, 64), "red") as image:
+                image.save(source)
+            with Image.new("RGB", (64, 64), "blue") as image:
+                image.save(replacement)
+            original_open = os.open
+
+            def open_replacement(_path: Path, flags: int) -> int:
+                return original_open(replacement, flags)
+
+            with patch("local_fashion_ai.desktop_session.os.open", side_effect=open_replacement):
+                with self.assertRaises(BackendError):
+                    _load_source(source)

@@ -238,3 +238,23 @@ class DesktopSessionTests(unittest.TestCase):
         self.backend.cleanup.assert_not_called()
         self.assertTrue(session.cancel())
         self.backend.cancel.assert_called_with(JOB_ID)
+
+    def test_expired_job_stops_polling_without_losing_cancel_ownership(self) -> None:
+        now = [0.0]
+        session = DesktopSession(self.backend, verified=True, job_timeout=1, clock=lambda: now[0])
+        self.open_source(session)
+        self.backend.status.return_value = JobStatus.RUNNING
+        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.wait_for(session, lambda: session.status is JobStatus.RUNNING and not session.busy)
+        calls = self.backend.status.call_count
+        now[0] = 2.0
+        for _ in range(5):
+            session.poll()
+        self.assertEqual(session.error, "job_timeout")
+        self.assertIs(session.status, JobStatus.RUNNING)
+        self.assertEqual(self.backend.status.call_count, calls)
+        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.backend.cancel.return_value = True
+        self.assertTrue(session.cancel())
+        self.wait_for(session, lambda: session.status is JobStatus.CANCELLED and not session.busy)
+        self.backend.cancel.assert_called_once_with(JOB_ID)
