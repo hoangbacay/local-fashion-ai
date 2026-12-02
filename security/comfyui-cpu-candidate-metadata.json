@@ -1,0 +1,3477 @@
+{
+  "status": "METADATA_CANDIDATES_NOT_APPROVED_FOR_M1B",
+  "scope": "Vanilla ComfyUI mandatory requirements on CPython 3.12.14 Linux x86_64 glibc 2.41. No extras, drivers, GPU runtimes, Torchaudio, model or source archive bytes. Expected wheel hashes are registry values.",
+  "source": {
+    "version": "v0.47.0",
+    "commit": "4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+    "repository": "https://github.com/Comfy-Org/ComfyUI/tree/4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+    "required_manifest": "https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/requirements.txt",
+    "archive_url": "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+    "archive_size_bytes": null,
+    "expected_archive_sha256": null,
+    "license": "GPL-3.0",
+    "git_remote": "https://github.com/Comfy-Org/ComfyUI.git",
+    "git_tree": "f38afe1afbc9153f6aa6359973c9945b8adee412",
+    "github_tag_metadata": "https://api.github.com/repos/Comfy-Org/ComfyUI/git/ref/tags/v0.47.0",
+    "github_commit_metadata": "https://api.github.com/repos/Comfy-Org/ComfyUI/git/commits/4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+    "github_commit_signature": {
+      "verified": false,
+      "reason": "unsigned"
+    },
+    "proposed_source_verification": "Explicit acceptance of unsigned publisher commit before fetching exact Git source to isolated staging. No submodules or execution. Check commit and tree, run git fsck --strict, produce and hash local archive."
+  },
+  "required_roots": [
+    "comfyui-frontend-package==1.59.15",
+    "comfyui-workflow-templates==0.11.123",
+    "comfyui-embedded-docs==0.5.18",
+    "torch",
+    "torchsde",
+    "torchvision",
+    "numpy>=1.25.0",
+    "einops",
+    "transformers>=4.50.3",
+    "tokenizers>=0.13.3",
+    "sentencepiece",
+    "safetensors>=0.4.2",
+    "aiohttp>=3.11.8",
+    "yarl>=1.18.0",
+    "pyyaml",
+    "Pillow>=10.1.0",
+    "scipy",
+    "tqdm",
+    "psutil",
+    "alembic",
+    "SQLAlchemy>=2.0.0",
+    "filelock",
+    "av>=17.1.0",
+    "comfy-aimdo==0.6.0",
+    "comfy-kitchen==0.2.42",
+    "requests",
+    "simpleeval>=1.0.0",
+    "blake3"
+  ],
+  "upstream_nonessential_roots": [
+    "kornia>=0.7.1",
+    "spandrel",
+    "pydantic~=2.0",
+    "pydantic-settings~=2.0",
+    "PyOpenGL>=3.1.8",
+    "comfy-angle"
+  ],
+  "stats": {
+    "wheel_count": 80,
+    "wheel_bytes": 995082946,
+    "pep740_claims_present": 40
+  },
+  "proposed_static_download_group": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "order": "Verify exact Git source first, then stage and statically verify the new wheels.",
+    "new_wheel_count": 79,
+    "new_wheel_bytes": 987938404,
+    "reuse_verified_wheel": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "install_or_execute": false,
+    "weights_or_gpu_runtime_included": false
+  },
+  "advisories": {
+    "reviewed_unique": 344,
+    "fresh_package_names": 57,
+    "previous_unchanged_exact_pins": 23,
+    "matching_published_package_ranges": [],
+    "cross_package": {
+      "GHSA-7mj9-2mp8-4m2p": "Title says HTTPX2; affected package httpcore2 <2.10.0, selected 2.17.0."
+    },
+    "limit": "Native wheel components, bundled JS/templates/media, alternate ecosystems, cryptographic attestation and installed behavior not verified. Pillow native scope remains in M2 audit."
+  },
+  "candidates": [
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "filename": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl",
+      "size_bytes": 15038,
+      "expected_sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+      "upload_time_utc": "2026-07-01T17:11:54.055058Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/aiohappyeyeballs/2.7.1/json",
+        "core_metadata_sha256": "e68d1bf48aec9dcc2767343dedec25e12860085cba180e10bc3d3bdd031602ba",
+        "provenance_url": "https://pypi.org/integrity/aiohappyeyeballs/2.7.1/aiohappyeyeballs-2.7.1-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/aiohappyeyeballs",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/aio-libs/aiohappyeyeballs/issues",
+        "Changelog": "https://github.com/aio-libs/aiohappyeyeballs/blob/main/CHANGELOG.md",
+        "Documentation": "https://aiohappyeyeballs.readthedocs.io",
+        "Repository": "https://github.com/aio-libs/aiohappyeyeballs"
+      },
+      "license_summary": "PSF-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "filename": "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 1919630,
+      "expected_sha256": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584",
+      "upload_time_utc": "2026-10-11T01:00:32.548067Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/aiohttp/3.14.5/json",
+        "core_metadata_sha256": "50b29a2268649f7ce5b22c0a41b60896d246fee58e2a74b468f66848e469834c",
+        "provenance_url": "https://pypi.org/integrity/aiohttp/3.14.5/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/aiohttp",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: GitHub Actions": "https://github.com/aio-libs/aiohttp/actions?query=workflow%3ACI",
+        "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+        "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/aiohttp",
+        "Docs: Changelog": "https://docs.aiohttp.org/en/stable/changes.html",
+        "Docs: RTD": "https://docs.aiohttp.org",
+        "GitHub: issues": "https://github.com/aio-libs/aiohttp/issues",
+        "GitHub: repo": "https://github.com/aio-libs/aiohttp",
+        "Homepage": "https://github.com/aio-libs/aiohttp"
+      },
+      "license_summary": "Apache-2.0 AND MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/aiohttp/3.14.5/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "aiohappyeyeballs>=2.5.0",
+        "aiosignal>=1.4.0",
+        "attrs>=17.3.0",
+        "frozenlist>=1.1.1",
+        "multidict<8.0,>=4.5",
+        "propcache>=0.2.0",
+        "typing_extensions>=4.4; python_version < \"3.13\"",
+        "yarl<2.0,>=1.25.1"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-24c4-3p7v-29cm",
+        "GHSA-27mf-ghqm-j3j8",
+        "GHSA-28qf-cpwq-vmc2",
+        "GHSA-2fqr-mr3j-6wp8",
+        "GHSA-2g87-pp6c-29x5",
+        "GHSA-2vrm-gr82-f7m5",
+        "GHSA-3rp8-rxj8-mvjw",
+        "GHSA-3wq7-rqq7-wx6j",
+        "GHSA-45c4-8wx5-qw6w",
+        "GHSA-494j-54xm-rwp3",
+        "GHSA-4fvr-rgm6-gqmc",
+        "GHSA-4m7w-qmgq-4wj5",
+        "GHSA-54jq-c3m8-4m76",
+        "GHSA-5h86-8mv2-jq9f",
+        "GHSA-5m98-qgg9-wh84",
+        "GHSA-5pv8-vvhc-h7jv",
+        "GHSA-5rmc-48h2-hvcm",
+        "GHSA-5wr8-gcqf-gqf3",
+        "GHSA-63hf-3vf5-4wqf",
+        "GHSA-63hw-fmq6-xxg2",
+        "GHSA-69f9-5gxw-wvc2",
+        "GHSA-6cjc-53gc-5rqm",
+        "GHSA-6jhg-hg63-jvvf",
+        "GHSA-6mq8-rvhq-8wgg",
+        "GHSA-7gpw-8wmc-pm8g",
+        "GHSA-8495-4g3g-x7pr",
+        "GHSA-8qpw-xqxj-h4r2",
+        "GHSA-9548-qrrj-x5pj",
+        "GHSA-966j-vmvw-g2g9",
+        "GHSA-9x8q-7h8h-wcw9",
+        "GHSA-9xw5-w5jj-pvcg",
+        "GHSA-c427-h43c-vf67",
+        "GHSA-cq5v-8q36-5273",
+        "GHSA-f9xw-jh8m-3mwq",
+        "GHSA-fh55-r93g-j68g",
+        "GHSA-g3cq-j2xw-wf74",
+        "GHSA-g84x-mcqj-x9qq",
+        "GHSA-gfw2-4jvh-wgfg",
+        "GHSA-gx76-c99x-2c96",
+        "GHSA-h4cc-hm5h-fmm9",
+        "GHSA-hcc4-c3v8-rx92",
+        "GHSA-hg6j-4rv6-33pg",
+        "GHSA-hpj7-wq8m-9hgp",
+        "GHSA-jg22-mg44-37j8",
+        "GHSA-jj3x-wxrx-4x23",
+        "GHSA-jm3w-gw2p-xjfj",
+        "GHSA-jwhx-xcg6-8xhj",
+        "GHSA-m5qp-6w8w-w647",
+        "GHSA-m6qw-4cw2-hm4m",
+        "GHSA-mfx4-hv73-q22v",
+        "GHSA-mq44-7p77-q5h7",
+        "GHSA-mqqc-3gqh-h2x8",
+        "GHSA-mwh4-6h8g-pg8w",
+        "GHSA-p998-jp59-783m",
+        "GHSA-pjjw-qhg8-p2p9",
+        "GHSA-pqxq-w44r-73xw",
+        "GHSA-pw86-h8fm-j323",
+        "GHSA-q3qx-c6g2-7pw2",
+        "GHSA-qvrw-v9rv-5rjx",
+        "GHSA-rwqr-c348-m5wr",
+        "GHSA-v6wp-4m6f-gcjg",
+        "GHSA-w2fm-2cpv-w7v5",
+        "GHSA-xcgm-r5h9-7989",
+        "GHSA-xgw8-8ccx-rmqh",
+        "GHSA-xx9p-xxvh-7g8j"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "filename": "aiosignal-1.4.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl",
+      "size_bytes": 7490,
+      "expected_sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+      "upload_time_utc": "2025-07-03T22:54:42.156277Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/aiosignal/1.4.0/json",
+        "core_metadata_sha256": "09247ef1da8bc696728d47130e702e4307f6f7d101d6c485bff9f3a71ce7008d",
+        "provenance_url": "https://pypi.org/integrity/aiosignal/1.4.0/aiosignal-1.4.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/aiosignal",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: GitHub Actions": "https://github.com/aio-libs/aiosignal/actions",
+        "Chat: Gitter": "https://gitter.im/aio-libs/Lobby",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/aiosignal",
+        "Docs: RTD": "https://docs.aiosignal.org",
+        "GitHub: issues": "https://github.com/aio-libs/aiosignal/issues",
+        "GitHub: repo": "https://github.com/aio-libs/aiosignal",
+        "Homepage": "https://github.com/aio-libs/aiosignal"
+      },
+      "license_summary": "Apache 2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl.metadata",
+      "requires_python": ">=3.9",
+      "active_requirements": [
+        "frozenlist>=1.1.0",
+        "typing-extensions>=4.2; python_version < \"3.13\""
+      ],
+      "required_by": [
+        "aiohttp"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "filename": "alembic-1.20.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl",
+      "size_bytes": 270355,
+      "expected_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+      "upload_time_utc": "2026-10-22T03:24:37.667799Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/alembic/1.20.1/json",
+        "core_metadata_sha256": "a7251d864147d4676f916be5888c1a2252a4f1db87a70cdf1d9b1dfa322cbe4e",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://alembic.sqlalchemy.org/en/latest/changelog.html",
+        "Documentation": "https://alembic.sqlalchemy.org/en/latest/",
+        "Homepage": "https://alembic.sqlalchemy.org",
+        "Issue Tracker": "https://github.com/sqlalchemy/alembic/issues/",
+        "Source": "https://github.com/sqlalchemy/alembic/"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/alembic/1.20.1/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "Mako",
+        "SQLAlchemy>=2.0",
+        "typing-extensions>=4.12"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+      "size_bytes": 5286,
+      "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "upload_time_utc": "2026-11-18T11:06:54.096802Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/annotated-doc/0.0.7/json",
+        "core_metadata_sha256": "7b36072110a2525e9689d3acf2d2e88876cfe231a44512ceb584ca06267c0276",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/fastapi/annotated-doc/release-notes.md",
+        "Documentation": "https://github.com/fastapi/annotated-doc",
+        "Homepage": "https://github.com/fastapi/annotated-doc",
+        "Issues": "https://github.com/fastapi/annotated-doc/issues",
+        "Repository": "https://github.com/fastapi/annotated-doc"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/annotated-doc/0.0.7/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "typer"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+      "size_bytes": 13427,
+      "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "upload_time_utc": "2026-07-23T20:16:12.938651Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+        "core_metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/annotated-types/annotated-types/releases",
+        "Homepage": "https://github.com/annotated-types/annotated-types",
+        "Source": "https://github.com/annotated-types/annotated-types"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "pydantic"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+      "size_bytes": 134521,
+      "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "upload_time_utc": "2026-11-01T11:20:05.590351Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/anyio/4.16.0/json",
+        "core_metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+        "provenance_url": "https://pypi.org/integrity/anyio/4.16.0/anyio-4.16.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "agronholm/anyio",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://anyio.readthedocs.io/en/stable/versionhistory.html",
+        "Documentation": "https://anyio.readthedocs.io/en/latest/",
+        "Issue tracker": "https://github.com/agronholm/anyio/issues",
+        "Source code": "https://github.com/agronholm/anyio"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/anyio/4.16.0/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\""
+      ],
+      "required_by": [
+        "httpx2"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-3w57-8xmc-8v26",
+        "GHSA-5p39-cfhj-2xmp",
+        "GHSA-82r6-8w77-94w6"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+      "size_bytes": 67548,
+      "expected_sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "upload_time_utc": "2026-03-19T14:22:23.645947Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/attrs/26.1.0/json",
+        "core_metadata_sha256": "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc",
+        "provenance_url": "https://pypi.org/integrity/attrs/26.1.0/attrs-26.1.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release-pypi",
+              "kind": "GitHub",
+              "repository": "python-attrs/attrs",
+              "workflow": "pypi-package.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://www.attrs.org/en/stable/changelog.html",
+        "Documentation": "https://www.attrs.org/",
+        "Funding": "https://github.com/sponsors/hynek",
+        "GitHub": "https://github.com/python-attrs/attrs",
+        "Tidelift": "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/attrs/26.1.0/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "av",
+      "version": "19.0.2",
+      "filename": "av-19.0.2-cp312-abi3-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e1/7f/9f1237feb894afa472ef834aa1fbfe4d6398f28dc7e86a1b418650204c36/av-19.0.2-cp312-abi3-manylinux_2_28_x86_64.whl",
+      "size_bytes": 34990159,
+      "expected_sha256": "9c1da7aad0fa6c13b4a5c1e7985be0d13f8526a96284573acaf3d55ead6d3fe8",
+      "upload_time_utc": "2026-10-21T03:44:37.637254Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/av/19.0.2/json",
+        "core_metadata_sha256": "2885b8f6756f2654c61ec51b9acd17c6d7db54c37a47cb54b025353dde3ff302",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/PyAV-Org/PyAV/issues",
+        "Source Code": "https://github.com/PyAV-Org/PyAV",
+        "homepage": "https://pyav.basswood.io"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/av/19.0.2/json",
+      "requires_python": ">=3.12",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "blake3",
+      "version": "1.0.11",
+      "filename": "blake3-1.0.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/38/e3/0578c88bf4c268db7f529620788a6db9478927b1c1412ca2c19124bba864/blake3-1.0.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 381348,
+      "expected_sha256": "33424c686b291c7682b5816fe9320466dbc0a457ef7e15c273c804a2d70fea70",
+      "upload_time_utc": "2026-10-08T08:55:48.503444Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/blake3/1.0.11/json",
+        "core_metadata_sha256": "2f15e7a74eee31a34ce638658d096dadbda21844f00dac70b2e7acaf28a4179c",
+        "provenance_url": "https://pypi.org/integrity/blake3/1.0.11/blake3-1.0.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": null,
+              "kind": "GitHub",
+              "repository": "oconnor663/blake3-py",
+              "workflow": "dists.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/oconnor663/blake3-py",
+        "Source Code": "https://github.com/oconnor663/blake3-py"
+      },
+      "license_summary": "CC0-1.0 OR Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/38/e3/0578c88bf4c268db7f529620788a6db9478927b1c1412ca2c19124bba864/blake3-1.0.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "size_bytes": 127913,
+      "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "upload_time_utc": "2026-11-20T23:37:48.117638Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/certifi/2026.11.20/json",
+        "core_metadata_sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+        "provenance_url": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "certifi/python-certifi",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/certifi/python-certifi",
+        "Source": "https://github.com/certifi/python-certifi"
+      },
+      "license_summary": "MPL-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl.metadata",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "requests"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-248v-346w-9cwc",
+        "GHSA-43fp-rhv2-5gv8",
+        "GHSA-6q48-6c7w-9gw2",
+        "GHSA-xqr8-7jwr-rhp7"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "size_bytes": 257134,
+      "expected_sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+      "upload_time_utc": "2026-11-23T02:43:57.512884Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/charset-normalizer/3.5.3/json",
+        "core_metadata_sha256": "e2670ffc491022ebfae4daab957be0b54fdde29dabbdfea1e104c58d664f98e3",
+        "provenance_url": "https://pypi.org/integrity/charset-normalizer/3.5.3/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "jawah/charset_normalizer",
+              "workflow": "cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+        "Code": "https://github.com/jawah/charset_normalizer",
+        "Documentation": "https://charset-normalizer.readthedocs.io/",
+        "Issue tracker": "https://github.com/jawah/charset_normalizer/issues"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "requests"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "size_bytes": 126163,
+      "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "upload_time_utc": "2026-11-06T17:36:59.287013Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/click/8.5.1/json",
+        "core_metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+        "provenance_url": "https://pypi.org/integrity/click/8.5.1/click-8.5.1-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "pallets/click",
+              "workflow": "publish.yaml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changes": "https://click.palletsprojects.com/page/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://click.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/click/"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/click/8.5.1/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfy-aimdo",
+      "version": "0.6.0",
+      "filename": "comfy_aimdo-0.6.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e1/b7/4df602266532178ee08e267747a4a31aded7c81738a0c4482303ce004fa2/comfy_aimdo-0.6.0-py3-none-any.whl",
+      "size_bytes": 25555,
+      "expected_sha256": "0f71c893f030303dea339fdf6e300414661dadabbb3f03d3e7c5b3c4a632c0fb",
+      "upload_time_utc": "2026-10-21T23:20:19.038052Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfy-aimdo/0.6.0/json",
+        "core_metadata_sha256": "bfc276df15dc6da6a184cf9ca4f98d623fad33bab16476d69abe33e7d7da1999",
+        "provenance_url": "https://pypi.org/integrity/comfy-aimdo/0.6.0/comfy_aimdo-0.6.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": null,
+              "kind": "GitHub",
+              "repository": "Comfy-Org/comfy-aimdo",
+              "workflow": "build-wheels.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Repository": "https://github.com/Comfy-Org/comfy-aimdo"
+      },
+      "license_summary": "GPL-3.0",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/Comfy-Org/comfy-aimdo/blob/v0.6.0/LICENSE",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfy-kitchen",
+      "version": "0.2.42",
+      "filename": "comfy_kitchen-0.2.42-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e0/75/ae3d8709f146433f2e2437be4a5480bb1534ec6d69e83348e4942193cf37/comfy_kitchen-0.2.42-py3-none-any.whl",
+      "size_bytes": 278089,
+      "expected_sha256": "20f4668e02291161495b71ab3568d38dbbbaafd6915fac7ea5a11fa6aa83051b",
+      "upload_time_utc": "2026-11-21T23:37:26.838736Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfy-kitchen/0.2.42/json",
+        "core_metadata_sha256": "c677d34c4dd9fe413cb940618f0c064fbb0b3207cb2adec1c9f1aaafb16d12ca",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/Comfy-Org/comfy-kitchen"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/e0/75/ae3d8709f146433f2e2437be4a5480bb1534ec6d69e83348e4942193cf37/comfy_kitchen-0.2.42-py3-none-any.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-embedded-docs",
+      "version": "0.5.18",
+      "filename": "comfyui_embedded_docs-0.5.18-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ab/b2/407ae48b1ea01a6a86cca7a50b44c38206f4d722a019f127fbec1d72fce8/comfyui_embedded_docs-0.5.18-py3-none-any.whl",
+      "size_bytes": 26304864,
+      "expected_sha256": "654cd287f30b52b460d7bffb4c4de4d6720f679aeee0b1ce1a7f468bf251ede9",
+      "upload_time_utc": "2026-11-30T17:04:46.498751Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-embedded-docs/0.5.18/json",
+        "core_metadata_sha256": "bb7dacf58535fb0e07730b847a56eeab417904223ef00fd4c1664df57df2088f",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "repository": "https://github.com/Comfy-Org/embedded-docs"
+      },
+      "license_summary": "GPL-3.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-embedded-docs/0.5.18/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-frontend-package",
+      "version": "1.59.15",
+      "filename": "comfyui_frontend_package-1.59.15-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d5/f6/f6950ee29b49543cc0071fad7dfd2e66b8b3f27e5647033a70bb040dd8d3/comfyui_frontend_package-1.59.15-py3-none-any.whl",
+      "size_bytes": 30475646,
+      "expected_sha256": "99dbed2d3e3d84240983bbfcb9cc023b10afe51b22b08d6a6b833a8c39621ac8",
+      "upload_time_utc": "2026-11-25T05:22:28.418607Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-frontend-package/1.59.15/json",
+        "core_metadata_sha256": "a467f82255c6dc681ea2e52b2700f442570712ccd3eed4e3a519ba7244febcb3",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/ComfyUI_frontend"
+      },
+      "license_summary": "GPL-3.0",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/Comfy-Org/ComfyUI_frontend/blob/v1.59.15/LICENSE",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates",
+      "version": "0.11.123",
+      "filename": "comfyui_workflow_templates-0.11.123-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/db/8e863f0836b9b4f9dbae60cba3fceeaf1faa3766d290b6ca3e0097aab196/comfyui_workflow_templates-0.11.123-py3-none-any.whl",
+      "size_bytes": 11054,
+      "expected_sha256": "2c501e27ddf1420977a4fce5261c3635c4d130c25f0ce9085d90f77428e4da5e",
+      "upload_time_utc": "2026-11-30T18:31:25.859261Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates/0.11.123/json",
+        "core_metadata_sha256": "eb80c724e636994c84cebbcbe3e39e06c961d4863e3cbc3786cef61bcd940645",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/ad/db/8e863f0836b9b4f9dbae60cba3fceeaf1faa3766d290b6ca3e0097aab196/comfyui_workflow_templates-0.11.123-py3-none-any.whl.metadata",
+      "requires_python": ">=3.9",
+      "active_requirements": [
+        "comfyui-workflow-templates-core==0.3.413",
+        "comfyui-workflow-templates-json==0.1.148",
+        "comfyui-workflow-templates-media-api==0.3.84",
+        "comfyui-workflow-templates-media-assets-01==0.1.48",
+        "comfyui-workflow-templates-media-assets-02==0.1.36",
+        "comfyui-workflow-templates-media-assets-03==0.1.6",
+        "comfyui-workflow-templates-media-image==0.3.160",
+        "comfyui-workflow-templates-media-other==0.3.229",
+        "comfyui-workflow-templates-media-video==0.3.101"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-core",
+      "version": "0.3.413",
+      "filename": "comfyui_workflow_templates_core-0.3.413-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/18/5f/f7f4c36d66e7a60be5aec64b068d2b8a54b142409453f3ec193163b7aa54/comfyui_workflow_templates_core-0.3.413-py3-none-any.whl",
+      "size_bytes": 94788,
+      "expected_sha256": "8358cbd173645375c6c08d94834c612a7f3d8f934e68277828e66d76a2f034e9",
+      "upload_time_utc": "2026-11-30T18:31:00.317704Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-core/0.3.413/json",
+        "core_metadata_sha256": "e86bf3ba459b080700422e25ec4cf33a6e386be4cbb11b9e6a6954f0a649485d",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-core/0.3.413/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-json",
+      "version": "0.1.148",
+      "filename": "comfyui_workflow_templates_json-0.1.148-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5e/69/941379779d75e9febfab13c8f2cc344305204eda9b4c99c3b5fd8176e275/comfyui_workflow_templates_json-0.1.148-py3-none-any.whl",
+      "size_bytes": 5029507,
+      "expected_sha256": "3126fcdf5cdfb9faee48d8f4a2f6db052da79b04a262dadacdfb362212e11b6b",
+      "upload_time_utc": "2026-11-30T18:31:08.600754Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-json/0.1.148/json",
+        "core_metadata_sha256": "dadbc452c700e9f16ab8e9ac67b734d2fe52b3e4dcf4079ad27a84080b70c7eb",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-json/0.1.148/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-api",
+      "version": "0.3.84",
+      "filename": "comfyui_workflow_templates_media_api-0.3.84-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/35/47/e4c723615b396f75893049af38a4b53bcb0e8944418819bb0e0d72f342e8/comfyui_workflow_templates_media_api-0.3.84-py3-none-any.whl",
+      "size_bytes": 100148800,
+      "expected_sha256": "c2d6a5999ac39e4f37f47ae231c92557defe5addb2cc6ab5c11410b4d5a2910a",
+      "upload_time_utc": "2026-06-30T21:14:32.562092Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-api/0.3.84/json",
+        "core_metadata_sha256": "dd0d06a73bcbc7a8f5dffbe09d96aa9cce396624ff38f1856ca194bd437b89e9",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-api/0.3.84/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-assets-01",
+      "version": "0.1.48",
+      "filename": "comfyui_workflow_templates_media_assets_01-0.1.48-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7c/4c/39858b7dd6036fae44e15baf6eb5e55671291d25b9e0931bc0956ce12055/comfyui_workflow_templates_media_assets_01-0.1.48-py3-none-any.whl",
+      "size_bytes": 94172110,
+      "expected_sha256": "7733ed12867e95e6b8b39be20bcc73579c28e97e5a44086ffb977cc2c1c78c43",
+      "upload_time_utc": "2026-09-23T17:08:15.950779Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-01/0.1.48/json",
+        "core_metadata_sha256": "1e99bc0a349adc6df28e3dd9e4ad158107c21a279fcda113fde3212d546b999a",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-01/0.1.48/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-assets-02",
+      "version": "0.1.36",
+      "filename": "comfyui_workflow_templates_media_assets_02-0.1.36-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7c/da/c18abf0dfe84a295395b394fbf5d022a0a6ecb6509405162b38688353337/comfyui_workflow_templates_media_assets_02-0.1.36-py3-none-any.whl",
+      "size_bytes": 91314138,
+      "expected_sha256": "2ddacdd76e2adec35c0a5c3b4aa009e827bd6892b2f3e8a61d28e2a9874f08c8",
+      "upload_time_utc": "2026-11-20T17:10:28.966402Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-02/0.1.36/json",
+        "core_metadata_sha256": "e73a0f3c07a0b97865bed8b77327c4856e952f397b05557aa790c8dea190a7a4",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-02/0.1.36/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-assets-03",
+      "version": "0.1.6",
+      "filename": "comfyui_workflow_templates_media_assets_03-0.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a9/0f/2124f736fa0b44f6d7935b9e05ac033a6db3ad02425f5d257ce1af646fbd/comfyui_workflow_templates_media_assets_03-0.1.6-py3-none-any.whl",
+      "size_bytes": 18854211,
+      "expected_sha256": "7a7c2c21855724cf4d5ab6837e95f9f2364175abf02e03c3c3e96c8679e71bc5",
+      "upload_time_utc": "2026-11-30T18:31:16.647583Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-03/0.1.6/json",
+        "core_metadata_sha256": "e511767d45a98003f4e7639d89ed3026c86641e1f4df930a0adb42cb537e9d00",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-assets-03/0.1.6/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-image",
+      "version": "0.3.160",
+      "filename": "comfyui_workflow_templates_media_image-0.3.160-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/bd/2e/aa57dc75cc2a73921d8472a398678e1ac40c011756ad0ab2dfe41eb0ba15/comfyui_workflow_templates_media_image-0.3.160-py3-none-any.whl",
+      "size_bytes": 89401690,
+      "expected_sha256": "d4a5c5541c7088f6adb1c7da41f5d7c1c14a037eda6a61cd8b4b76c251faaa93",
+      "upload_time_utc": "2026-06-30T21:14:50.371671Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-image/0.3.160/json",
+        "core_metadata_sha256": "042daef6e310900e50194b49c4f7beb15a6ca6f418e86f7bb71aff4ab9fd6bd1",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-image/0.3.160/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-other",
+      "version": "0.3.229",
+      "filename": "comfyui_workflow_templates_media_other-0.3.229-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/46/feed5492a2def46fee71a52fcbb3b7443a048e402c40bedfaaebcc6fa234/comfyui_workflow_templates_media_other-0.3.229-py3-none-any.whl",
+      "size_bytes": 89097925,
+      "expected_sha256": "ce3d98fa9d84b914c335fe5c9bc903cfefbe1932b1bc3cb6baef7f371b4bd435",
+      "upload_time_utc": "2026-06-30T21:15:07.270912Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-other/0.3.229/json",
+        "core_metadata_sha256": "348fb4677ae8a3058b3c14a4de943aa5a5cce59f2ac02824b64cdc34619ba2c3",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-other/0.3.229/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "comfyui-workflow-templates-media-video",
+      "version": "0.3.101",
+      "filename": "comfyui_workflow_templates_media_video-0.3.101-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e5/9e/49e1fbe9f05df7e4410a8d485af2a2d6fe80b247d44b3bfa7166c54012ef/comfyui_workflow_templates_media_video-0.3.101-py3-none-any.whl",
+      "size_bytes": 104342671,
+      "expected_sha256": "6270fd61c8c3931b6f0031abac7d4c90ced624de6c7918bff85b89e6c3d7493c",
+      "upload_time_utc": "2026-06-30T21:15:25.107806Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/comfyui-workflow-templates-media-video/0.3.101/json",
+        "core_metadata_sha256": "5e3bf503651b6f85834318d845faf6eeba8ac6413fdc3f6f0a44a85c77fb78f9",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Upstream": "https://github.com/Comfy-Org/workflow_templates"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/comfyui-workflow-templates-media-video/0.3.101/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "comfyui-workflow-templates"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "filename": "einops-0.8.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl",
+      "size_bytes": 65638,
+      "expected_sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "upload_time_utc": "2026-01-26T04:13:18.546466Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/einops/0.8.2/json",
+        "core_metadata_sha256": "0bd65db043688a44f4a29608c1cba521c932f7ff76f238bbd869441e15012653",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/arogozhnikov/einops"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl.metadata",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.2",
+      "filename": "filelock-4.3.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl",
+      "size_bytes": 244905,
+      "expected_sha256": "02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b",
+      "upload_time_utc": "2026-11-27T22:58:31.010906Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/filelock/4.3.2/json",
+        "core_metadata_sha256": "64c1959acbca5fe7e975e4c64b2ff0d91a10b752fed23b30fb1a219e3a6a5e4e",
+        "provenance_url": "https://pypi.org/integrity/filelock/4.3.2/filelock-4.3.2-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "tox-dev/filelock",
+              "workflow": "release.yaml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://py-filelock.readthedocs.io/en/latest/changelog.html",
+        "Documentation": "https://py-filelock.readthedocs.io",
+        "Homepage": "https://github.com/tox-dev/filelock",
+        "Source": "https://github.com/tox-dev/filelock",
+        "Tracker": "https://github.com/tox-dev/filelock/issues"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/filelock/4.3.2/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "torch"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-2g95-wg33-c5x2",
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-6627-m3xw-93mp",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9c4x-gm8v-wgc4",
+        "GHSA-9j6q-wvj5-jgjg",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-crv4-6mhj-j5jh",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fj95-fr6c-h845",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jqc4-5cvw-7w85",
+        "GHSA-m462-7rxw-wvpg",
+        "GHSA-qmgc-5h2g-mvrw",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-w853-jp5j-5j7f",
+        "GHSA-wfhq-q4j2-c37m"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "filename": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "size_bytes": 242411,
+      "expected_sha256": "494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383",
+      "upload_time_utc": "2025-10-06T05:36:09.801664Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/frozenlist/1.8.0/json",
+        "core_metadata_sha256": "946c22dc9f7e2c76f2d698f00a4306dbe49a820e2b3f1a0e22fe5286cbec35f1",
+        "provenance_url": "https://pypi.org/integrity/frozenlist/1.8.0/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/frozenlist",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: Github Actions": "https://github.com/aio-libs/frozenlist/actions",
+        "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+        "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+        "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/frozenlist",
+        "Docs: Changelog": "https://github.com/aio-libs/frozenlist/blob/master/CHANGES.rst#changelog",
+        "Docs: RTD": "https://frozenlist.aio-libs.org",
+        "GitHub: issues": "https://github.com/aio-libs/frozenlist/issues",
+        "GitHub: repo": "https://github.com/aio-libs/frozenlist",
+        "Homepage": "https://github.com/aio-libs/frozenlist"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp",
+        "aiosignal"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "size_bytes": 221738,
+      "expected_sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "upload_time_utc": "2026-09-18T17:50:41.341146Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+        "core_metadata_sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://filesystem-spec.readthedocs.io/en/latest/changelog.html",
+        "Documentation": "https://filesystem-spec.readthedocs.io/en/latest/",
+        "Homepage": "https://github.com/fsspec/filesystem_spec"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "torch"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-27vj-qcqg-25rc"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "size_bytes": 37515,
+      "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "upload_time_utc": "2025-04-24T03:35:24.344199Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/h11/0.16.0/json",
+        "core_metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/python-hyper/h11"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl.metadata",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "httpcore2"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-vqfr-h8mv-ghfj"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/1e/1e8ecc05ef034e9a95c18ed32d2ec07905a7cd2ca611a9d88e25ee1f4850/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 4292483,
+      "expected_sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+      "upload_time_utc": "2026-10-30T10:04:22.875765Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+        "core_metadata_sha256": "04d03dbf3d08734ec5a7cc8cfd7d93c05dda453a9ed0b20d83683ecdd64942e7",
+        "provenance_url": "https://pypi.org/integrity/hf-xet/1.8.0/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "huggingface/xet-core",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://huggingface.co/docs/hub/xet/index",
+        "Homepage": "https://github.com/huggingface/xet-core",
+        "Issues": "https://github.com/huggingface/xet-core/issues",
+        "Repository": "https://github.com/huggingface/xet-core.git"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.17.0",
+      "filename": "httpcore2-2.17.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ec/0b/617a09b1d9c80717d1ab0c48184504504fa39ec784ee070b0f4aa2107f0a/httpcore2-2.17.0-py3-none-any.whl",
+      "size_bytes": 86100,
+      "expected_sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f",
+      "upload_time_utc": "2026-11-30T15:51:45.914872Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/httpcore2/2.17.0/json",
+        "core_metadata_sha256": "6058e31daeba5b893bc1d0a697e870719850e85acf70481bb5f89c5b1b5b239b",
+        "provenance_url": "https://pypi.org/integrity/httpcore2/2.17.0/httpcore2-2.17.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "pydantic/httpx2",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/httpcore2/2.17.0/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "h11>=0.16",
+        "truststore>=0.10"
+      ],
+      "required_by": [
+        "httpx2"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-7mj9-2mp8-4m2p"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.17.0",
+      "filename": "httpx2-2.17.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl",
+      "size_bytes": 100259,
+      "expected_sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+      "upload_time_utc": "2026-11-30T15:51:47.481904Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/httpx2/2.17.0/json",
+        "core_metadata_sha256": "bbb982919f3f2d3d91a09751f2492c20fa9accbcb2e9a231d7ca2928615804ab",
+        "provenance_url": "https://pypi.org/integrity/httpx2/2.17.0/httpx2-2.17.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "pydantic/httpx2",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/httpx2/2.17.0/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "anyio>=4.10; sys_platform != \"emscripten\"",
+        "httpcore2==2.17.0; sys_platform != \"emscripten\"",
+        "idna>=3.18",
+        "truststore>=0.10; sys_platform != \"emscripten\"",
+        "typing-extensions>=4.5.0; python_version < \"3.13\""
+      ],
+      "required_by": [
+        "huggingface-hub"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-7mj9-2mp8-4m2p",
+        "GHSA-8xx6-hgc6-gc2m",
+        "GHSA-f2fp-rgf2-35cp",
+        "GHSA-h4x7-gw46-3wm6",
+        "GHSA-pf96-p4fj-6566"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "2.5.0",
+      "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl",
+      "size_bytes": 863578,
+      "expected_sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "upload_time_utc": "2026-11-26T15:42:19.807476Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/huggingface-hub/2.5.0/json",
+        "core_metadata_sha256": "e0266a91f9e432aa9169ab1c2f0b5078f8c14330456ca53ebf557d075185ca91",
+        "provenance_url": "https://pypi.org/integrity/huggingface-hub/2.5.0/huggingface_hub-2.5.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "huggingface/huggingface_hub",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/huggingface/huggingface_hub"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl.metadata",
+      "requires_python": ">=3.10.0",
+      "active_requirements": [
+        "click<9.0.0,>=8.4.2",
+        "filelock>=3.10.0",
+        "fsspec>=2023.5.0",
+        "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+        "httpx2<3,>=2.0.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "tqdm>=4.42.1",
+        "typing-extensions>=4.1.0"
+      ],
+      "required_by": [
+        "kernels",
+        "tokenizers",
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "size_bytes": 69583,
+      "expected_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "upload_time_utc": "2026-09-17T14:11:03.168153Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/idna/3.20/json",
+        "core_metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+        "provenance_url": "https://pypi.org/integrity/idna/3.20/idna-3.20-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "kjd/idna",
+              "workflow": "deploy.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/kjd/idna/blob/master/HISTORY.md",
+        "Issue tracker": "https://github.com/kjd/idna/issues",
+        "Source": "https://github.com/kjd/idna"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/idna/3.20/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "anyio",
+        "httpx2",
+        "requests",
+        "yarl"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-65pc-fj4g-8rjx",
+        "GHSA-jjg7-2v4v-x38h"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "size_bytes": 134899,
+      "expected_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "upload_time_utc": "2025-03-05T20:05:00.369721Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/jinja2/3.1.6/json",
+        "core_metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+        "provenance_url": "https://pypi.org/integrity/jinja2/3.1.6/jinja2-3.1.6-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "pallets/jinja",
+              "workflow": "publish.yaml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changes": "https://jinja.palletsprojects.com/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://jinja.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/jinja/"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/pallets/jinja/blob/3.1.6/LICENSE.txt",
+      "requires_python": ">=3.7",
+      "active_requirements": [
+        "MarkupSafe>=2.0"
+      ],
+      "required_by": [
+        "torch"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-462w-v97r-4m45",
+        "GHSA-8r7q-cvjq-x353",
+        "GHSA-cpwx-vrp4-4pq7",
+        "GHSA-fqh9-2qgg-h84h",
+        "GHSA-g3rq-g295-4j3m",
+        "GHSA-gmj6-6f8f-6699",
+        "GHSA-h5c8-rqwp-cp95",
+        "GHSA-h75v-3vvj-5mfj",
+        "GHSA-hj2j-77xm-mc5v",
+        "GHSA-q2x7-8rv6-6q7h"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "kernels",
+      "version": "0.19.1",
+      "filename": "kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/91/be/55a5ac9c9307bbeeb66cd864e33fad90799198677a063c677cdeece98413/kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 2672474,
+      "expected_sha256": "e17104ea57199cac5fa61623c2dbc0a643a902e3c0acdefc574c332a57e0266c",
+      "upload_time_utc": "2026-11-27T12:53:53.710459Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/kernels/0.19.1/json",
+        "core_metadata_sha256": "d646b313d45e5eeb09b1d45bbc6223541ed08065586682c84511cb3a084526d2",
+        "provenance_url": "https://pypi.org/integrity/kernels/0.19.1/kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "huggingface/kernels",
+              "workflow": "publish_kernels.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/huggingface/kernels"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/91/be/55a5ac9c9307bbeeb66cd864e33fad90799198677a063c677cdeece98413/kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "huggingface-hub>=1.32.0",
+        "packaging>=20.0",
+        "pyyaml>=6",
+        "tomlkit>=0.13.3"
+      ],
+      "required_by": [
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "mako",
+      "version": "1.4.3",
+      "filename": "mako-1.4.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl",
+      "size_bytes": 80164,
+      "expected_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+      "upload_time_utc": "2026-09-22T20:54:33.128860Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/mako/1.4.3/json",
+        "core_metadata_sha256": "39ea65f21e706265428ea6f2925520f419a10f0113a59318192ed38175d8838b",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://docs.makotemplates.org",
+        "Homepage": "https://www.makotemplates.org/",
+        "Issue Tracker": "https://github.com/sqlalchemy/mako"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/mako/1.4.3/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "MarkupSafe>=2.0"
+      ],
+      "required_by": [
+        "alembic"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-2h4p-vjrc-8xpq",
+        "GHSA-5639-2j2p-m4mx",
+        "GHSA-7q8x-38mc-p84f",
+        "GHSA-v92g-xgxw-vvmm",
+        "GHSA-v973-fxgf-6xhp"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+      "size_bytes": 96951,
+      "expected_sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "upload_time_utc": "2026-11-10T16:18:28.975379Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/markdown-it-py/4.3.0/json",
+        "core_metadata_sha256": "d681c81bdf30501ff38f4ada3902d04c447c0949058eea47011308e301e9ef3e",
+        "provenance_url": "https://pypi.org/integrity/markdown-it-py/4.3.0/markdown_it_py-4.3.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "executablebooks/markdown-it-py",
+              "workflow": "tests.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://markdown-it-py.readthedocs.io",
+        "Homepage": "https://github.com/executablebooks/markdown-it-py"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "PyPI license classifier",
+      "license_source": "https://pypi.org/pypi/markdown-it-py/4.3.0/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "mdurl~=0.1"
+      ],
+      "required_by": [
+        "rich"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-jrwr-5x3p-hvc3",
+        "GHSA-vrjv-mxr7-vjf8"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 22985,
+      "expected_sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+      "upload_time_utc": "2026-10-02T23:04:57.521810Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+        "core_metadata_sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+        "provenance_url": "https://pypi.org/integrity/markupsafe/3.0.4/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "pallets/markupsafe",
+              "workflow": "publish.yaml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changes": "https://markupsafe.palletsprojects.com/page/changes/",
+        "Chat": "https://discord.gg/pallets",
+        "Documentation": "https://markupsafe.palletsprojects.com/",
+        "Donate": "https://palletsprojects.com/donate",
+        "Source": "https://github.com/pallets/markupsafe/"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/markupsafe/3.0.4/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "jinja2",
+        "mako"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "size_bytes": 9979,
+      "expected_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "upload_time_utc": "2022-08-14T12:40:09.779676Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/mdurl/0.1.2/json",
+        "core_metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/executablebooks/mdurl"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/executablebooks/mdurl/blob/0.1.2/LICENSE",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "markdown-it-py"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "size_bytes": 536198,
+      "expected_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "upload_time_utc": "2023-03-07T16:47:09.197171Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/mpmath/1.3.0/json",
+        "core_metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Source": "https://github.com/fredrik-johansson/mpmath",
+        "Tracker": "https://github.com/fredrik-johansson/mpmath/issues"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/mpmath/mpmath/blob/1.3.0/LICENSE",
+      "requires_python": "",
+      "active_requirements": [],
+      "required_by": [
+        "sympy"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-f865-m6cq-j9vx"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "filename": "multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/43/50/6bd8600b4843f0a9d939e0cc0f4160f4c727bd6c69e4f7e294a1caa93db8/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 516796,
+      "expected_sha256": "1fb8c1a3480c130c3a6422d5f16f3cad6552bf08c2089dd288ba7134649183b5",
+      "upload_time_utc": "2026-10-24T20:40:13.481493Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/multidict/7.2.1/json",
+        "core_metadata_sha256": "679ab105e4019e3f8923f30b19ea5cbf358e21d8a1832ea3f2b6755112ac9276",
+        "provenance_url": "https://pypi.org/integrity/multidict/7.2.1/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/multidict",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: GitHub": "https://github.com/aio-libs/multidict/actions",
+        "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+        "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+        "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/multidict",
+        "Docs: Changelog": "https://multidict.aio-libs.org/en/latest/changes/",
+        "Docs: RTD": "https://multidict.aio-libs.org",
+        "GitHub: issues": "https://github.com/aio-libs/multidict/issues",
+        "GitHub: repo": "https://github.com/aio-libs/multidict",
+        "Homepage": "https://github.com/aio-libs/multidict"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/multidict/7.2.1/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp",
+        "yarl"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-54p9-h82j-f925"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "filename": "networkx-3.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "size_bytes": 2142205,
+      "expected_sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "upload_time_utc": "2026-09-21T16:45:14.609636Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/networkx/3.7/json",
+        "core_metadata_sha256": "ffcf42a343af6ffc54ff9cc4c09cf9638cd73b131370f395abd11b630186c90c",
+        "provenance_url": "https://pypi.org/integrity/networkx/3.7/networkx-3.7-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "networkx/networkx",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/networkx/networkx/issues",
+        "Documentation": "https://networkx.org/documentation/stable/",
+        "Homepage": "https://networkx.org/",
+        "Source Code": "https://github.com/networkx/networkx"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/networkx/3.7/json",
+      "requires_python": "!=3.14.1,>=3.12",
+      "active_requirements": [],
+      "required_by": [
+        "torch"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 15720599,
+      "expected_sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+      "upload_time_utc": "2026-11-15T21:30:21.273988Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/numpy/2.5.5/json",
+        "core_metadata_sha256": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff",
+        "provenance_url": "https://pypi.org/integrity/numpy/2.5.5/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "numpy/numpy-release",
+              "workflow": "wheels.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "documentation": "https://numpy.org/doc/",
+        "download": "https://pypi.org/project/numpy/#files",
+        "homepage": "https://numpy.org",
+        "release notes": "https://numpy.org/doc/stable/release",
+        "source": "https://github.com/numpy/numpy",
+        "tracker": "https://github.com/numpy/numpy/issues"
+      },
+      "license_summary": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/numpy/2.5.5/json",
+      "requires_python": ">=3.12",
+      "active_requirements": [],
+      "required_by": [
+        "scipy",
+        "torchsde",
+        "torchvision",
+        "transformers"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-2fc2-6r4j-p65h",
+        "GHSA-5545-2q6w-2gh6",
+        "GHSA-6p56-wp2h-9hxr",
+        "GHSA-9fq2-x9r6-wfmf",
+        "GHSA-cw6w-4rcx-xphc",
+        "GHSA-f7c7-j99h-c22f",
+        "GHSA-fpfv-jqm9-f5jm",
+        "GHSA-frgw-fgh6-9g52"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "size_bytes": 140049,
+      "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "upload_time_utc": "2026-11-23T21:44:09.531657Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/packaging/26.4/json",
+        "core_metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+        "provenance_url": "https://pypi.org/integrity/packaging/26.4/packaging-26.4-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "pypa/packaging",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://packaging.pypa.io/",
+        "Source": "https://github.com/pypa/packaging"
+      },
+      "license_summary": "Apache-2.0 OR BSD-2-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/packaging/26.4/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "kernels",
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 7144542,
+      "expected_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "upload_time_utc": "2026-10-16T22:15:50.093577Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/pillow/13.0.0/json",
+        "core_metadata_sha256": "dba7fdfe24e302f46bae562f55d66cc367c0618abae9894a1ebec93dc8f0e511",
+        "provenance_url": "https://pypi.org/integrity/pillow/13.0.0/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release-pypi",
+              "kind": "GitHub",
+              "repository": "python-pillow/Pillow",
+              "workflow": "wheels.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/python-pillow/Pillow/releases",
+        "Documentation": "https://pillow.readthedocs.io",
+        "Funding": "https://tidelift.com/lifter/search/pypi/pillow",
+        "Homepage": "https://python-pillow.org",
+        "Mastodon": "https://fosstodon.org/@pillow",
+        "Release notes": "https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
+        "Security": "https://pillow.readthedocs.io/en/stable/handbook/security.html",
+        "Source": "https://github.com/python-pillow/Pillow"
+      },
+      "license_summary": "MIT-CMU",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "torchvision"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-22hg-r758-rrw9",
+        "GHSA-24rc-8hj2-v98c",
+        "GHSA-254f-3936-288h",
+        "GHSA-27h8-gf7j-v5hc",
+        "GHSA-332p-7hrc-92wf",
+        "GHSA-3c5c-7235-994j",
+        "GHSA-3f63-hfp8-52jq",
+        "GHSA-3j72-p6qg-6xp7",
+        "GHSA-3wvg-mj6g-m9cv",
+        "GHSA-3xv8-3j54-hgrp",
+        "GHSA-43fq-w8qq-v88h",
+        "GHSA-44wm-f244-xhp3",
+        "GHSA-4558-3h8r-v8xp",
+        "GHSA-45hq-cxwh-f6vc",
+        "GHSA-462x-pgg6-55fp",
+        "GHSA-4fx9-vc88-q2xc",
+        "GHSA-4rm8-3hmm-39fg",
+        "GHSA-4rr5-89j8-mwwm",
+        "GHSA-4x4j-2g7c-83w6",
+        "GHSA-56pw-mpj4-fxww",
+        "GHSA-57h3-9rgr-c24m",
+        "GHSA-58r4-6rv3-gfh8",
+        "GHSA-5gm3-px64-rw72",
+        "GHSA-5x8w-8jj5-q52h",
+        "GHSA-5x94-69rx-g8h2",
+        "GHSA-5xm2-6676-qcp9",
+        "GHSA-5xmw-vc9v-4wf2",
+        "GHSA-62p4-gmf7-7g93",
+        "GHSA-654x-cwwv-5j9c",
+        "GHSA-65qm-jvmh-6pqg",
+        "GHSA-6r8x-57c9-28j4",
+        "GHSA-74r2-7ff9-mjj2",
+        "GHSA-7534-mm45-c74v",
+        "GHSA-77gc-v2xv-rvvh",
+        "GHSA-78g4-xqwv-q3g8",
+        "GHSA-7mwm-ghpf-9vrm",
+        "GHSA-7r7m-5h27-29hp",
+        "GHSA-8843-m7mw-mxqm",
+        "GHSA-8g5g-8vmr-9782",
+        "GHSA-8ghj-p4vj-mr35",
+        "GHSA-8m9x-pxwq-j236",
+        "GHSA-8v84-f9pq-wr9x",
+        "GHSA-8vj2-vxx3-667w",
+        "GHSA-8xjq-8fcg-g5hw",
+        "GHSA-8xjv-v9xq-m5h9",
+        "GHSA-95q3-8gr9-gm8w",
+        "GHSA-98vv-pw6r-q6q4",
+        "GHSA-9hw9-ch79-4vh6",
+        "GHSA-9hx2-hgq2-2g4f",
+        "GHSA-9j59-75qj-795w",
+        "GHSA-9v9v-9qvf-h2hj",
+        "GHSA-c6hw-5grf-ff96",
+        "GHSA-cfh3-3jmp-rvhc",
+        "GHSA-cfmr-38g9-f2h7",
+        "GHSA-cp9v-662q-vvx9",
+        "GHSA-cqhg-xjhh-p8hf",
+        "GHSA-f2g6-542v-9j58",
+        "GHSA-f4w8-cv6p-x6r5",
+        "GHSA-f5g8-5qq7-938w",
+        "GHSA-fc9g-5qg7-mf45",
+        "GHSA-fj7v-r99m-22gq",
+        "GHSA-g4qv-2jxx-769h",
+        "GHSA-g6rj-rv7j-xwp4",
+        "GHSA-g7cr-3p24-7wf7",
+        "GHSA-g842-9rc4-69pw",
+        "GHSA-gg2r-wvfm-q9rx",
+        "GHSA-h5rf-vgqx-wjv2",
+        "GHSA-hf64-x4gq-p99h",
+        "GHSA-hggx-3h72-49ww",
+        "GHSA-hj69-c76v-86wr",
+        "GHSA-hjfx-8p6c-g7gx",
+        "GHSA-hr8g-f6r6-mr22",
+        "GHSA-hvr8-466p-75rh",
+        "GHSA-j4m9-6w36-pw47",
+        "GHSA-j6f7-g425-4gmx",
+        "GHSA-j7hp-h8jx-5ppr",
+        "GHSA-j7mj-748x-7p78",
+        "GHSA-jg86-v3jv-hrpm",
+        "GHSA-jgpv-4h4c-xhw3",
+        "GHSA-jjj6-mw9f-p565",
+        "GHSA-m2vv-5vj5-2hm7",
+        "GHSA-mrfp-p49p-3hf2",
+        "GHSA-mvg9-xffr-p774",
+        "GHSA-p43w-g3c5-g5mq",
+        "GHSA-p49h-hjvm-jg3h",
+        "GHSA-p4wg-p73j-c528",
+        "GHSA-p8hx-v2p6-rp84",
+        "GHSA-pchr-8j38-3x4p",
+        "GHSA-pg7v-jwj7-p798",
+        "GHSA-phj9-mv4w-65pm",
+        "GHSA-pw3c-h7wp-cvhx",
+        "GHSA-pwv6-vv43-88gr",
+        "GHSA-q45j-58j2-45rg",
+        "GHSA-q4mp-jvh2-76fj",
+        "GHSA-q5hq-fp76-qmrc",
+        "GHSA-r73j-pqj5-w3x7",
+        "GHSA-r7rm-8j6h-r933",
+        "GHSA-r854-96gq-rfg3",
+        "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rwr3-c2q8-gm56",
+        "GHSA-rwv7-3v45-hg29",
+        "GHSA-v9pc-9mvp-x87g",
+        "GHSA-v9pv-5gc8-w2m6",
+        "GHSA-vcqg-3p29-xw73",
+        "GHSA-vj42-xq3r-hr3r",
+        "GHSA-vjc4-5qp5-m44j",
+        "GHSA-vqcj-wrf2-7v73",
+        "GHSA-vx6w-vv9f-6gvg",
+        "GHSA-w4vg-rf63-f3j3",
+        "GHSA-w889-685w-c8fh",
+        "GHSA-whj4-6x5x-4v2j",
+        "GHSA-wjx4-4jcj-g98j",
+        "GHSA-wqgw-9xfh-qf2g",
+        "GHSA-x895-2wrm-hvp7",
+        "GHSA-xcvg-w56q-r89m",
+        "GHSA-xg8h-j46f-w952",
+        "GHSA-xgh8-jp6q-p5x8",
+        "GHSA-xj96-63gp-2gmr",
+        "GHSA-xrcv-f9gm-v42c",
+        "GHSA-xvh5-g6gv-559v"
+      ],
+      "artifact_status": "REUSE_CANDIDATE_M2_ARTIFACT"
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "filename": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 250424,
+      "expected_sha256": "2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b",
+      "upload_time_utc": "2026-09-16T00:14:36.894532Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/propcache/0.5.4/json",
+        "core_metadata_sha256": "6ed3bac0ad43050ceaf8bd09878ba3d673c94c4da0d4498f903f86c36cc6fb57",
+        "provenance_url": "https://pypi.org/integrity/propcache/0.5.4/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/propcache",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: GitHub Workflows": "https://github.com/aio-libs/propcache/actions?query=branch:master",
+        "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+        "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+        "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/propcache",
+        "Docs: Changelog": "https://propcache.readthedocs.io/en/latest/changes/",
+        "Docs: RTD": "https://propcache.readthedocs.io",
+        "GitHub: issues": "https://github.com/aio-libs/propcache/issues",
+        "GitHub: repo": "https://github.com/aio-libs/propcache",
+        "Homepage": "https://github.com/aio-libs/propcache"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp",
+        "yarl"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 155560,
+      "expected_sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+      "upload_time_utc": "2026-01-28T18:15:25.976610Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/psutil/7.2.2/json",
+        "core_metadata_sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/giampaolo/psutil"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "requires_python": ">=3.6",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-qfc5-mcwq-26q8"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+      "size_bytes": 494865,
+      "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "upload_time_utc": "2026-11-19T12:57:37.688752Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/pydantic/2.14.4/json",
+        "core_metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+        "provenance_url": "https://pypi.org/integrity/pydantic/2.14.4/pydantic-2.14.4-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "pydantic/pydantic",
+              "workflow": "ci.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://pydantic.dev/docs/validation/latest/get-started/changelog/",
+        "Documentation": "https://pydantic.dev/docs/validation/latest/get-started/",
+        "Funding": "https://github.com/sponsors/samuelcolvin",
+        "Homepage": "https://github.com/pydantic/pydantic",
+        "Source": "https://github.com/pydantic/pydantic"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4"
+      ],
+      "required_by": [
+        "typer"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-5jqp-qgf6-3pvh",
+        "GHSA-mr82-8j83-vxmv"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 2264846,
+      "expected_sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "upload_time_utc": "2026-11-19T12:54:13.244929Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+        "core_metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Funding": "https://github.com/sponsors/samuelcolvin",
+        "Homepage": "https://github.com/pydantic",
+        "Source": "https://github.com/pydantic/pydantic/tree/main/pydantic-core"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "typing-extensions>=4.16.0"
+      ],
+      "required_by": [
+        "pydantic"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "size_bytes": 1250147,
+      "expected_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "upload_time_utc": "2026-08-17T08:02:44.912148Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/pygments/2.21.0/json",
+        "core_metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/pygments/pygments/issues",
+        "Changelog": "https://github.com/pygments/pygments/blob/master/CHANGES",
+        "Documentation": "https://pygments.org/docs",
+        "Homepage": "https://pygments.org",
+        "Source": "https://github.com/pygments/pygments"
+      },
+      "license_summary": "BSD-2-Clause",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/pygments/2.21.0/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "rich"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-5239-wwwm-4pmq",
+        "GHSA-9w8r-397f-prfh",
+        "GHSA-fff8-4w9p-7v76",
+        "GHSA-mrwq-x4v8-fh7p",
+        "GHSA-pq64-v7f5-gqh8"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 849249,
+      "expected_sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "upload_time_utc": "2026-11-20T23:35:05.457744Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/pyyaml/6.0.4/json",
+        "core_metadata_sha256": "ad52ca347a4edcd0d4e10b51cd2e6e7107842313fa10c9206a70ce44ed65a760",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/yaml/pyyaml/issues",
+        "CI": "https://github.com/yaml/pyyaml/actions",
+        "Documentation": "https://pyyaml.org/wiki/PyYAMLDocumentation",
+        "Download": "https://pypi.org/project/PyYAML/",
+        "Homepage": "https://pyyaml.org/",
+        "Source Code": "https://github.com/yaml/pyyaml"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "kernels",
+        "transformers"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-3pqx-4fqf-j49f",
+        "GHSA-6757-jp84-gxfx",
+        "GHSA-8q59-q68h-6hv4",
+        "GHSA-rprw-h62v-c2w7"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "regex",
+      "version": "2026.11.30",
+      "filename": "regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3e/59/71b075e5f066c6acf63b154174657e5d42070776b412f4086b8d1e8ffa29/regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 821020,
+      "expected_sha256": "cb443e16e74e00bd1700e2460a7224a25cbfb4b22a6f9119d6f4e257c3942ca9",
+      "upload_time_utc": "2026-11-30T11:43:02.480985Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/regex/2026.11.30/json",
+        "core_metadata_sha256": "c621284286d552007c0ca35e258e1544d1dc3c9c524e21d71217a7897c94f957",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/mrabarnett/mrab-regex"
+      },
+      "license_summary": "Apache-2.0 AND CNRI-Python",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/regex/2026.11.30/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [],
+      "required_by": [
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "size_bytes": 73075,
+      "expected_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "upload_time_utc": "2026-05-14T19:25:26.443000Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/requests/2.34.2/json",
+        "core_metadata_sha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27",
+        "provenance_url": "https://pypi.org/integrity/requests/2.34.2/requests-2.34.2-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "psf/requests",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://requests.readthedocs.io",
+        "Source": "https://github.com/psf/requests"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "certifi>=2023.5.7",
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "filename": "rich-15.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+      "size_bytes": 310654,
+      "expected_sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "upload_time_utc": "2026-04-12T08:24:02.830783Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/rich/15.0.0/json",
+        "core_metadata_sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://rich.readthedocs.io/en/latest/",
+        "Homepage": "https://github.com/Textualize/rich"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl.metadata",
+      "requires_python": ">=3.9.0",
+      "active_requirements": [
+        "markdown-it-py>=2.2.0",
+        "pygments<3.0.0,>=2.13.0"
+      ],
+      "required_by": [
+        "typer"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "filename": "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/28/50/f203ff3a3ddfe19308efc83c5a3a29ed02bf786732ec35e68bf9162f3365/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 516040,
+      "expected_sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774",
+      "upload_time_utc": "2026-06-09T07:52:16.290212Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/safetensors/0.8.0/json",
+        "core_metadata_sha256": "645be7b8d55e91534f991d144dc9e279581ea8dbea1a8c5b0be14e529d01e345",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/huggingface/safetensors",
+        "Source": "https://github.com/huggingface/safetensors"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/huggingface/safetensors/blob/v0.8.0/LICENSE",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "filename": "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/df/64/ff35eb9e54894cf471ff4716abd3c81eb0a0626869217ce3e6ba4ccf17d7/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 35344199,
+      "expected_sha256": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+      "upload_time_utc": "2026-08-21T23:24:07.844164Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/scipy/1.18.1/json",
+        "core_metadata_sha256": "6d1ebfbce110009e25e8249fea05e21c0449735144e9bd8df1a52931f957c1ea",
+        "provenance_url": "https://pypi.org/integrity/scipy/1.18.1/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "scipy/scipy-release",
+              "workflow": "wheels.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "documentation": "https://docs.scipy.org/doc/scipy/",
+        "download": "https://github.com/scipy/scipy/releases",
+        "homepage": "https://scipy.org/",
+        "source": "https://github.com/scipy/scipy",
+        "tracker": "https://github.com/scipy/scipy/issues"
+      },
+      "license_summary": "BSD-3-Clause (SciPy upstream) plus bundled component terms",
+      "license_evidence": "upstream tag LICENSE for SciPy; wheel core metadata has legacy license text; bundled libraries still need review",
+      "license_source": "https://github.com/scipy/scipy/blob/v1.18.1/LICENSE.txt",
+      "requires_python": ">=3.12",
+      "active_requirements": [
+        "numpy<2.8,>=2.0.0"
+      ],
+      "required_by": [
+        "torchsde"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-9jx5-6pgf-crrp",
+        "GHSA-jrfm-2h82-xg28",
+        "GHSA-xp76-357g-9wqq"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "filename": "sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/51/72/42952e5b9f254aa2952c04360b38ed614ca4f5600ee2b0cf8e1c0f6661c5/sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 1716727,
+      "expected_sha256": "cc3189b79c1ffda767f71b04238c27ac746f3b7abc263eab9a41c4cf46aee49e",
+      "upload_time_utc": "2026-11-05T05:36:17.199923Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/sentencepiece/0.2.3/json",
+        "core_metadata_sha256": "16a4fc56a39c7710b7a9bf7aadb6cdb35aa9402798b1f36f78bfdf4a2e375d38",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/google/sentencepiece"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/sentencepiece/0.2.3/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-38vq-g6vr-w8wf"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+      "size_bytes": 876263,
+      "expected_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "upload_time_utc": "2026-10-20T19:01:35.678013Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/setuptools/84.2.1/json",
+        "core_metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://setuptools.pypa.io/en/stable/history.html",
+        "Documentation": "https://setuptools.pypa.io/",
+        "Source": "https://github.com/pypa/setuptools"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "torch"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-27x4-j476-jp5f",
+        "GHSA-5rjg-fvgr-3xxf",
+        "GHSA-cx63-2mw6-8hw5",
+        "GHSA-h35f-9h28-mq5c",
+        "GHSA-r9hx-vwmv-q579",
+        "GHSA-xmj3-9gf7-h52w"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+      "size_bytes": 9755,
+      "expected_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "upload_time_utc": "2023-10-24T04:13:38.866125Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/shellingham/1.5.4/json",
+        "core_metadata_sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/sarugaku/shellingham"
+      },
+      "license_summary": "ISC License",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl.metadata",
+      "requires_python": ">=3.7",
+      "active_requirements": [],
+      "required_by": [
+        "typer"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "simpleeval",
+      "version": "1.0.8",
+      "filename": "simpleeval-1.0.8-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/12/33/d1ecd9f4f5f272b36ad7b268e307ba0a59c109d8ad134a231cda780baac9/simpleeval-1.0.8-py3-none-any.whl",
+      "size_bytes": 18925,
+      "expected_sha256": "c9c4ff42879ebf0c05f6562cb81031869948916be343bcc950b81fcc081fe9ce",
+      "upload_time_utc": "2026-09-12T10:16:06.862987Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/simpleeval/1.0.8/json",
+        "core_metadata_sha256": "e0c99dbbaeadd08c1f847896ff4fb78f54b7cb38f456e329551b08209cae588d",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Source code": "https://github.com/danthedeckie/simpleeval"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/12/33/d1ecd9f4f5f272b36ad7b268e307ba0a59c109d8ad134a231cda780baac9/simpleeval-1.0.8-py3-none-any.whl.metadata",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-44vg-5wv2-h2hg"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.1.9",
+      "filename": "sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/87/83ee27f8d47ad9b4aacc2cde7bdcd80115f6aba5d1b3c51b7bce9ff099c3/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 4747542,
+      "expected_sha256": "fcff5267a11d865efaff9ffc37ba3c8eab775bb4f4880a957c13dd7e63df5469",
+      "upload_time_utc": "2026-11-16T21:32:09.062048Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/sqlalchemy/2.1.9/json",
+        "core_metadata_sha256": "99c2bcb5eddf5b9620d1640e79530435c3f3ff28917b900785df1d4804a59020",
+        "provenance_url": "https://pypi.org/integrity/sqlalchemy/2.1.9/sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": null,
+              "kind": "GitHub",
+              "repository": "sqlalchemy/sqlalchemy",
+              "workflow": "create-wheels.yaml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://docs.sqlalchemy.org/latest/changelog/index.html",
+        "Discussions": "https://github.com/sqlalchemy/sqlalchemy/discussions",
+        "Documentation": "https://docs.sqlalchemy.org",
+        "Homepage": "https://www.sqlalchemy.org",
+        "Issue Tracker": "https://github.com/sqlalchemy/sqlalchemy/issues",
+        "Source Code": "https://github.com/sqlalchemy/sqlalchemy"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/sqlalchemy/2.1.9/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "typing-extensions>=4.6.0"
+      ],
+      "required_by": [
+        "alembic"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-38fc-9xqv-7f7q",
+        "GHSA-887w-45rq-vxgf",
+        "GHSA-hfg2-wf6j-x53p"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "size_bytes": 6299353,
+      "expected_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "upload_time_utc": "2025-04-27T18:04:59.103806Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/sympy/1.14.0/json",
+        "core_metadata_sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+        "provenance_url": "https://pypi.org/integrity/sympy/1.14.0/sympy-1.14.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "sympy/sympy",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://sympy.org",
+        "Source": "https://github.com/sympy/sympy"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/sympy/sympy/blob/sympy-1.14.0/LICENSE",
+      "requires_python": ">=3.9",
+      "active_requirements": [
+        "mpmath<1.4,>=1.1.0"
+      ],
+      "required_by": [
+        "torch"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "filename": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 3396193,
+      "expected_sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+      "upload_time_utc": "2026-10-09T10:01:05.480462Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/tokenizers/0.23.3/json",
+        "core_metadata_sha256": "87032ea29ec14be956ce0f15d164a8f436d6f1adbe19b261d6c179d9184f5cba",
+        "provenance_url": "https://pypi.org/integrity/tokenizers/0.23.3/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "huggingface/tokenizers",
+              "workflow": "python-release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/huggingface/tokenizers",
+        "Source": "https://github.com/huggingface/tokenizers"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/huggingface/tokenizers/blob/v0.23.3/LICENSE",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "huggingface-hub<3.0,>=0.16.4"
+      ],
+      "required_by": [
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "filename": "tomlkit-0.15.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",
+      "size_bytes": 55467,
+      "expected_sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+      "upload_time_utc": "2026-11-24T07:21:11.239493Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/tomlkit/0.15.3/json",
+        "core_metadata_sha256": "e140cb7ec3b37111d8bcf4628b75e6eaa12b6a414f5ecda2c142d29945a35567",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/python-poetry/tomlkit/blob/master/CHANGELOG.md",
+        "Homepage": "https://github.com/python-poetry/tomlkit",
+        "Repository": "https://github.com/python-poetry/tomlkit"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/tomlkit/0.15.3/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "kernels"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "torch",
+      "version": "2.14.1+cpu",
+      "filename": "torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "size_bytes": 196253677,
+      "expected_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+      "upload_time_utc": "2026-09-30T19:47:44Z",
+      "evidence_metadata": {
+        "registry": "https://download.pytorch.org/whl/cpu/torch/",
+        "core_metadata_sha256": "a3fd232f82dcc389c6dab2665dfc17649c03ffb72cb641e96a76a0690177b918",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": null
+      },
+      "publisher_project_urls": {
+        "Source": "https://github.com/pytorch/pytorch"
+      },
+      "license_summary": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://download.pytorch.org/whl/cpu/torch/",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "filelock",
+        "fsspec>=0.8.5",
+        "jinja2",
+        "networkx>=2.5.1",
+        "setuptools>=77.0.3",
+        "sympy>=1.13.3",
+        "typing-extensions>=4.10.0"
+      ],
+      "required_by": [
+        "torchsde",
+        "torchvision"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-3749-ghw9-m3mg",
+        "GHSA-47fc-vmwq-366v",
+        "GHSA-4vmg-rw8f-92f9",
+        "GHSA-53q9-r3pm-6pq6",
+        "GHSA-5pcm-hx3q-hm94",
+        "GHSA-63cw-57p8-fm3p",
+        "GHSA-887c-mr87-cxwp",
+        "GHSA-c678-jfcj-6jmf",
+        "GHSA-f4hp-rmr7-r7v8",
+        "GHSA-pg7h-5qx3-wjr3",
+        "GHSA-qfhq-4f3w-5fph",
+        "GHSA-rrmf-rvhw-rf47",
+        "GHSA-vgrw-7cvw-pwgx",
+        "GHSA-x3gm-94wq-g975"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "torchsde",
+      "version": "0.2.6",
+      "filename": "torchsde-0.2.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/dd/1f/b67ebd7e19ffe259f05d3cf4547326725c3113d640c277030be3e9998d6f/torchsde-0.2.6-py3-none-any.whl",
+      "size_bytes": 61232,
+      "expected_sha256": "19bf7ff02eec7e8e46ba1cdb4aa0f9db1c51d492524a16975234b467f7fc463b",
+      "upload_time_utc": "2023-09-26T21:52:19.274118Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/torchsde/0.2.6/json",
+        "core_metadata_sha256": "07c6420d208308af6ca8c02d36d6143c8966d49c521f58f320f93a1e0e7a7b8d",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/google-research/torchsde"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/google-research/torchsde/blob/v0.2.6/LICENSE",
+      "requires_python": ">=3.8",
+      "active_requirements": [
+        "numpy>=1.19",
+        "scipy>=1.5",
+        "torch>=1.6.0",
+        "trampoline>=0.1.2"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "torchvision",
+      "version": "0.29.1+cpu",
+      "filename": "torchvision-0.29.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "size_bytes": 1708098,
+      "expected_sha256": "ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e",
+      "upload_time_utc": "2026-09-30T15:46:11Z",
+      "evidence_metadata": {
+        "registry": "https://download.pytorch.org/whl/cpu/torchvision/",
+        "core_metadata_sha256": "cb71db60eef9c79bf4e5285afaa79c922003fb33d89f998dddffc85986fce65c",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": null
+      },
+      "publisher_project_urls": {
+        "Source": "https://github.com/pytorch/vision"
+      },
+      "license_summary": "BSD-3-Clause",
+      "license_evidence": "upstream tag LICENSE, original source terms",
+      "license_source": "https://github.com/pytorch/vision/blob/v0.29.1/LICENSE",
+      "requires_python": ">=3.10,!=3.14.1",
+      "active_requirements": [
+        "numpy",
+        "pillow!=8.3.*,>=5.3.0",
+        "torch>=2.14.0"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "size_bytes": 80199,
+      "expected_sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "upload_time_utc": "2026-09-11T07:25:14.599062Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/tqdm/4.70.1/json",
+        "core_metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+        "provenance_url": "https://pypi.org/integrity/tqdm/4.70.1/tqdm-4.70.1-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "tqdm/tqdm",
+              "workflow": "test.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "changelog": "https://tqdm.github.io/releases",
+        "homepage": "https://tqdm.github.io",
+        "repository": "https://github.com/tqdm/tqdm",
+        "wiki": "https://github.com/tqdm/tqdm/wiki"
+      },
+      "license_summary": "MPL-2.0 AND MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl.metadata",
+      "requires_python": ">=3.8",
+      "active_requirements": [],
+      "required_by": [
+        "huggingface-hub",
+        "transformers"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-g7vv-2v7x-gj9p",
+        "GHSA-r7q7-xcjw-qx8q"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "trampoline",
+      "version": "0.1.2",
+      "filename": "trampoline-0.1.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/73/54/d2805324fb746d8da86d3844bee4f55c0cfd6c136de61b713772d44c5bea/trampoline-0.1.2-py3-none-any.whl",
+      "size_bytes": 5173,
+      "expected_sha256": "36cc9a4ff9811843d177fc0e0740efbd7da39eadfe6e50c9e2937cbc06d899d9",
+      "upload_time_utc": "2018-08-18T01:00:41.215852Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/trampoline/0.1.2/json",
+        "core_metadata_sha256": "50538036430f2de46e94fa5aed3d8b1c4c5876483b9e5576accd558053972865",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://gitlab.com/ferreum/trampoline"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/73/54/d2805324fb746d8da86d3844bee4f55c0cfd6c136de61b713772d44c5bea/trampoline-0.1.2-py3-none-any.whl.metadata",
+      "requires_python": "",
+      "active_requirements": [],
+      "required_by": [
+        "torchsde"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "transformers",
+      "version": "5.25.0",
+      "filename": "transformers-5.25.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl",
+      "size_bytes": 13761841,
+      "expected_sha256": "8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52",
+      "upload_time_utc": "2026-12-01T18:03:52.131197Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/transformers/5.25.0/json",
+        "core_metadata_sha256": "484dbf3d992c5960a183c6255af474611b76dc045a2d4dfeeffc173dce31a757",
+        "provenance_url": "https://pypi.org/integrity/transformers/5.25.0/transformers-5.25.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi-release",
+              "kind": "GitHub",
+              "repository": "huggingface/transformers",
+              "workflow": "release.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Homepage": "https://github.com/huggingface/transformers"
+      },
+      "license_summary": "Apache 2.0 License",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl.metadata",
+      "requires_python": ">=3.11.0",
+      "active_requirements": [
+        "huggingface-hub<3.0,>=2.4.0",
+        "kernels<0.20,>=0.19.1",
+        "numpy>=1.17",
+        "packaging>=20.0",
+        "pyyaml>=5.1",
+        "regex>=2025.10.22",
+        "safetensors>=0.8.0",
+        "tokenizers<0.24.0,>=0.23.1",
+        "tqdm>=4.60",
+        "typer"
+      ],
+      "required_by": [],
+      "github_advisories_reviewed": [
+        "GHSA-282v-666c-3fvg",
+        "GHSA-29pf-2h5f-8g72",
+        "GHSA-37mw-44qp-f5jm",
+        "GHSA-37q5-v5qm-c9v8",
+        "GHSA-3863-2447-669p",
+        "GHSA-489j-g2vx-39wf",
+        "GHSA-4w7r-h757-3r74",
+        "GHSA-59p9-h35m-wg4g",
+        "GHSA-69w3-r845-3855",
+        "GHSA-6rvg-6v2m-4j46",
+        "GHSA-9356-575x-2w9m",
+        "GHSA-fgcw-684q-jj6r",
+        "GHSA-fpwr-67px-3qhx",
+        "GHSA-hxxf-235m-72v3",
+        "GHSA-jjph-296x-mrcr",
+        "GHSA-phhr-52qp-3mj4",
+        "GHSA-q2wp-rjmx-x6x9",
+        "GHSA-qq3j-4f4f-9583",
+        "GHSA-qxrp-vhvm-j765",
+        "GHSA-rcv9-qm8p-9p6j",
+        "GHSA-v68g-wm8c-6x7j",
+        "GHSA-wrfc-pvp9-mr9g",
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "size_bytes": 19017,
+      "expected_sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "upload_time_utc": "2026-10-12T22:27:30.377491Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/truststore/0.10.5/json",
+        "core_metadata_sha256": "1fd496f290853214e630d96f7163d2dd916f84ebe634b58aa827d6853e8f8610",
+        "provenance_url": "https://pypi.org/integrity/truststore/0.10.5/truststore-0.10.5-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "deploy",
+              "kind": "GitHub",
+              "repository": "sethmlarson/truststore",
+              "workflow": "deploy.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Documentation": "https://truststore.readthedocs.io",
+        "Source": "https://github.com/sethmlarson/truststore"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/truststore/0.10.5/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "httpcore2",
+        "httpx2"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "typer",
+      "version": "0.29.3",
+      "filename": "typer-0.29.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d9/43/a3e7ce867dc4fa852f4223ada99d29bc9ba5faf32496b63ec587cd10a0d7/typer-0.29.3-py3-none-any.whl",
+      "size_bytes": 121082,
+      "expected_sha256": "1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c",
+      "upload_time_utc": "2026-11-26T08:20:49.527450Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/typer/0.29.3/json",
+        "core_metadata_sha256": "bb68a603af045fc494ee1855f2ff8bddadcfe5ee950ecc80695400b8adf74201",
+        "provenance_url": null,
+        "declared_publishers": [],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://typer.tiangolo.com/release-notes/",
+        "Documentation": "https://typer.tiangolo.com",
+        "Homepage": "https://github.com/fastapi/typer",
+        "Issues": "https://github.com/fastapi/typer/issues",
+        "Repository": "https://github.com/fastapi/typer"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/typer/0.29.3/json",
+      "requires_python": ">=3.11",
+      "active_requirements": [
+        "annotated-doc>=0.0.2",
+        "pydantic>=2.5.3",
+        "rich>=13.8.0",
+        "shellingham>=1.3.0"
+      ],
+      "required_by": [
+        "transformers"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "size_bytes": 45571,
+      "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "upload_time_utc": "2026-07-02T08:40:04.659120Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+        "core_metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+        "provenance_url": "https://pypi.org/integrity/typing-extensions/4.16.0/typing_extensions-4.16.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "python/typing_extensions",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Bug Tracker": "https://github.com/python/typing_extensions/issues",
+        "Changes": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+        "Documentation": "https://typing-extensions.readthedocs.io/",
+        "Home": "https://github.com/python/typing_extensions",
+        "Q & A": "https://github.com/python/typing/discussions",
+        "Repository": "https://github.com/python/typing_extensions"
+      },
+      "license_summary": "PSF-2.0",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "requires_python": ">=3.9",
+      "active_requirements": [],
+      "required_by": [
+        "aiohttp",
+        "aiosignal",
+        "alembic",
+        "anyio",
+        "httpx2",
+        "huggingface-hub",
+        "pydantic",
+        "pydantic-core",
+        "sqlalchemy",
+        "torch",
+        "typing-inspection"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+      "size_bytes": 14874,
+      "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "upload_time_utc": "2026-11-04T14:13:22.616254Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+        "core_metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+        "provenance_url": "https://pypi.org/integrity/typing-inspection/0.4.5/typing_inspection-0.4.5-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "release",
+              "kind": "GitHub",
+              "repository": "pydantic/typing-inspection",
+              "workflow": "ci.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md",
+        "Documentation": "https://pydantic.github.io/typing-inspection/dev/",
+        "Homepage": "https://github.com/pydantic/typing-inspection",
+        "Source": "https://github.com/pydantic/typing-inspection"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "typing-extensions>=4.15.0"
+      ],
+      "required_by": [
+        "pydantic"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+      "size_bytes": 135717,
+      "expected_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "upload_time_utc": "2026-09-15T19:29:34.577402Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/urllib3/2.8.0/json",
+        "core_metadata_sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4",
+        "provenance_url": "https://pypi.org/integrity/urllib3/2.8.0/urllib3-2.8.0-py3-none-any.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "publish",
+              "kind": "GitHub",
+              "repository": "urllib3/urllib3",
+              "workflow": "publish.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "Changelog": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+        "Code": "https://github.com/urllib3/urllib3",
+        "Documentation": "https://urllib3.readthedocs.io",
+        "Issue tracker": "https://github.com/urllib3/urllib3/issues",
+        "Security policy": "https://urllib3.readthedocs.io/en/latest/security.html"
+      },
+      "license_summary": "MIT",
+      "license_evidence": "core metadata License-Expression",
+      "license_source": "https://pypi.org/pypi/urllib3/2.8.0/json",
+      "requires_python": ">=3.10",
+      "active_requirements": [],
+      "required_by": [
+        "requests"
+      ],
+      "github_advisories_reviewed": [
+        "GHSA-2xpw-w6gg-jr37",
+        "GHSA-34jh-p97f-mpxf",
+        "GHSA-38jv-5279-wg99",
+        "GHSA-48p4-8xcf-vxj5",
+        "GHSA-5phf-pp7p-vc2r",
+        "GHSA-8988-9cw3-xx77",
+        "GHSA-g4mx-q9vg-27p4",
+        "GHSA-gh4c-6fx4-qh6g",
+        "GHSA-gm62-xv2j-4w53",
+        "GHSA-gwvm-45gx-3cf8",
+        "GHSA-hmv2-79q8-fv6g",
+        "GHSA-mf9v-mfxr-j63j",
+        "GHSA-mh33-7rrq-662w",
+        "GHSA-pq67-6m6q-mj2v",
+        "GHSA-q2q7-5pp4-w6pg",
+        "GHSA-qccp-gfcp-xxvc",
+        "GHSA-r64q-w8jr-g9qp",
+        "GHSA-v4w5-p2hg-8fh6",
+        "GHSA-v845-jxx5-vc9f",
+        "GHSA-vxq7-64xx-v4gw",
+        "GHSA-wqvq-5m8c-6g24",
+        "GHSA-www2-v7xj-xrc6"
+      ],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "filename": "yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 117050,
+      "expected_sha256": "c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d",
+      "upload_time_utc": "2026-09-15T19:31:17.241178Z",
+      "evidence_metadata": {
+        "registry": "https://pypi.org/pypi/yarl/1.25.1/json",
+        "core_metadata_sha256": "fd6baa258a11c4d7e7008272a69180d4d34aa04a6a5afda36ac5e55aa0aa4f41",
+        "provenance_url": "https://pypi.org/integrity/yarl/1.25.1/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+        "declared_publishers": [
+          {
+            "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+            "publisher": {
+              "environment": "pypi",
+              "kind": "GitHub",
+              "repository": "aio-libs/yarl",
+              "workflow": "ci-cd.yml"
+            }
+          }
+        ],
+        "vulnerability_count": 0
+      },
+      "publisher_project_urls": {
+        "CI: GitHub Workflows": "https://github.com/aio-libs/yarl/actions?query=branch:master",
+        "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+        "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+        "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+        "Coverage: codecov": "https://codecov.io/github/aio-libs/yarl",
+        "Docs: Changelog": "https://yarl.aio-libs.org/en/latest/changes/",
+        "Docs: RTD": "https://yarl.aio-libs.org",
+        "GitHub: issues": "https://github.com/aio-libs/yarl/issues",
+        "GitHub: repo": "https://github.com/aio-libs/yarl",
+        "Homepage": "https://github.com/aio-libs/yarl"
+      },
+      "license_summary": "Apache-2.0",
+      "license_evidence": "legacy wheel License field, opening line",
+      "license_source": "https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata",
+      "requires_python": ">=3.10",
+      "active_requirements": [
+        "idna>=2.0",
+        "multidict>=4.0",
+        "propcache>=0.2.1"
+      ],
+      "required_by": [
+        "aiohttp"
+      ],
+      "github_advisories_reviewed": [],
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+    }
+  ]
+}

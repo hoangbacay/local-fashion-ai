@@ -144,6 +144,61 @@
         "version_output": "Pillow 13.0.0",
         "test_scope": "Synthetic decoder and composition fixtures only"
       }
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "repository": "https://github.com/python-pillow/Pillow",
+      "registry": "PyPI",
+      "filename": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+      "format": "CPython wheel with native extensions",
+      "platform": "CPython 3.14 Windows AMD64 with GIL",
+      "url": "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+      "python_requires": ">=3.11",
+      "license_expression": "MIT-CMU",
+      "python_dependencies": [],
+      "purpose": "One approved-in-principle M5 Windows CPU CI run",
+      "published_at_utc": "2026-10-16T22:16:47.725904Z",
+      "verification": {
+        "date": "2026-12-02",
+        "result": "PASS",
+        "scope": "Source metadata, byte integrity, Windows-safe ZIP paths, ZIP CRC, RECORD, PEP 658 core metadata, wheel tag and license notices",
+        "expected_size_bytes": 7281830,
+        "actual_size_bytes": 7281830,
+        "expected_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+        "actual_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+        "core_metadata_sha256": "140f39cb31ec9b46109828a6286f034a4848621263d6aab38d2f142083dd06c5",
+        "zip_member_count": 120,
+        "record_hashed_member_count": 119,
+        "license_sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+      },
+      "publishing": {
+        "trusted_publishing_reported_by_pypi": true,
+        "yanked": false,
+        "pypi_provenance_attestation_published": true,
+        "publishing_commit_reported_by_pypi": "293218ad059d994baf1777d882911bed6a49704a",
+        "dsse_signature_under_supplied_certificate": "PASS",
+        "full_cryptographic_provenance": "NOT VERIFIED",
+        "unverified": [
+          "Trusted certificate chain",
+          "Rekor inclusion"
+        ]
+      },
+      "security_review": {
+        "native_modules": 8,
+        "standalone_dlls": 0,
+        "native_linkage_review": "PASS for PE32+ AMD64 headers and static import names",
+        "embedded_sbom_sha256": {
+          "pillow-13.0.0.cdx.json": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44"
+        },
+        "advisory_scope": "No Pillow pin match in PyPI or GitHub reviewed results. Investigated native candidates and applicability to JPEG, PNG and WebP.",
+        "full_native_advisory_review": "NOT VERIFIED",
+        "decoder_runtime": "NOT RUN"
+      },
+      "approval": {
+        "download": "APPROVED AND COMPLETED FOR STATIC REVIEW ON CODEX CLOUD",
+        "installation_and_execution": "PENDING SEPARATE APPROVAL FOR WINDOWS CI"
+      }
     }
   ]
 }

@@ -5,7 +5,7 @@
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
-- **M1B BLOCKED.** Đã lưu `OWNER_SUPPLIED_METADATA` của mirror SD 1.5 Base gồm revision đầy đủ, byte size và LFS SHA-256. Thiếu bằng chứng nguồn gốc và giấy phép gắn với đúng digest. ComfyUI v0.47.0 đã đối chiếu lại tag, SHA và bốn advisory. Workflow DRAFT và production inference vẫn khóa. Artifact, runtime và GPU **NOT VERIFIED**. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
+- **M1B BLOCKED.** Ưu tiên bản lưu trữ SD 1.5 Base của Comfy-Org. Mã Comfy-Org xác nhận revision/digest và nguồn lịch sử ghi cùng digest RunwayML. Cần con trỏ LFS, đối chiếu slug/host Hub và giấy phép tại revision. Workflow DRAFT và production inference vẫn khóa. Artifact, runtime và GPU **NOT VERIFIED**. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
 ## M2 Backend
@@ -38,8 +38,9 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 
 - Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
 - Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
-- Một lượt CPU `windows-2025` được duyệt về nguyên tắc. Chốt ứng viên Python toolcache 3.14.10 x64 có GIL, SHA của `actions/checkout` và metadata wheel Pillow 13.0.0. Chờ duyệt tải tĩnh đúng wheel Windows trong Codex Cloud trước khi xin duyệt riêng dùng wheel và action trong CI. **Windows CI NOT RUN**, GUI rendering và Windows 11 **NOT VERIFIED**. Main xác nhận tại `bcc4a49`, chưa tích hợp M5. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
-- M1B còn cần checkpoint safetensors có nguồn phát hành rõ, lock dependency CPU bắc cầu và hồ sơ integrity cho source. Windows GPU và inference thật **NOT RUN**. [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
+- Một lượt CPU `windows-2025` được duyệt về nguyên tắc. Wheel Pillow 13.0.0 Windows đã tải theo duyệt và kiểm tra tĩnh trên Codex Cloud. Hash, RECORD, metadata và kiểm kê PE đạt. Provenance đầy đủ và advisory native vẫn **NOT VERIFIED**. Chờ duyệt riêng một lượt tải wheel trên runner, cài offline và chạy với action đã khóa. **Windows CI NOT RUN**, GUI rendering và Windows 11 **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
+- Checkpoint CI riêng `4653839` chỉ có bản nháp manual với job khóa. Main xác nhận tại `bcc4a49`. M5 vẫn **PARTIAL**.
+- Hồ sơ M1B có 80 wheel CPU ứng viên. Có thể đề nghị duyệt tĩnh Git source đúng commit/tree và 79 wheel mới, tái sử dụng Pillow Linux đã xác minh. Nhóm này chỉ chuẩn bị smoke khởi động và health CPU. Checkpoint model, Windows GPU và inference thật giữ các cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu) · [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
 
 ## Definition of Done M0
 
