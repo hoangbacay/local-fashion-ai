@@ -1,7 +1,7 @@
 # Kiến trúc MVP
 
 ```text
-Gradio UI → Input Validation → Safety Validation → Fashion Controller
+Tkinter/ttk UI → Input Validation → Safety Validation → Fashion Controller
           → Job Manager → Engine Adapter → ComfyUI Local API → Inference
           → Post-processing → Output Validation → Local Export
 ```

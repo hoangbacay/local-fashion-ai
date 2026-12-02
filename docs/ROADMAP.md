@@ -7,7 +7,7 @@
 | M1A | V0.2.0 | Adapter ComfyUI, contract HTTP theo revision, loopback, lỗi, timeout, quyền sở hữu job, test giả lập, hồi quy và lint. Gửi job production bị chặn đến M1B. |
 | M1B | V0.2.0 | Workflow và model đã xác minh, kiểm tra runtime thật sau phê duyệt, kiểm chứng inference và chất lượng. Cổng phát hành. |
 | M2 | V0.3.0 | Preset, preprocessing, mask, compositing, giới hạn và xuất ảnh. Test pipeline với fixture tổng hợp PASS. |
-| M3 | V0.4.0 | Gradio dark mode, upload, mask, settings, before/after và export dùng backend thật. Rà soát địa chỉ bind và trạng thái UI. |
+| M3 | V0.4.0 | Tkinter/ttk dark mode, ảnh local, mask, settings, before/after và export. Kiểm thử headless cho logic; GUI Windows xác minh riêng. |
 | M4 | V0.5.0 | Safety/privacy controls, giới hạn tài nguyên, regression, dependency audit, static analysis và secret scan có báo cáo. |
 | M5 | V0.6.0 | Windows CI GitHub-hosted và script quyền thường. Test đường dẫn, startup, profile và phục hồi lỗi. |
 | M6 | V0.9.0-rc.1 | Cloud audit, lock, manifest, license review, hướng dẫn Windows và checklist. Dừng để chờ duyệt triển khai local. |

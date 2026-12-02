@@ -1,6 +1,6 @@
 # Project status
 
-**V0.2.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 PARTIAL**
+**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -17,10 +17,9 @@
 
 ## M3 UI
 
-- Bắt đầu sau khi xác minh M2 trên remote main tại `fb7743e`.
-- Trạng thái giao diện, preset/màu/seed và khóa thao tác fail-closed có kiểm thử độc lập. Bố cục và contract upload local đã ghi. [Thiết kế UI](UI_DESIGN.md)
-- **PASS** 60 unittest (55 M2 và hồi quy + 5 UI), Ruff và smoke tests. Gradio, listener, upload UI và browser smoke **NOT RUN**.
-- Hồ sơ Gradio 6.32.0 có 52 wheel ứng viên, gồm Pillow M2. Cổng cài/chạy vẫn đóng. Trước khi trình nhóm runtime, cần làm rõ LICENSE của Groovy 0.1.2 và SafeHTTPX 0.1.7. M1B vẫn chặn chạy inference production. [Hồ sơ UI](UI_DEPENDENCIES.md)
+- **PASS cloud implementation.** Tkinter/ttk là MVP, dùng Pillow đã duyệt. Có dark mode VI/EN, preview/mask Canvas, preset, màu, seed, trạng thái, worker theo job, before/after và export không ghi đè. Engine và GPU chưa xác minh. [Thiết kế UI](UI_DESIGN.md)
+- **PASS** 70 unittest (gồm 9 desktop session và 1 ca file/preview/mask/export), Ruff, hai smoke test Foundation. Entrypoint GUI xử lý thiếu display với exit 2. GUI runtime và Windows **NOT VERIFIED**.
+- Không thêm wheel. Tcl/Tk là runtime native có sẵn trên cloud và cần thẩm định theo bản Windows. Hồ sơ Gradio giữ làm lịch sử. [Dependency desktop](DESKTOP_DEPENDENCIES.md)
 
 ## Definition of Done M0
 

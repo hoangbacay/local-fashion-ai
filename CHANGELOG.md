@@ -1,5 +1,9 @@
 # Changelog
 
+## V0.4.0 — M3 cloud implementation
+
+- Chọn Tkinter/ttk cho MVP. Thêm giao diện desktop tối, song ngữ, preview, mask canvas, tùy chọn, worker theo job và export PNG không ghi đè. GUI và inference thật chưa xác minh.
+
 ## V0.2.0 — đang phát triển
 
 - Tách M1A và M1B theo V3.3. Giữ workflow DRAFT ngoài đường chạy production và ghi hồ sơ model dự phòng.
