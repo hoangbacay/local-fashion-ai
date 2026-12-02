@@ -1,6 +1,6 @@
 # Threat model
 
-Tài sản cần bảo vệ gồm ảnh/mask, kết quả, cấu hình job, credential, toàn vẹn máy và mã nguồn. Ảnh và metadata đi từ trình duyệt local qua app tới engine local rồi về thư mục xuất. Các biên tin cậy là upload, app ↔ engine, filesystem, nguồn artifact và GitHub/CI. Loopback vẫn có thể nhận yêu cầu từ tiến trình khác trên máy.
+Tài sản cần bảo vệ gồm ảnh/mask, kết quả, cấu hình job, credential, toàn vẹn máy và mã nguồn. Ảnh và metadata đi từ giao diện desktop local qua app tới engine local rồi về thư mục xuất. Các biên tin cậy là upload, app ↔ engine, filesystem, nguồn artifact và GitHub/CI. Loopback vẫn có thể nhận yêu cầu từ tiến trình khác trên máy.
 
 | Rủi ro | Kiểm soát dự kiến | Cách xác minh |
 | --- | --- | --- |

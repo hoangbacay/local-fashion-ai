@@ -63,3 +63,14 @@ class DesktopFilesTests(unittest.TestCase):
             with patch("local_fashion_ai.desktop_session.os.open", side_effect=open_replacement):
                 with self.assertRaises(BackendError):
                     _load_source(source)
+
+    def test_failed_export_publish_removes_staging_without_creating_target(self) -> None:
+        with TemporaryDirectory() as directory:
+            target = Path(directory) / "result.png"
+            with BytesIO() as buffer, Image.new("RGB", (64, 64)) as image:
+                image.save(buffer, format="PNG")
+                data = buffer.getvalue()
+            with patch("local_fashion_ai.desktop_session.os.link", side_effect=OSError):
+                with self.assertRaises(OSError):
+                    _write_export(target, data)
+            self.assertEqual(list(target.parent.iterdir()), [])

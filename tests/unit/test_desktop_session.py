@@ -59,7 +59,7 @@ class DesktopSessionTests(unittest.TestCase):
         session = DesktopSession(self.backend)
         self.assertFalse(session.verified)
         self.open_source(session)
-        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.assertFalse(session.cancel())
         self.assertFalse(session.export_result(EXPORT_PATH))
         self.assertIsNone(session.status)
@@ -73,7 +73,7 @@ class DesktopSessionTests(unittest.TestCase):
         started = Event()
         release = Event()
 
-        def controlled_start(*_args) -> str:
+        def controlled_start(*_args, **_options) -> str:
             self.assertNotEqual(get_ident(), ui_thread)
             started.set()
             if not release.wait(3):
@@ -83,11 +83,11 @@ class DesktopSessionTests(unittest.TestCase):
         ui_thread = get_ident()
         self.backend.start.side_effect = controlled_start
         try:
-            self.assertTrue(session.generate(STROKES, OPTIONS))
+            self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
             self.assertTrue(started.wait(3))
             session.poll()
             self.assertTrue(session.busy)
-            self.assertFalse(session.generate(STROKES, OPTIONS))
+            self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
             self.assertFalse(session.open_source(SOURCE_PATH))
             self.assertFalse(session.export_result(EXPORT_PATH))
             self.backend.status.assert_not_called()
@@ -101,7 +101,9 @@ class DesktopSessionTests(unittest.TestCase):
         )
         self.assertIs(session.status, JobStatus.SUCCEEDED)
         self.encode_mask.assert_called_once_with(SOURCE_SIZE, SOURCE_PREVIEW, STROKES)
-        self.backend.start.assert_called_once_with(SOURCE_DATA, MASK_DATA, OPTIONS)
+        self.backend.start.assert_called_once_with(
+            SOURCE_DATA, MASK_DATA, OPTIONS, permission_confirmed=True
+        )
         self.backend.result.assert_called_once_with(JOB_ID)
         self.render_preview.assert_called_once_with(RESULT_DATA)
         self.assertTrue(session.export_result(EXPORT_PATH))
@@ -115,7 +117,7 @@ class DesktopSessionTests(unittest.TestCase):
         error.job_id = JOB_ID
         self.backend.start.side_effect = error
 
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(
             session, lambda: not session.busy and session.result_preview == RESULT_PREVIEW
         )
@@ -133,13 +135,13 @@ class DesktopSessionTests(unittest.TestCase):
             JobStatus.CANCELLED if cancellation_confirmed.is_set() else JobStatus.RUNNING
         )
 
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(session, lambda: not session.busy and session.status is JobStatus.RUNNING)
         self.assertTrue(session.cancel())
         self.wait_for(session, lambda: not session.busy and self.backend.cancel.called)
         self.assertIs(session.status, JobStatus.RUNNING)
         self.backend.cancel.assert_called_once_with(JOB_ID)
-        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.assertFalse(session.export_result(EXPORT_PATH))
 
         cancellation_confirmed.set()
@@ -150,7 +152,7 @@ class DesktopSessionTests(unittest.TestCase):
     def test_replacing_source_removes_previous_result_and_its_export(self) -> None:
         session = DesktopSession(self.backend, verified=True)
         self.open_source(session)
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(
             session, lambda: not session.busy and session.result_preview == RESULT_PREVIEW
         )
@@ -171,7 +173,7 @@ class DesktopSessionTests(unittest.TestCase):
         self.wait_for(session, lambda: not session.busy and session.error is not None)
         self.assertNotIn("synthetic-private-file-detail", str(session.error))
         self.assertIsNone(session.source)
-        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
 
     def test_close_while_starting_reconciles_and_cleans_only_the_late_owned_job(self) -> None:
         session = DesktopSession(self.backend, verified=True)
@@ -180,7 +182,7 @@ class DesktopSessionTests(unittest.TestCase):
         release = Event()
         cancelled = Event()
 
-        def controlled_start(*_args) -> str:
+        def controlled_start(*_args, **_options) -> str:
             started.set()
             if not release.wait(3):
                 raise AssertionError("Test did not release the worker.")
@@ -196,10 +198,10 @@ class DesktopSessionTests(unittest.TestCase):
             JobStatus.CANCELLED if cancelled.is_set() else JobStatus.RUNNING
         )
         try:
-            self.assertTrue(session.generate(STROKES, OPTIONS))
+            self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
             self.assertTrue(started.wait(3))
             session.close()
-            self.assertFalse(session.generate(STROKES, OPTIONS))
+            self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
             self.assertFalse(session.open_source(SOURCE_PATH))
             self.assertFalse(session.export_result(EXPORT_PATH))
         finally:
@@ -216,7 +218,7 @@ class DesktopSessionTests(unittest.TestCase):
         session = DesktopSession(self.backend, verified=True)
         self.open_source(session)
         self.backend.result.side_effect = OSError("private result detail")
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(session, lambda: session.error is not None and not session.busy)
         self.assertIs(session.status, JobStatus.SUCCEEDED)
         self.assertIsNone(session.result_preview)
@@ -229,7 +231,7 @@ class DesktopSessionTests(unittest.TestCase):
         session = DesktopSession(self.backend, verified=True)
         self.open_source(session)
         self.backend.status.return_value = JobStatus.RUNNING
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(session, lambda: session.status is JobStatus.RUNNING and not session.busy)
         session.close()
         self.wait_for(session, lambda: not session.busy)
@@ -244,7 +246,7 @@ class DesktopSessionTests(unittest.TestCase):
         session = DesktopSession(self.backend, verified=True, job_timeout=1, clock=lambda: now[0])
         self.open_source(session)
         self.backend.status.return_value = JobStatus.RUNNING
-        self.assertTrue(session.generate(STROKES, OPTIONS))
+        self.assertTrue(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.wait_for(session, lambda: session.status is JobStatus.RUNNING and not session.busy)
         calls = self.backend.status.call_count
         now[0] = 2.0
@@ -253,8 +255,17 @@ class DesktopSessionTests(unittest.TestCase):
         self.assertEqual(session.error, "job_timeout")
         self.assertIs(session.status, JobStatus.RUNNING)
         self.assertEqual(self.backend.status.call_count, calls)
-        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.assertFalse(session.generate(STROKES, OPTIONS, permission_confirmed=True))
         self.backend.cancel.return_value = True
         self.assertTrue(session.cancel())
         self.wait_for(session, lambda: session.status is JobStatus.CANCELLED and not session.busy)
         self.backend.cancel.assert_called_once_with(JOB_ID)
+
+    def test_verified_session_requires_new_permission_for_each_job(self) -> None:
+        session = DesktopSession(self.backend, verified=True)
+        self.open_source(session)
+        self.assertFalse(session.generate(STROKES, OPTIONS))
+        self.assertEqual(session.error, "permission_required")
+        self.assertFalse(session.busy)
+        self.backend.start.assert_not_called()
+        self.encode_mask.assert_not_called()

@@ -1,6 +1,6 @@
 # Project status
 
-**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 PARTIAL**
+**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -21,12 +21,18 @@
 - **PASS** 70 unittest (gồm 9 desktop session và 1 ca file/preview/mask/export), Ruff, hai smoke test Foundation. Entrypoint GUI xử lý thiếu display với exit 2. GUI runtime và Windows **NOT VERIFIED**.
 - Không thêm wheel. Tcl/Tk là runtime native có sẵn trên cloud và cần thẩm định theo bản Windows. Hồ sơ Gradio giữ làm lịch sử. [Dependency desktop](DESKTOP_DEPENDENCIES.md)
 
-## M4 · Checkpoint bảo mật desktop
+## M4 · An toàn và riêng tư
 
-- M3 đã tích hợp và xác minh trên GitHub tại `991a004` trước khi mở M4.
-- Trước decode, đối chiếu tệp đã chọn với descriptor đã mở và từ chối reparse point ở phần tử cuối. Trước export, xác minh lại PNG chuẩn hóa không có metadata ngoài whitelist và không tạo tệp khi payload sai.
-- **PASS** 73 unittest, gồm 3 hồi quy M4 cho thay tệp, export chứa metadata và hạn polling. Ruff và hai smoke test Foundation **PASS**. Rà soát file Git và mẫu credential đã thực hiện trước push.
-- **PARTIAL**. Kiểm thử GUI Windows, semantics đường dẫn trên Windows, quét secret chuyên dụng và toàn bộ advisory native Tcl/Tk/Pillow chưa xác minh. M1B vẫn chặn inference, đóng gói và triển khai PC. Không cập nhật main cho toàn bộ M4 ở checkpoint này.
+| Kiểm soát | Bằng chứng cloud |
+| --- | --- |
+| Bytes, decode, mask | Guard PNG/JPEG/WebP, giới hạn byte/pixel, single frame, chống bomb, EXIF, kiểm tra mask và giữ pixel ngoài vùng chỉnh sửa. Fixture tổng hợp chạy offline. |
+| Đường dẫn và export | Từ chối path ngoài phạm vi local, leaf symlink/reparse và đối chiếu tệp đã chọn với descriptor. Kiểm thử Linux cho thay tệp, export không ghi đè, metadata và lỗi xuất không để staging. Semantics NTFS/reparse thực tế chưa xác minh. |
+| Job và worker | Đúng ID sở hữu, deadline polling hữu hạn, lặp hủy/cleanup an toàn trong phạm vi mock. Worker không bị chủ động ngắt khi đóng. Dọn tệp engine thật chưa xác minh. |
+| Quyền sử dụng | Xác nhận mới mỗi job ở UI/session/controller; từ chối trước decode hoặc chạm engine khi thiếu. Không suy ra tuổi, danh tính hoặc sự đồng thuận. |
+| Boundary | HTTP chỉ loopback, từ chối redirect, production khóa trước gửi job; lỗi không trả body, prompt hoặc đường dẫn. Chưa chạy ComfyUI thật. |
+| Kiểm thử | **PASS** 76 unittest, Ruff và hai smoke test. Rà soát bảo mật trước push gồm diff, tệp văn bản, binary exclusion và sáu nhóm mẫu credential. Quét secret chuyên dụng, toàn bộ native advisory và Windows **NOT VERIFIED**. |
+
+M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai giữ nguyên ở M5/M1B và cổng PC.
 
 ## Definition of Done M0
 

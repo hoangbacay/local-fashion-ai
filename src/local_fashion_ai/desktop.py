@@ -40,6 +40,11 @@ _COPY = {
     "color": ("Màu", "Color"),
     "seed": ("Seed", "Seed"),
     "generate": ("Tạo ảnh", "Generate"),
+    "permission_required": ("Xác nhận quyền sử dụng ảnh.", "Confirm permission to use the image."),
+    "permission_prompt": (
+        "Bạn có quyền sử dụng ảnh, đã có sự đồng thuận cần thiết và chỉ chỉnh trang phục?",
+        "Do you have permission, any required consent, and intend only to edit clothing?",
+    ),
     "cancel": ("Hủy", "Cancel"),
     "export": ("Lưu PNG", "Save PNG"),
     "delete": ("Xóa kết quả", "Clear result"),
@@ -424,7 +429,13 @@ class DesktopApp:
             self._notice = "invalid_options"
         else:
             self._notice = None
-            self._session.generate(tuple(self._strokes), options)
+            if messagebox.askyesno(
+                self._text("permission_required"),
+                self._text("permission_prompt"),
+                parent=self._root,
+                default=messagebox.NO,
+            ):
+                self._session.generate(tuple(self._strokes), options, permission_confirmed=True)
         self._refresh_controls()
 
     def _cancel(self) -> None:
@@ -487,6 +498,7 @@ class DesktopApp:
             return
         if self._closing and session.error == "close_failed":
             self._closing = False
+            self._notice = None
         if self._source is not session.source:
             self._source = session.source
             self._source_photo = self._load_preview(self._source)
@@ -504,19 +516,15 @@ class DesktopApp:
         if self._closing:
             return
         self._closing = True
+        self._notice = None
         self._session.close()
         self._refresh_controls()
         self._root.after(2000, self._close_timeout)
 
     def _close_timeout(self) -> None:
         if self._closing:
-            messagebox.showwarning(
-                self._text("close_timeout"),
-                self._text("close_failed"),
-                parent=self._root,
-            )
-            if self._closing:
-                self._root.destroy()
+            self._notice = "close_timeout"
+            self._refresh_controls()
 
 
 def main() -> int:

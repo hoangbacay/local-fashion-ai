@@ -210,7 +210,10 @@ class DesktopSession:
 
         return self._launch("source", load)
 
-    def generate(self, strokes: tuple[Stroke, ...], options: FashionOptions) -> bool:
+    def generate(
+        self, strokes: tuple[Stroke, ...], options: FashionOptions, *,
+        permission_confirmed: bool = False,
+    ) -> bool:
         backend, data, dimensions, preview = (
             self._backend, self._source_data, self._source_dimensions, self.source
         )
@@ -219,9 +222,15 @@ class DesktopSession:
             or data is None or dimensions is None or preview is None or not strokes
         ):
             return False
+        if permission_confirmed is not True:
+            self.error = "permission_required"
+            return False
 
         def submit() -> str:
-            return backend.start(data, _encode_mask(dimensions, preview, strokes), options)
+            return backend.start(
+                data, _encode_mask(dimensions, preview, strokes), options,
+                permission_confirmed=permission_confirmed,
+            )
 
         return self._launch("generate", submit)
 

@@ -108,7 +108,12 @@ class FashionController:
         self._jobs: dict[str, _OwnedJob] = {}
         self._lock = Lock()
 
-    def start(self, image: bytes, mask: bytes, options: FashionOptions) -> str:
+    def start(
+        self, image: bytes, mask: bytes, options: FashionOptions, *,
+        permission_confirmed: bool = False,
+    ) -> str:
+        if permission_confirmed is not True:
+            raise BackendError("Confirm permission to use this image before submitting a job.")
         _image_dimensions(image)
         _image_dimensions(mask)
         if not isinstance(options, FashionOptions):

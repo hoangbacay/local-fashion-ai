@@ -92,7 +92,9 @@ class FashionControllerTests(unittest.TestCase):
         self.options = FashionOptions(Preset.OFFICE, Color.BLUE, 7)
 
     def start(self) -> str:
-        return self.controller.start(self.source_image, self.source_mask, self.options)
+        return self.controller.start(
+            self.source_image, self.source_mask, self.options, permission_confirmed=True
+        )
 
     def test_configuration_and_preset_reject_unsupported_values(self) -> None:
         for name in ("", "../model.safetensors", "model.ckpt"):
@@ -104,7 +106,7 @@ class FashionControllerTests(unittest.TestCase):
 
     def test_invalid_input_and_unavailable_engine_fail_before_processing(self) -> None:
         with self.assertRaises(BackendError):
-            self.controller.start(b"", b"mask", self.options)
+            self.controller.start(b"", b"mask", self.options, permission_confirmed=True)
         self.assertFalse(self.engine.health_check.called)
         self.engine.health_check.return_value = False
         with self.assertRaises(BackendError):
@@ -175,13 +177,13 @@ class FashionControllerTests(unittest.TestCase):
     def test_jpeg_and_extended_webp_reach_the_imaging_processor(self) -> None:
         jpeg = jpeg_envelope(4032, 3024)
         webp = webp_envelope(webp_extended(0, 72, 80), webp_frame(72, 80))
-        self.controller.start(jpeg, webp, self.options)
+        self.controller.start(jpeg, webp, self.options, permission_confirmed=True)
         self.imaging.prepare.assert_called_once_with(jpeg, webp)
 
     def test_lossy_webp_frame_header_is_supported(self) -> None:
         lossy = b"\x00\x00\x00\x9d\x01\x2a" + struct.pack("<HH", 80, 72)
         webp = webp_envelope(webp_chunk(b"VP8 ", lossy))
-        self.controller.start(self.source_image, webp, self.options)
+        self.controller.start(self.source_image, webp, self.options, permission_confirmed=True)
         self.imaging.prepare.assert_called_once_with(self.source_image, webp)
 
     def test_source_rejects_unsupported_truncated_and_oversized_envelopes(self) -> None:
@@ -198,7 +200,9 @@ class FashionControllerTests(unittest.TestCase):
         }
         for kind, invalid in candidates.items():
             with self.subTest(kind=kind), self.assertRaises(BackendError):
-                self.controller.start(self.source_image, invalid, self.options)
+                self.controller.start(
+                    self.source_image, invalid, self.options, permission_confirmed=True
+                )
         self.engine.health_check.assert_not_called()
         self.imaging.prepare.assert_not_called()
 
@@ -213,7 +217,9 @@ class FashionControllerTests(unittest.TestCase):
         }
         for kind, invalid in candidates.items():
             with self.subTest(kind=kind), self.assertRaises(BackendError):
-                self.controller.start(invalid, self.source_mask, self.options)
+                self.controller.start(
+                    invalid, self.source_mask, self.options, permission_confirmed=True
+                )
         self.engine.health_check.assert_not_called()
         self.imaging.prepare.assert_not_called()
 
@@ -253,3 +259,9 @@ class FashionControllerTests(unittest.TestCase):
         self.imaging.finalize.return_value = png_image(width=72)
         with self.assertRaisesRegex(BackendError, "Final image dimensions"):
             self.controller.result(job_id)
+
+    def test_start_requires_confirmation_before_processing_or_engine_access(self) -> None:
+        with self.assertRaisesRegex(BackendError, "permission"):
+            self.controller.start(self.source_image, self.source_mask, self.options)
+        self.engine.health_check.assert_not_called()
+        self.imaging.prepare.assert_not_called()
