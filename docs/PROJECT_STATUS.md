@@ -5,7 +5,7 @@
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
-- **M1B BLOCKED.** Workflow DRAFT chỉ trong tài liệu. Metadata checkpoint Base do chủ sở hữu cung cấp, nguồn model ngoài allowlist cloud. Artifact, engine thật, Windows và GPU **NOT VERIFIED**. Chưa tải model hoặc runtime. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
+- **M1B BLOCKED.** Đã lưu `OWNER_SUPPLIED_METADATA` của mirror SD 1.5 Base gồm revision đầy đủ, byte size và LFS SHA-256. Thiếu bằng chứng nguồn gốc và giấy phép gắn với đúng digest. ComfyUI v0.47.0 đã đối chiếu lại tag, SHA và bốn advisory. Workflow DRAFT và production inference vẫn khóa. Artifact, runtime và GPU **NOT VERIFIED**. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
 ## M2 Backend
@@ -37,9 +37,9 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 ## M5 · Windows readiness
 
 - Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
-- **PASS** 77 test, 1 skip Windows-only. Fixture Linux về Unicode/space đạt. Ruff và hai smoke test đạt. PowerShell script execution, Windows file locking/reparse, GUI và runtime Windows 11 **NOT VERIFIED**. [Hướng dẫn và kế hoạch CI](INSTALL_WINDOWS.md)
-- Chuẩn bị một lượt runner CPU `windows-2025` tiêu chuẩn sau khi duyệt quy trình và artifact. Chưa có job hoặc chi phí. Chưa tích hợp M5 vào main vì Windows chưa được kiểm thử.
-- Ưu tiên M1B tiếp theo: cần metadata chính thức bất biến của checkpoint safetensors, xác minh từng artifact engine, sau đó duyệt tải và duyệt chạy riêng. PC/GPU/inference vẫn khóa. [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
+- Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
+- Một lượt CPU `windows-2025` được duyệt về nguyên tắc. Chốt ứng viên Python toolcache 3.14.10 x64 có GIL, SHA của `actions/checkout` và metadata wheel Pillow 13.0.0. Chờ duyệt tải tĩnh đúng wheel Windows trong Codex Cloud trước khi xin duyệt riêng dùng wheel và action trong CI. **Windows CI NOT RUN**, GUI rendering và Windows 11 **NOT VERIFIED**. Main xác nhận tại `bcc4a49`, chưa tích hợp M5. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
+- M1B còn cần checkpoint safetensors có nguồn phát hành rõ, lock dependency CPU bắc cầu và hồ sơ integrity cho source. Windows GPU và inference thật **NOT RUN**. [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
 
 ## Definition of Done M0
 

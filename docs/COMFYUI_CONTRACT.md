@@ -4,7 +4,7 @@
 
 **M1B · Workflow DRAFT · Engine thật, model và GPU NOT VERIFIED**
 
-M1A khóa hợp đồng tại **ComfyUI v0.47.0**, commit `4ff9e8438fef74e5953a852e9ce22b738f0c837a`, do Comfy-Org công bố ngày 2026-12-01. Kiểm tra lại Git ref của tag cho cùng SHA. Bản này cung cấp API theo dõi và hủy theo ID. Phạm vi xác minh gồm metadata và mã nguồn dạng văn bản. Gói runtime chưa thẩm định hoặc chạy. [Release](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0) · [Manifest](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/pyproject.toml)
+M1A khóa hợp đồng tại **ComfyUI v0.47.0**, commit `4ff9e8438fef74e5953a852e9ce22b738f0c837a`. Trang release chính thức của Comfy-Org ghi ngày 2026-12-02 UTC. Cây mã nguồn tại tag xác nhận commit đầy đủ. Bản này cung cấp API theo dõi và hủy theo ID. Phạm vi xác minh gồm metadata và mã nguồn văn bản. Artifact runtime, tính toàn vẹn gói và việc khởi động **NOT VERIFIED**. [Release](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0) · [Manifest](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/pyproject.toml)
 
 ## M1A · REST API local
 
@@ -48,11 +48,33 @@ Metadata ứng viên base do chủ sở hữu cung cấp được ghi nguồn ri
 
 - Khi được phê duyệt chạy engine, chỉ dùng bind `127.0.0.1`, `--offline`, `--disable-all-custom-nodes`, `--disable-assets`, `--disable-metadata` và các thư mục công việc riêng. Không bật CORS mở, agent, custom/partner nodes, chia sẻ hoặc truy cập public. `--offline` đặt CSP hạn chế cho frontend và tắt partner nodes. Xác minh egress thực tế riêng trước khi công bố chạy offline. [CLI flags](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/comfy/cli_args.py)
 - Engine vẫn ghi staging và PNG ra đĩa. Xóa history qua REST chỉ dọn bản ghi job. Quản lý thời hạn giữ, giới hạn dung lượng và dọn tệp trên instance riêng sau khi job đã dừng, tránh ảnh hưởng job hoặc dữ liệu bên ngoài. ComfyUI thêm thư mục `temp` dưới đường dẫn `--temp-directory` và dọn vùng tạm khi khởi động trong chế độ Assets tắt. Cơ chế đó không dọn PNG từ `SaveImage` trong thư mục output. Trạng thái dọn tệp và lưu giữ khi chạy thật **NOT VERIFIED**. [Khởi động engine](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/main.py)
-- Bốn advisory do publisher công bố, CVE-2026-56670 đến CVE-2026-56673, ghi phạm vi `<0.28.0` với bản vá `0.28.0`. Pin M1 nằm ngoài các phạm vi đã công bố đó. Chưa hoàn tất audit dependency bắc cầu, chữ ký và SHA-256 của gói runtime. [Advisory upstream](https://github.com/Comfy-Org/ComfyUI/security/advisories)
+- Đã đọc lại bốn advisory do publisher công bố, CVE-2026-56670 đến CVE-2026-56673. Chúng ghi phạm vi `<0.28.0` với bản vá `0.28.0`. Pin M1 nằm ngoài bốn dải này. Audit dependency bắc cầu, chữ ký và SHA-256 của gói runtime vẫn chưa hoàn tất. [Advisory upstream](https://github.com/Comfy-Org/ComfyUI/security/advisories)
 - Repository ComfyUI công bố GNU GPL v3. M1 tích hợp tiến trình engine riêng qua REST. Rà soát giấy phép model, dependencies và nghĩa vụ nếu đóng gói/phân phối engine ở mốc phát hành. [LICENSE upstream](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/LICENSE)
+
+## Nhóm artifact dự kiến cho smoke test CPU
+
+Chốt nhóm sau khi chọn checkpoint đủ provenance và giấy phép. Cài riêng trên cloud với CPython 3.12 x64 có sẵn, build CPU, native nodes và egress bị chặn. Kiểm tra khởi động, API/job, graph và dữ liệu tổng hợp trước khi lập nhóm Windows GPU riêng.
+
+| Thành phần | Phạm vi cần chốt trước duyệt tải |
+| --- | --- |
+| Source ComfyUI | Một artifact source chính thức tại revision đã khóa. Cần URL chính xác, bằng chứng toàn vẹn theo revision, bytes và hồ sơ giấy phép. [Release](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0) |
+| Wheels CPU | Metadata cp312 manylinux x86_64 cho `torch==2.14.1+cpu` và `torchvision==0.29.1+cpu` phù hợp về ràng buộc PyTorch. Đây là ứng viên để khóa, còn thiếu lock đầy đủ, rà soát advisory bắc cầu và bằng chứng chạy. PyTorch 2.9.1 trong ghi chú ABI cũ nằm trong phạm vi các advisory đã công bố. [Index torch CPU](https://download.pytorch.org/whl/cpu/torch/) · [Index torchvision CPU](https://download.pytorch.org/whl/cpu/torchvision/) · [CVE-2026-24747](https://github.com/advisories/GHSA-63cw-57p8-fm3p) · [CVE-2025-3000](https://github.com/advisories/GHSA-rrmf-rvhw-rf47) |
+| Dependency runtime | Source khóa khai báo 28 dependency trực tiếp trước mục tùy chọn. Cần khóa closure thực tế trên CPU, kể cả frontend, templates, embedded docs, aimdo và kitchen. ComfyUI import aimdo khi startup và gói templates khai báo chín wheel thành phần bắt buộc. Rà soát lý do, giấy phép và advisory theo từng wheel. Loại torchaudio, accelerator wheel và các extra khỏi nhóm CPU khi closure cho phép. [Requirements đã khóa](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/requirements.txt) · [Templates metadata](https://pypi.org/pypi/comfyui-workflow-templates/0.11.123/json) |
+| Weights | Một checkpoint safetensors đã được duyệt cho graph đã chốt. Xác minh header, tensor shapes và hash thật trước khi load. [Cổng model](MODEL_VERIFICATION.md) |
+
+Wheel CPU đã tra metadata, chưa tải. Kích thước lấy từ HTTP HEAD và SHA-256 kỳ vọng lấy từ index PyTorch.
+
+| Ứng viên CPython 3.12 Linux x86_64 | Byte | SHA-256 kỳ vọng |
+| --- | ---: | --- |
+| [torch 2.14.1+cpu](https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl) | 196253677 | `5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f` |
+| [torchvision 0.29.1+cpu](https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl) | 1708098 | `ef220d4b21878c58947851beb7337382897159105f012f0c9c07bf7e84174d7e` |
+
+Nhóm này chưa đủ điều kiện xin duyệt tải. Từng tệp cần có URL, size, SHA-256, publisher, giấy phép và phạm vi advisory. Mỗi lượt tải và lần cài/chạy có phê duyệt riêng.
 
 ## Windows, CUDA và 6 GB VRAM
 
 Tài liệu upstream ghi hỗ trợ Python 3.12–3.14 cho cài thủ công và mô tả bản portable NVIDIA dùng Python 3.13 với PyTorch CUDA 13.0. Thông tin đó chỉ giúp chọn ứng viên. Windows 11, driver, CUDA runtime, wheel hỗ trợ đúng kiến trúc GTX 1660 SUPER và model cần xác minh như một tổ hợp. Không chọn bản portable, nâng driver hoặc cài CUDA Toolkit trong M1. [Tài liệu cài đặt](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/docs/installation.md) · [Ma trận Python](PYTHON_COMPATIBILITY.md)
+
+PyTorch công bố wheel Windows x64 CPython 3.13 `cu130` cho torch 2.14.1 và torchvision 0.29.1. Ma trận phát hành mô tả Turing SM 7.5 trong nhóm build CUDA 13.0.2 cho PyTorch 2.12–2.13 trên Linux x86 và Windows. Với 2.14.1 vẫn cần xác nhận `sm_75` từ `torch.cuda.get_arch_list()` trên wheel thực, khả năng tương thích driver, ABI, CUDA/cuDNN và dung lượng VRAM khi chạy. [Ma trận PyTorch tại v2.14.1](https://github.com/pytorch/pytorch/blob/v2.14.1/RELEASE.md#pytorch-cuda-support-matrix) · [Index torch cu130](https://download.pytorch.org/whl/cu130/torch/) · [Index torchvision cu130](https://download.pytorch.org/whl/cu130/torchvision/)
 
 Mốc đề xuất là ảnh và mask đồng kích thước **512 × 512**, batch **1**, 20 steps, CFG 7, `euler` và `normal`. Thử mức thấp hơn khi OOM theo profile đã xác minh. `--lowvram` không có tác dụng khi dynamic VRAM bật tại revision này. Chỉ chọn chế độ sau thử nghiệm có phép. GPU inference, chất lượng mask, thời gian xử lý và VRAM đỉnh trên GTX 1660 SUPER 6 GB đều **NOT VERIFIED**. [Sampler upstream](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/comfy/samplers.py) · [VRAM flags](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/comfy/cli_args.py)
