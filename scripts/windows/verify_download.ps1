@@ -25,14 +25,17 @@ $Drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($FullPath))
 if ($Drive.DriveType -ne [IO.DriveType]::Fixed) {
     throw 'Use an approved staging directory on a fixed local drive.'
 }
-$Item = Get-Item -LiteralPath $FullPath -Force
-if ($Item.PSIsContainer -or ($Item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-    throw 'The wheel must be a regular local file.'
-}
-for ($Directory = $Item.Directory; $null -ne $Directory; $Directory = $Directory.Parent) {
-    if ($Directory.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+$Root = [IO.Path]::GetPathRoot($FullPath)
+$Current = $Root
+foreach ($Part in ($FullPath.Substring($Root.Length) -split '\\')) {
+    $Current = [IO.Path]::Combine($Current, $Part)
+    $Item = Get-Item -LiteralPath $Current -Force
+    if ($Item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
         throw 'Reparse points are forbidden in the staging path.'
     }
+}
+if ($Item.PSIsContainer) {
+    throw 'The wheel must be a regular local file.'
 }
 
 # Allow concurrent readers while denying ordinary writes and deletion.

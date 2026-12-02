@@ -20,16 +20,17 @@ function Assert-RegularLocalPath([string]$Path, [bool]$Directory) {
     if ($Drive.DriveType -ne [IO.DriveType]::Fixed) {
         throw 'Use a fixed local drive.'
     }
-    $Item = Get-Item -LiteralPath $Path -Force
-    if ($Item.PSIsContainer -ne $Directory -or
-        ($Item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-        throw 'Use regular files and directories for setup.'
-    }
-    $Parent = if ($Directory) { $Item.Parent } else { $Item.Directory }
-    for (; $null -ne $Parent; $Parent = $Parent.Parent) {
-        if ($Parent.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    $Root = [IO.Path]::GetPathRoot($Path)
+    $Current = $Root
+    foreach ($Part in ($Path.Substring($Root.Length) -split '\\')) {
+        $Current = [IO.Path]::Combine($Current, $Part)
+        $Item = Get-Item -LiteralPath $Current -Force
+        if ($Item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
             throw 'Reparse points are forbidden in the setup path.'
         }
+    }
+    if ($Item.PSIsContainer -ne $Directory) {
+        throw 'Use regular files and directories for setup.'
     }
 }
 
@@ -119,13 +120,20 @@ raise SystemExit(0 if valid else 1)
 
     $CheckInstalled = @'
 import sys
-from importlib.metadata import version
+from importlib.metadata import Distribution
 from pathlib import Path
 
-valid = Path(sys.prefix).resolve() == Path(sys.argv[1]).resolve() and version('Pillow') == '13.0.0'
+venv = Path(sys.argv[1])
+site = venv / 'Lib' / 'site-packages'
+packages = list(Distribution.discover(name='Pillow', path=[str(site)]))
+valid = (
+    Path(sys.prefix).resolve() == venv.resolve()
+    and len(packages) == 1
+    and packages[0].version == '13.0.0'
+)
 raise SystemExit(0 if valid else 1)
 '@
-    & $VenvPython -I -B -c $CheckInstalled $Venv
+    & $VenvPython -I -S -B -c $CheckInstalled $Venv
     if ($LASTEXITCODE -ne 0) {
         throw 'Installed Pillow metadata did not match the project venv and approved pin.'
     }

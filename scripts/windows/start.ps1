@@ -22,13 +22,22 @@ function Assert-LocalItem([string]$Path, [bool]$Directory) {
         throw 'The approved project environment must use regular local paths.'
     }
 }
-foreach ($ancestor in @($RepoRoot, $PSScriptRoot, (Join-Path $RepoRoot 'scripts'))) {
-    $directory = [IO.DirectoryInfo]::new($ancestor)
+function Assert-LocalDirectoryTree([string]$Path) {
+    if ($Path -notmatch '^[A-Za-z]:\\' -or
+        [IO.DriveInfo]::new([IO.Path]::GetPathRoot($Path)).DriveType -ne [IO.DriveType]::Fixed) {
+        throw 'Use a fixed local drive.'
+    }
+    $chain = [Collections.Generic.Stack[string]]::new()
+    $directory = [IO.DirectoryInfo]::new($Path)
     while ($null -ne $directory) {
-        Assert-LocalItem $directory.FullName $true
+        $chain.Push($directory.FullName)
         $directory = $directory.Parent
     }
+    while ($chain.Count -gt 0) {
+        Assert-LocalItem ($chain.Pop()) $true
+    }
 }
+Assert-LocalDirectoryTree $PSScriptRoot
 $Venv = Join-Path $RepoRoot '.venv'
 $Scripts = Join-Path $Venv 'Scripts'
 $Python = Join-Path $Scripts 'python.exe'
@@ -36,7 +45,26 @@ Assert-LocalItem (Join-Path $RepoRoot 'src') $true
 Assert-LocalItem $Venv $true
 Assert-LocalItem $Scripts $true
 Assert-LocalItem $Python $false
-Assert-LocalItem (Join-Path $Venv 'pyvenv.cfg') $false
+$Config = Join-Path $Venv 'pyvenv.cfg'
+Assert-LocalItem $Config $false
+$HomeLines = @(Get-Content -LiteralPath $Config -Encoding UTF8 | Where-Object { $_ -match '^home\s*=' })
+if ($HomeLines.Count -ne 1) {
+    throw 'The venv must identify a single approved local interpreter.'
+}
+$BasePython = ($HomeLines[0] -replace '^home\s*=\s*', '').Trim()
+if ($BasePython -notmatch '^[A-Za-z]:\\' -or $BasePython.Substring(2) -match '[:/\x00-\x1f]' -or
+    -not [string]::Equals($BasePython, [IO.Path]::GetFullPath($BasePython),
+        [StringComparison]::OrdinalIgnoreCase)) {
+    throw 'Use a canonical local interpreter directory.'
+}
+Assert-LocalDirectoryTree $BasePython
+Assert-LocalItem (Join-Path $BasePython 'python.exe') $false
+$Lib = Join-Path $Venv 'Lib'
+$Site = Join-Path $Lib 'site-packages'
+Assert-LocalItem $Lib $true
+Assert-LocalItem $Site $true
+Assert-LocalItem (Join-Path $Site 'PIL') $true
+Assert-LocalItem (Join-Path $Site 'pillow-13.0.0.dist-info') $true
 $Marker = Join-Path $Venv 'lfa-install-complete'
 Assert-LocalItem $Marker $false
 if ((Get-Item -LiteralPath $Marker).Length -ne 13 -or
@@ -66,12 +94,11 @@ if (
     or not getattr(sys, '_is_gil_enabled', lambda: False)()
 ):
     raise SystemExit('The approved CPython 3.14 x64 GIL venv is required.')
-try:
-    version = importlib.metadata.version('Pillow')
-except importlib.metadata.PackageNotFoundError:
-    raise SystemExit('The approved Pillow installation is required.') from None
-if version != '13.0.0':
+site = venv / 'Lib' / 'site-packages'
+packages = list(importlib.metadata.Distribution.discover(name='Pillow', path=[str(site)]))
+if len(packages) != 1 or packages[0].version != '13.0.0':
     raise SystemExit('Unexpected Pillow version.')
+sys.path.insert(0, str(site))
 sys.path.insert(0, str(root / 'src'))
 if sys.argv[2] == 'test':
     with tempfile.TemporaryDirectory(dir=venv, prefix='lfa-tests-') as temporary:
@@ -88,7 +115,7 @@ $Mode = 'desktop'
 if ($TestSuite) { $Mode = 'test' }
 Push-Location -LiteralPath $RepoRoot
 try {
-    & $Python -I -B -c $Code $RepoRoot $Mode
+    & $Python -I -S -B -c $Code $RepoRoot $Mode
     $ExitCode = $LASTEXITCODE
 } finally {
     Pop-Location
