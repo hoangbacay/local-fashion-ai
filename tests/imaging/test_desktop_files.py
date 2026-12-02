@@ -74,3 +74,43 @@ class DesktopFilesTests(unittest.TestCase):
                 with self.assertRaises(OSError):
                     _write_export(target, data)
             self.assertEqual(list(target.parent.iterdir()), [])
+
+    def test_unicode_and_spaces_in_project_local_paths(self) -> None:
+        with TemporaryDirectory(prefix="lfa thư mục ") as directory:
+            origin = Path(directory) / "ảnh gốc.png"
+            export = Path(directory) / "kết quả mới.png"
+            with Image.new("RGB", (64, 64), "blue") as image:
+                image.save(origin)
+            data, size, _ = _load_source(origin)
+            self.assertEqual(size, (64, 64))
+            _write_export(export, data)
+            self.assertEqual(export.read_bytes(), data)
+            self.assertEqual(origin.read_bytes(), data)
+
+    @unittest.skipUnless(os.name == "nt", "Requires Windows file sharing semantics")
+    def test_exclusive_windows_lock_prevents_preview_read(self) -> None:
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        open_file = kernel.CreateFileW
+        open_file.argtypes = (
+            wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+            wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE,
+        )
+        open_file.restype = wintypes.HANDLE
+        close_file = kernel.CloseHandle
+        close_file.argtypes = (wintypes.HANDLE,)
+        close_file.restype = wintypes.BOOL
+        with TemporaryDirectory(prefix="lfa khóa tệp ") as directory:
+            origin = Path(directory) / "ảnh gốc.png"
+            with Image.new("RGB", (64, 64), "blue") as image:
+                image.save(origin)
+            handle = open_file(str(origin), 0x80000000, 0, None, 3, 0x80, None)
+            self.assertNotEqual(handle, ctypes.c_void_p(-1).value)
+            try:
+                with self.assertRaises(OSError):
+                    _load_source(origin)
+            finally:
+                self.assertTrue(close_file(handle))
+            self.assertEqual(_load_source(origin)[1], (64, 64))

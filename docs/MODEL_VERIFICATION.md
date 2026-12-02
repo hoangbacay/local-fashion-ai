@@ -43,3 +43,10 @@ SHA-256 kỳ vọng của file Base do chủ sở hữu cung cấp là `6ce01616
 1. Khi được duyệt quyền đọc nguồn, đối chiếu model card, tài khoản phát hành, lịch sử nguồn, commit đầy đủ, file listing, size theo byte, SHA-256 kỳ vọng và điều khoản giấy phép. Bước này chỉ đọc metadata. Khóa URL theo commit sau khi có bằng chứng.
 2. Trình chủ sở hữu phương án và artifact cụ thể để duyệt tải. Kiểm tra kích thước và SHA-256 sau tải, phân tích header safetensors, tensor name/shape, dtype và offset. Giữ quy tắc safetensors-only và không dùng remote code, pickle hay tệp chuyển đổi từ pickle.
 3. Xin duyệt riêng trước khi nạp model, thay đổi graph hoặc chạy thử. Dùng ảnh tổng hợp và mask kiểm soát trên runtime được cấp quyền. Chỉ kết luận tương thích Windows/GPU khi có kiểm thử tương ứng. [Quy trình artifact](security/ARTIFACT_VERIFICATION.md)
+
+## Đường ngắn nhất qua M1B
+
+1. Nhận metadata chính thức bất biến cho một checkpoint safetensors native: full commit, model card, LICENSE, tên/size tệp và LFS SHA-256. Hub hiện ngoài allowlist. Có thể cung cấp các bằng chứng metadata này mà chưa tải model. Phương án Base chỉ được xét nếu chủ sở hữu chọn sau khi so sánh với dedicated native. Workflow vẫn DRAFT.
+2. Sau khi có metadata, chốt một nhóm artifact cụ thể cho smoke test: checkpoint đã chọn, ComfyUI `v0.47.0` tại `4ff9e8438fef74e5953a852e9ce22b738f0c837a`, Python và các wheel runtime tương ứng. Commit SHA định danh source. Trước khi duyệt tải, từng tệp còn cần filename, URL bất biến, size, SHA-256, license, provenance và advisory phạm vi áp dụng. Chưa đủ căn cứ trình duyệt tải hoặc chạy nhóm này. [Contract engine](COMFYUI_CONTRACT.md)
+3. Xin duyệt tải tĩnh, xác minh byte và safetensors header, rồi xin duyệt riêng cài/chạy cô lập. Smoke test sớm trên CPU với ảnh tổng hợp chỉ khi khả năng tương thích được xác nhận. Kiểm tra localhost, timeout/cancel, cleanup và output trước khi xin quyền thử Windows 11/GPU.
+4. Với GTX 1660 SUPER 6 GB, đối chiếu PyTorch/CUDA, Windows driver và binary chính thức theo cấu hình thật. Chưa xác minh hiệu năng, fit VRAM, native runtime hoặc real inference. Giữ khóa production cho tới khi toàn bộ bằng chứng bắt buộc đạt.

@@ -1,6 +1,6 @@
 # Project status
 
-**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS**
+**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS · M5 PARTIAL**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -33,6 +33,13 @@
 | Kiểm thử | **PASS** 76 unittest, Ruff và hai smoke test. Rà soát bảo mật trước push gồm diff, tệp văn bản, binary exclusion và sáu nhóm mẫu credential. Quét secret chuyên dụng, toàn bộ native advisory và Windows **NOT VERIFIED**. |
 
 M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai giữ nguyên ở M5/M1B và cổng PC.
+
+## M5 · Windows readiness
+
+- Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
+- **PASS** 77 test, 1 skip Windows-only. Fixture Linux về Unicode/space đạt. Ruff và hai smoke test đạt. PowerShell script execution, Windows file locking/reparse, GUI và runtime Windows 11 **NOT VERIFIED**. [Hướng dẫn và kế hoạch CI](INSTALL_WINDOWS.md)
+- Chuẩn bị một lượt runner CPU `windows-2025` tiêu chuẩn sau khi duyệt quy trình và artifact. Chưa có job hoặc chi phí. Chưa tích hợp M5 vào main vì Windows chưa được kiểm thử.
+- Ưu tiên M1B tiếp theo: cần metadata chính thức bất biến của checkpoint safetensors, xác minh từng artifact engine, sau đó duyệt tải và duyệt chạy riêng. PC/GPU/inference vẫn khóa. [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
 
 ## Definition of Done M0
 
