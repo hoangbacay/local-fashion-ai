@@ -5,7 +5,7 @@
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
-- **M1B BLOCKED.** Con trỏ LFS, chuyển hướng giữa slug, nhãn Verified và giấy phép CreativeML OpenRAIL-M tại revision Comfy-Org được ghi là **OWNER_SUPPLIED_METADATA**. Mã Comfy-Org và nguồn lịch sử đối chiếu digest. Provenance **PARTIAL** và hồ sơ đủ để xét duyệt tải tĩnh cho đúng một model. Artifact, runtime và GPU **NOT VERIFIED**. Production inference vẫn khóa. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
+- **M1B BLOCKED.** Git source ComfyUI khớp commit/tree, 79/79 wheel khớp size và SHA-256. Wheel PyAV 19.0.2 chứa FFmpeg 9.0.2 nằm trong dải ảnh hưởng CVE-2026-125204. Đã tách wheel này, giữ cổng cài/chạy đóng. Tải model Comfy-Org đã được duyệt có điều kiện. `huggingface.co` nằm ngoài allowlist, provenance **PARTIAL** và chưa có artifact để xác minh. Production inference vẫn khóa. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
 ## M2 Backend
@@ -40,7 +40,6 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 - Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
 - **M5 PASS trong phạm vi Windows CI.** GitHub xác nhận một job `windows-2025` thành công. `OWNER_SUPPLIED_CI_LOG_EVIDENCE` ghi **78 PASS, 0 FAIL, 0 SKIP**, toolchain, Pillow 13.0.0, PowerShell, Unicode, NTFS reparse/locking, setup/startup và Tkinter GUI smoke đạt. Source `24a9ea6` giữ nguyên so với checkpoint `6f3fda1`. Windows 11 và GTX 1660 SUPER trên PC mục tiêu vẫn **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
 - Lượt CI đã duyệt hoàn tất. Giữ nguyên workflow `if: false` từ `7b988c5` khi tích hợp M5. [Lượt CI](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237)
-- Hồ sơ M1B đã phân loại closure CPU từ 28 dependency trực tiếp. Phạm vi duyệt tĩnh gồm source đúng commit/tree và 79 wheel mới, 987.938.404 byte, tái sử dụng Pillow Linux đã xác minh. Cloud có quota 4 CPU và RAM 32 GiB. Inference thật vẫn chưa đo. Model, Windows CUDA và cài/chạy có cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu)
 
 ## Definition of Done M0
 
