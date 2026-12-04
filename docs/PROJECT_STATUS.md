@@ -39,7 +39,7 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 - Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
 - Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
 - Một lượt CPU `windows-2025` được duyệt về nguyên tắc. Wheel Pillow 13.0.0 Windows đã tải theo duyệt và kiểm tra tĩnh trên Codex Cloud. Hash, RECORD, metadata và kiểm kê PE đạt. Provenance đầy đủ và advisory native vẫn **NOT VERIFIED**. Chờ duyệt riêng một lượt tải wheel trên runner, cài offline và chạy với action đã khóa. **Windows CI NOT RUN**, GUI rendering và Windows 11 **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
-- Checkpoint CI riêng `4653839` chỉ có bản nháp manual với job khóa. Main xác nhận tại `bcc4a49`. M5 vẫn **PARTIAL**.
+- GitHub xác nhận `main` ở `b37e005` sau khi tích hợp riêng cấu hình CI. Workflow chỉ nhận kích hoạt thủ công và job bị khóa bằng điều kiện `false`. GitHub ghi 0 run. Mã M5 vẫn ở nhánh riêng và mốc này giữ **PARTIAL**.
 - Hồ sơ M1B có 80 wheel CPU ứng viên. Có thể đề nghị duyệt tĩnh Git source đúng commit/tree và 79 wheel mới, tái sử dụng Pillow Linux đã xác minh. Nhóm này chỉ chuẩn bị smoke khởi động và health CPU. Checkpoint model, Windows GPU và inference thật giữ các cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu) · [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
 
 ## Definition of Done M0
