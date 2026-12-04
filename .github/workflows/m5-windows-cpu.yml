@@ -1,0 +1,281 @@
+name: M5 Windows CPU checkpoint (disabled)
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-cpu:
+    # This constant gate prevents scheduling a runner, including a checkout, if
+    # this draft is registered accidentally. No dispatch input can alter it.
+    # A reviewed activation commit on main must bind the condition to main and
+    # re-confirm the candidate source SHA after separate execution approval.
+    if: ${{ false }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    env:
+      LFA_M5_SOURCE_SHA: 24a9ea6ea0875343bdf1dd3879fef7f57d2b9813
+    steps:
+      - name: Verify the runner and resolve cached CPython
+        run: |
+          if ($env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GITHUB_RUN_ATTEMPT -cne '1') {
+              throw 'Only the first manual attempt from the default main branch is permitted.'
+          }
+          if ($env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or
+              $env:RUNNER_TOOL_CACHE -notmatch '^[A-Za-z]:\\') {
+              throw 'The standard hosted Windows x64 runner and its local tool cache are required.'
+          }
+          $cache = Join-Path $env:RUNNER_TOOL_CACHE 'Python\3.14.10\x64'
+          $python = Join-Path $cache 'python.exe'
+          $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($python))
+          if ($drive.DriveType -ne [IO.DriveType]::Fixed) {
+              throw 'The tool cache must be on a fixed local drive.'
+          }
+          $directory = [IO.DirectoryInfo]::new($cache)
+          while ($null -ne $directory) {
+              $entry = Get-Item -LiteralPath $directory.FullName -Force
+              if (-not $entry.PSIsContainer -or
+                  ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                  throw 'The tool cache must use regular local directories.'
+              }
+              $directory = $directory.Parent
+          }
+          foreach ($path in @("$cache.complete", $python)) {
+              $item = Get-Item -LiteralPath $path -Force
+              if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                  throw 'The pinned tool cache entry is missing or is not a regular file.'
+              }
+          }
+          $probe = @'
+          import os
+          import struct
+          import sys
+          import sysconfig
+
+          os.environ.pop('_PYTHON_HOST_PLATFORM', None)
+          expected = (
+              sys.platform == 'win32'
+              and sys.implementation.name == 'cpython'
+              and sys.version_info[:3] == (3, 14, 10)
+              and sys.version_info.releaselevel == 'final'
+              and struct.calcsize('P') == 8
+              and sysconfig.get_platform() == 'win-amd64'
+              and sysconfig.get_config_var('Py_GIL_DISABLED') in (None, 0, '0')
+              and sys._is_gil_enabled()
+          )
+          raise SystemExit(0 if expected else 1)
+          '@
+          & $python -I -S -B -c $probe
+          if ($LASTEXITCODE -ne 0) { throw 'Cached CPython did not match the reviewed version and ABI.' }
+          "LFA_M5_PYTHON=$python" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Output ('PASS: CPython 3.14.10 x64 with GIL on image ' + $env:ImageVersion)
+
+      - name: Check out the reviewed M5 source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ env.LFA_M5_SOURCE_SHA }}
+          path: m5-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify scripts on isolated Windows fixtures
+        run: |
+          $source = Join-Path $env:GITHUB_WORKSPACE 'm5-source'
+          $head = git -C $source rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:LFA_M5_SOURCE_SHA) {
+              throw 'Checked out source does not match the reviewed revision.'
+          }
+          $fixtureName = 'LFA ki' + [char]0x1ec3 + 'm ' + [guid]::NewGuid().ToString('N')
+          $lab = Join-Path $env:RUNNER_TEMP $fixtureName
+          $project = Join-Path $lab 'checkout'
+          $staging = Join-Path $lab 'staging'
+          $badStaging = Join-Path $lab 'invalid-fixture'
+          foreach ($directory in @($lab, $project, $staging, $badStaging)) {
+              New-Item -ItemType Directory -Path $directory -ErrorAction Stop | Out-Null
+          }
+          foreach ($item in @('scripts', 'src', 'tests', 'pyproject.toml')) {
+              Copy-Item -LiteralPath (Join-Path $source $item) -Destination $project -Recurse
+          }
+          $scripts = Join-Path $project 'scripts\windows'
+          foreach ($script in (Get-ChildItem -LiteralPath $scripts -Filter '*.ps1' -File)) {
+              $tokens = $null
+              $parseErrors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile(
+                  $script.FullName, [ref]$tokens, [ref]$parseErrors)
+              if ($parseErrors.Count -ne 0) { throw ('PowerShell parse failed: ' + $script.Name) }
+          }
+          Write-Output 'PASS: PowerShell script parsing in a Unicode path with spaces.'
+
+          function Assert-Rejected([scriptblock]$Call, [string]$Expected) {
+              try {
+                  & $Call | Out-Null
+              } catch {
+                  if ($_.Exception.Message -ceq $Expected) { return }
+                  throw
+              }
+              throw 'A negative fixture was accepted.'
+          }
+
+          $verify = Join-Path $scripts 'verify_download.ps1'
+          $setup = Join-Path $scripts 'setup.ps1'
+          $wheelName = 'pillow-13.0.0-cp314-cp314-win_amd64.whl'
+          $badWheel = Join-Path $badStaging $wheelName
+          [IO.File]::WriteAllBytes($badWheel, [byte[]]@(0))
+          Assert-Rejected { & $verify -WheelPath $badWheel } 'Wheel size does not match the pinned artifact.'
+          $stream = [IO.File]::Open($badWheel, [IO.FileMode]::Open,
+              [IO.FileAccess]::Write, [IO.FileShare]::None)
+          try {
+              $stream.SetLength(7281830)
+          } finally {
+              $stream.Dispose()
+          }
+          Assert-Rejected { & $verify -WheelPath $badWheel } 'Wheel SHA-256 does not match the pinned artifact.'
+          Assert-Rejected { & $verify -WheelPath $wheelName } 'Use an absolute local wheel path.'
+          Write-Output 'PASS: wrong size, wrong SHA-256 and relative paths rejected.'
+
+          $junction = Join-Path $lab 'staging-junction'
+          try {
+              New-Item -ItemType Junction -Path $junction -Target $badStaging -ErrorAction Stop | Out-Null
+          } catch {
+              Write-Output 'SKIP: unable to create an isolated NTFS junction on this runner.'
+          }
+          if (Test-Path -LiteralPath $junction) {
+              $throughJunction = Join-Path $junction $wheelName
+              Assert-Rejected { & $verify -WheelPath $throughJunction } 'Reparse points are forbidden in the staging path.'
+              Write-Output 'PASS: wheel path through an NTFS reparse point rejected.'
+          }
+
+          $startBatch = Join-Path $scripts 'start.bat'
+          $previousPreference = $ErrorActionPreference
+          try {
+              $ErrorActionPreference = 'Continue'
+              & $startBatch *> $null
+              $startupCode = $LASTEXITCODE
+          } finally {
+              $ErrorActionPreference = $previousPreference
+          }
+          if ($startupCode -eq 0) { throw 'Startup succeeded without the project venv.' }
+          Write-Output 'PASS: startup refused to launch without the project venv.'
+
+          $existing = Join-Path $project '.venv'
+          New-Item -ItemType Directory -Path $existing -ErrorAction Stop | Out-Null
+          $sentinel = Join-Path $existing 'sentinel.txt'
+          [IO.File]::WriteAllText($sentinel, 'untouched')
+          $existingError = 'The project .venv already exists. Inspect it before attempting setup again.'
+          Assert-Rejected { & $setup -PythonExe $env:LFA_M5_PYTHON -WheelPath $badWheel } $existingError
+          if ([IO.File]::ReadAllText($sentinel) -cne 'untouched' -or
+              [IO.Directory]::GetFileSystemEntries($existing).Count -ne 1) {
+              throw 'Setup changed an existing project venv.'
+          }
+          [IO.File]::Delete($sentinel)
+          [IO.Directory]::Delete($existing)
+          Write-Output 'PASS: preexisting project venv remained untouched.'
+
+          $security = @(& (Join-Path $scripts 'security_check.ps1'))
+          if ($LASTEXITCODE -ne 1 -or
+              $security -cnotcontains 'Windows 11: FAIL (Expected a Windows 11 workstation.)') {
+              throw 'Target-workstation preflight did not reject Windows Server as expected.'
+          }
+          Write-Output 'PASS: Windows Server cannot pass the Windows 11 workstation preflight.'
+          "LFA_M5_PROJECT=$project" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "LFA_M5_STAGING=$staging" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          exit 0
+
+      - name: Verify one immutable wheel and run offline setup and tests
+        run: |
+          $download = @'
+          import hashlib
+          import ssl
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          url = (
+              'https://files.pythonhosted.org/packages/50/e2/'
+              '7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/'
+              'pillow-13.0.0-cp314-cp314-win_amd64.whl'
+          )
+          size = 7281830
+          expected = 'f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a'
+          tls = ssl.create_default_context()
+          tls.minimum_version = ssl.TLSVersion.TLSv1_2
+          opener = urllib.request.build_opener(
+              NoRedirect(), urllib.request.HTTPSHandler(context=tls),
+          )
+          with opener.open(url, timeout=30) as response:
+              if (
+                  response.status != 200
+                  or response.geturl() != url
+                  or response.headers.get_all('Content-Length') != [str(size)]
+              ):
+                  raise SystemExit('Unexpected artifact response.')
+              payload = response.read(size + 1)
+          if len(payload) != size or hashlib.sha256(payload).hexdigest() != expected:
+              raise SystemExit('Wheel size or SHA-256 mismatch.')
+          with Path(sys.argv[1]).open('xb') as staged:
+              staged.write(payload)
+          '@
+          $wheel = Join-Path $env:LFA_M5_STAGING 'pillow-13.0.0-cp314-cp314-win_amd64.whl'
+          & $env:LFA_M5_PYTHON -I -S -B -c $download $wheel
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned artifact staging failed.' }
+
+          $scripts = Join-Path $env:LFA_M5_PROJECT 'scripts\windows'
+          & (Join-Path $scripts 'verify_download.ps1') -WheelPath $wheel
+          & (Join-Path $scripts 'setup.ps1') -PythonExe $env:LFA_M5_PYTHON -WheelPath $wheel
+          $venvPython = Join-Path $env:LFA_M5_PROJECT '.venv\Scripts\python.exe'
+          & (Join-Path $scripts 'doctor.ps1') -PythonPath $venvPython
+          if ($LASTEXITCODE -ne 0) { throw 'Installed environment verification failed.' }
+          & (Join-Path $scripts 'test.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Windows unit or imaging tests failed.' }
+
+      - name: Smoke-test Tk desktop when an interactive display is available
+        timeout-minutes: 1
+        run: |
+          if (-not [Environment]::UserInteractive) {
+              Write-Output 'SKIP: no interactive Windows desktop. GUI rendering NOT VERIFIED.'
+              exit 0
+          }
+          $guiProbe = @'
+          import sys
+          from pathlib import Path
+          import tkinter as tk
+
+          project = Path(sys.argv[1])
+          sys.path[:0] = [str(project / 'src'), str(project / '.venv/Lib/site-packages')]
+          from local_fashion_ai.desktop import DesktopApp
+          from local_fashion_ai.desktop_session import DesktopSession
+          from PIL import Image, ImageTk
+
+          try:
+              root = tk.Tk()
+          except tk.TclError as error:
+              if 'display' not in str(error).casefold():
+                  raise
+              print('SKIP: no usable Tk display. GUI rendering NOT VERIFIED.')
+              raise SystemExit(0)
+          try:
+              DesktopApp(root, DesktopSession())
+              with Image.new('RGB', (16, 16), 'blue') as fixture:
+                  preview = ImageTk.PhotoImage(fixture, master=root)
+                  label = tk.Label(root, image=preview)
+                  label.place(x=0, y=0)
+                  root.update()
+                  if not root.winfo_viewable() or not label.winfo_viewable():
+                      raise RuntimeError('Tk did not map the test window and preview.')
+              print('PASS: Tk mapped the Local Fashion AI window and synthetic preview.')
+          finally:
+              root.destroy()
+          '@
+          $venvPython = Join-Path $env:LFA_M5_PROJECT '.venv\Scripts\python.exe'
+          & $venvPython -I -S -B -c $guiProbe $env:LFA_M5_PROJECT
+          if ($LASTEXITCODE -ne 0) { throw 'Windows GUI smoke test failed.' }
