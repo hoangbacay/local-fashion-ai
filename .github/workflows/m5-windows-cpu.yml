@@ -1,4 +1,5 @@
-name: M5 Windows CPU checkpoint (disabled)
+name: M5 Windows CPU checkpoint
+run-name: Approved M5 Windows CPU run 2026-12-04
 
 'on':
   workflow_dispatch:
@@ -8,11 +9,8 @@ permissions:
 
 jobs:
   windows-cpu:
-    # This constant gate prevents scheduling a runner, including a checkout, if
-    # this draft is registered accidentally. No dispatch input can alter it.
-    # A reviewed activation commit on main must bind the condition to main and
-    # re-confirm the candidate source SHA after separate execution approval.
-    if: ${{ false }}
+    # Temporarily enabled for the approved manual dispatch on the default branch.
+    if: ${{ github.repository == 'hoangbacay/local-fashion-ai' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1 }}
     runs-on: windows-2025
     timeout-minutes: 15
     defaults:
