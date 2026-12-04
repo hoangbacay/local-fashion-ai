@@ -75,12 +75,34 @@ Kết quả metadata ngày 2026-12-02:
 - Đã đối chiếu 344 advisory duy nhất theo tên package và dải phiên bản. Có 57 tên được tra cứu mới và 23 pin giữ nguyên từ đợt rà soát trước. Không thấy dải package được công bố bao gồm một pin đã chọn. `transformers==5.25.0` tránh các dải từng bao gồm 4.x. Pin này thêm `kernels` và Hugging Face Hub/hf-xet vào closure nên cần kiểm chứng egress thật. [CVE-2026-4372](https://github.com/advisories/GHSA-29pf-2h5f-8g72) · [CVE-2026-80047](https://github.com/advisories/GHSA-x9r9-c232-4q39)
 - Danh mục ghi license theo metadata wheel hoặc LICENSE tại tag nguồn. Giấy phép và advisory của binary kèm theo, JavaScript và media templates còn cần kiểm tra. Dung lượng hiện tại là tổng wheel nén. Cần dự trù riêng vùng giải nén, archive và dữ liệu smoke test.
 
-**Nhóm xin duyệt cho kiểm tra tĩnh CPU.** Một lượt lấy Git source từ `https://github.com/Comfy-Org/ComfyUI.git` tại commit và tree đã ghi, cộng **79 wheel mới, 987.938.404 byte** theo danh mục. Tái sử dụng wheel Pillow Linux đã xác minh từ M2 sau khi đối chiếu lại hash. Phê duyệt nhóm cần chấp nhận rủi ro source chưa ký và thống nhất phương thức kiểm tra Git thay cho tarball upstream thiếu digest.
+### Phạm vi cố định cho 79 wheel mới
+
+Đã đối chiếu lại từng mục trong manifest với bằng chứng registry và PEP 658 đã lưu. Đồ thị có đúng 28 dependency trực tiếp và 52 dependency bắc cầu. Cả 80 pin đều đi tới được từ một yêu cầu bắt buộc trong source pin. Wheel, URL, phiên bản, kích thước, digest, trường nguồn, hồ sơ license và danh sách advisory khớp với lần rà soát metadata. Bằng chứng publisher hiện gồm 40 khai báo provenance PEP 740 và liên kết dự án cho các mục còn lại. Việc xác minh chữ ký mật mã và byte của 79 wheel mới vẫn chờ phê duyệt. [Danh mục và phân loại từng mục](../security/comfyui-cpu-candidate-metadata.json)
+
+| Nhóm tải | Wheel mới | Byte |
+| --- | ---: | ---: |
+| PyTorch CPU core, gồm torch và torchvision | 2 | 197.961.775 |
+| Direct bắt buộc khác, ngoài Pillow tái sử dụng | 22 | 114.734.110 |
+| Frontend, embedded docs, templates và assets | 12 | 649.247.404 |
+| Bắc cầu runtime còn lại | 43 | 25.995.115 |
+| **Tổng** | **79** | **987.938.404** |
+
+- Trong tổng trên có 23 wheel gắn tag nền tảng, chiếm 309.156.644 byte. Tag ABI xác nhận khả năng chọn wheel trên CPython 3.12 Linux x64. Thư viện native đóng gói và tương thích khi nạp vẫn cần kiểm tra tĩnh và chạy smoke sau duyệt.
+- Pydantic được ghi ở phần tùy chọn upstream nhưng được Typer kéo vào closure qua Transformers. Các mục tùy chọn `kornia`, `spandrel`, `pydantic-settings`, `PyOpenGL` và `comfy-angle` đã loại khỏi nhóm. `setuptools` là yêu cầu runtime của torch ở pin này. Nhóm không chứa dependency chỉ dùng cho phát triển, torchaudio, CUDA wheel hoặc extra. [Requirements upstream](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/requirements.txt)
+- Bundle frontend mặc định và chín wheel con của templates nằm trong yêu cầu của source và package pin. Giữ nhóm này để thẩm định runtime upstream nguyên trạng. Gate smoke sẽ báo thiếu dependency nếu đường khởi động cần thành phần ngoài phạm vi đã duyệt. [Frontend mặc định](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/app/frontend_management.py) · [Template metadata](https://pypi.org/pypi/comfyui-workflow-templates/0.11.123/json)
+
+**Nhóm trình duyệt cho kiểm tra tĩnh CPU.** Một lượt lấy Git source từ `https://github.com/Comfy-Org/ComfyUI.git` tại commit và tree đã ghi, cộng 79 wheel mới theo danh mục. Hash nhận diện danh mục wheel là `3a3beffd53966f072a2cda4acf254bbe6d02f3c52b30a31f2ae47ab9bdc2dd3b`. Hash này được tính trên danh sách trường định danh artifact theo quy ước trong manifest. Wheel Pillow Linux 13.0.0 đã có ở staging, đối chiếu lại ngày 2026-12-04 khớp 7.144.542 byte và SHA-256 từ M2. Phê duyệt nhóm cần chấp nhận rủi ro source chưa ký và thống nhất phương thức kiểm tra Git thay cho tarball upstream thiếu digest.
 
 1. Lấy Git source trước vào staging riêng, không fetch submodule. Kiểm tra commit SHA, tree SHA và chạy `git fsck --strict` trước khi tạo archive local. Ghi kích thước và SHA-256 của archive cùng cách tạo. Git objects và hash archive tự tính chưa xác thực chữ ký nhà phát hành.
 2. Khi xác minh source đạt, mới lấy 79 wheel theo URL, size và SHA-256 trong manifest. Kiểm tra tĩnh archive, package và dữ liệu kèm theo. Dừng nhóm khi có sai lệch. Môi trường CPU chưa được phép cài hoặc chạy ở bước này.
 
 Duyệt tải từng wheel và duyệt cài/chạy là các bước riêng sau khi chốt hồ sơ, kích thước staging, hash, nội dung và provenance theo chính sách dự án. Chuẩn bị cài offline theo nhóm đã duyệt. Giữ frontend mặc định để dùng package local, chạy native nodes, bind loopback với `--cpu` và kiểm chứng egress. Cổng checkpoint và inference thực vẫn **BLOCKED**. [Hồ sơ model](MODEL_VERIFICATION.md)
+
+### Tài nguyên CPU cloud quan sát ngày 2026-12-04
+
+Cgroup v2 báo CPU quota `400000/100000`, tương đương 4 CPU hiệu dụng, với affinity 5 CPU logic. RAM hard limit là 32 GiB và host không có swap. Workspace và `/tmp` chia sẻ cùng overlay còn khoảng 59,64 GiB ở thời điểm kiểm tra. Shell không đặt trần cho CPU time và virtual memory. Giới hạn wall time của dịch vụ và chi phí thực thi từng job chưa xác minh. Không thấy device GPU trong môi trường hiện tại.
+
+Dung lượng còn đủ cho tổng wheel nén đã nêu. Smoke khởi động và health CPU có thể xem xét sau khi artifact và cổng cài/chạy được duyệt. RAM đỉnh, lượng đĩa sau giải nén và thời gian inference chưa đo. Với quota 4 CPU và chưa có checkpoint được duyệt, **suy luận thật vẫn NOT VERIFIED**. Dữ liệu này không được dùng để bảo đảm tốc độ 512 × 512 hoặc nghiệm thu GPU.
 
 ## Windows, CUDA và 6 GB VRAM
 

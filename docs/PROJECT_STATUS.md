@@ -5,7 +5,7 @@
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
-- **M1B BLOCKED.** Ưu tiên bản lưu trữ SD 1.5 Base của Comfy-Org. Mã Comfy-Org xác nhận revision/digest và nguồn lịch sử ghi cùng digest RunwayML. Cần con trỏ LFS, đối chiếu slug/host Hub và giấy phép tại revision. Workflow DRAFT và production inference vẫn khóa. Artifact, runtime và GPU **NOT VERIFIED**. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
+- **M1B BLOCKED.** Con trỏ LFS, chuyển hướng giữa slug, nhãn Verified và giấy phép CreativeML OpenRAIL-M tại revision Comfy-Org được ghi là **OWNER_SUPPLIED_METADATA**. Mã Comfy-Org và nguồn lịch sử đối chiếu digest. Provenance **PARTIAL** và hồ sơ đủ để xét duyệt tải tĩnh cho đúng một model. Artifact, runtime và GPU **NOT VERIFIED**. Production inference vẫn khóa. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
 
 ## M2 Backend
@@ -38,9 +38,9 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 
 - Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
 - Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
-- Một lượt CPU `windows-2025` được duyệt về nguyên tắc. Wheel Pillow 13.0.0 Windows đã tải theo duyệt và kiểm tra tĩnh trên Codex Cloud. Hash, RECORD, metadata và kiểm kê PE đạt. Provenance đầy đủ và advisory native vẫn **NOT VERIFIED**. Chờ duyệt riêng một lượt tải wheel trên runner, cài offline và chạy với action đã khóa. **Windows CI NOT RUN**, GUI rendering và Windows 11 **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
-- GitHub xác nhận `main` ở `b37e005` sau khi tích hợp riêng cấu hình CI. Workflow chỉ nhận kích hoạt thủ công và job bị khóa bằng điều kiện `false`. GitHub ghi 0 run. Mã M5 vẫn ở nhánh riêng và mốc này giữ **PARTIAL**.
-- Hồ sơ M1B có 80 wheel CPU ứng viên. Có thể đề nghị duyệt tĩnh Git source đúng commit/tree và 79 wheel mới, tái sử dụng Pillow Linux đã xác minh. Nhóm này chỉ chuẩn bị smoke khởi động và health CPU. Checkpoint model, Windows GPU và inference thật giữ các cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu) · [Đường xác minh M1B](MODEL_VERIFICATION.md#đường-ngắn-nhất-qua-m1b)
+- GitHub xác nhận **SUCCESS ở mức job** cho lượt CPU `windows-2025` duy nhất. API thiếu dữ liệu từng bước và Cloud nhận 403 từ host lưu log. Số test Windows, kết quả cài wheel trên runner và GUI **NOT VERIFIED**. Wheel Pillow Windows đã qua kiểm tra tĩnh trên Cloud. Windows 11 mục tiêu vẫn **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
+- GitHub xác nhận `main` ở `7b988c5`. Workflow đã khôi phục khóa `if: false`. Mã M5 vẫn ở nhánh riêng và mốc giữ **PARTIAL** đến khi có log kiểm thử. [Lượt CI](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237)
+- Hồ sơ M1B đã phân loại closure CPU từ 28 dependency trực tiếp. Phạm vi duyệt tĩnh gồm source đúng commit/tree và 79 wheel mới, 987.938.404 byte, tái sử dụng Pillow Linux đã xác minh. Cloud có quota 4 CPU và RAM 32 GiB. Inference thật vẫn chưa đo. Model, Windows CUDA và cài/chạy có cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu)
 
 ## Definition of Done M0
 

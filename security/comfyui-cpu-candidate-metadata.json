@@ -70,7 +70,45 @@
     "new_wheel_bytes": 987938404,
     "reuse_verified_wheel": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
     "install_or_execute": false,
-    "weights_or_gpu_runtime_included": false
+    "weights_or_gpu_runtime_included": false,
+    "wheel_inventory_sha256": "3a3beffd53966f072a2cda4acf254bbe6d02f3c52b30a31f2ae47ab9bdc2dd3b",
+    "wheel_inventory_digest_encoding": "Compact UTF-8 JSON list sorted by name, keys sorted, fields name/version/filename/url/size_bytes/expected_sha256, excluding reused Pillow. This digest identifies the approval list.",
+    "classified_new_wheels": {
+      "frontend_docs_templates_assets": {
+        "count": 12,
+        "size_bytes": 649247404
+      },
+      "other_comfyui_direct": {
+        "count": 22,
+        "size_bytes": 114734110
+      },
+      "other_transitive_runtime": {
+        "count": 43,
+        "size_bytes": 25995115
+      },
+      "pytorch_cpu_core": {
+        "count": 2,
+        "size_bytes": 197961775
+      }
+    },
+    "platform_specific_new_wheels": {
+      "count": 23,
+      "size_bytes": 309156644,
+      "overlaps_categories": true
+    },
+    "reuse_staged_pillow_verified_on": "2026-12-04",
+    "selected_upstream_nonessential_roots": [
+      "pydantic"
+    ],
+    "excluded_upstream_nonessential_roots": [
+      "comfy-angle",
+      "kornia",
+      "pydantic-settings",
+      "pyopengl",
+      "spandrel"
+    ],
+    "development_only_dependencies_included": false,
+    "existing_dependency_evidence_recheck_date": "2026-12-04"
   },
   "advisories": {
     "reviewed_unique": 344,
@@ -123,7 +161,13 @@
         "aiohttp"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "aiohttp",
@@ -243,7 +287,13 @@
         "GHSA-xgw8-8ccx-rmqh",
         "GHSA-xx9p-xxvh-7g8j"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "aiosignal",
@@ -291,7 +341,13 @@
         "aiohttp"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "alembic",
@@ -326,7 +382,13 @@
       ],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "annotated-doc",
@@ -359,7 +421,13 @@
         "typer"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "annotated-types",
@@ -390,7 +458,13 @@
         "pydantic"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "anyio",
@@ -439,7 +513,13 @@
         "GHSA-5p39-cfhj-2xmp",
         "GHSA-82r6-8w77-94w6"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "attrs",
@@ -482,7 +562,13 @@
         "aiohttp"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "av",
@@ -511,7 +597,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "blake3",
@@ -549,7 +641,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "certifi",
@@ -594,7 +692,13 @@
         "GHSA-6q48-6c7w-9gw2",
         "GHSA-xqr8-7jwr-rhp7"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "charset-normalizer",
@@ -636,7 +740,13 @@
         "requests"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "click",
@@ -679,7 +789,13 @@
         "huggingface-hub"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfy-aimdo",
@@ -716,7 +832,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfy-kitchen",
@@ -743,7 +865,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-embedded-docs",
@@ -770,7 +898,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-frontend-package",
@@ -797,7 +931,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates",
@@ -834,7 +974,13 @@
       ],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-core",
@@ -863,7 +1009,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-json",
@@ -892,7 +1044,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-api",
@@ -921,7 +1079,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-assets-01",
@@ -950,7 +1114,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-assets-02",
@@ -979,7 +1149,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-assets-03",
@@ -1008,7 +1184,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-image",
@@ -1037,7 +1219,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-other",
@@ -1066,7 +1254,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "comfyui-workflow-templates-media-video",
@@ -1095,7 +1289,13 @@
         "comfyui-workflow-templates"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "frontend_docs_templates_assets",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "einops",
@@ -1122,7 +1322,13 @@
       "active_requirements": [],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "filelock",
@@ -1187,7 +1393,13 @@
         "GHSA-w853-jp5j-5j7f",
         "GHSA-wfhq-q4j2-c37m"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "frozenlist",
@@ -1236,7 +1448,13 @@
         "aiosignal"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "fsspec",
@@ -1270,7 +1488,13 @@
       "github_advisories_reviewed": [
         "GHSA-27vj-qcqg-25rc"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "h11",
@@ -1301,7 +1525,13 @@
       "github_advisories_reviewed": [
         "GHSA-vqfr-h8mv-ghfj"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "hf-xet",
@@ -1343,7 +1573,13 @@
         "huggingface-hub"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "httpcore2",
@@ -1389,7 +1625,13 @@
       "github_advisories_reviewed": [
         "GHSA-7mj9-2mp8-4m2p"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "httpx2",
@@ -1442,7 +1684,13 @@
         "GHSA-h4x7-gw46-3wm6",
         "GHSA-pf96-p4fj-6566"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "huggingface-hub",
@@ -1493,7 +1741,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "idna",
@@ -1540,7 +1794,13 @@
         "GHSA-65pc-fj4g-8rjx",
         "GHSA-jjg7-2v4v-x38h"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "jinja2",
@@ -1596,7 +1856,13 @@
         "GHSA-hj2j-77xm-mc5v",
         "GHSA-q2x7-8rv6-6q7h"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "kernels",
@@ -1640,7 +1906,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "mako",
@@ -1679,7 +1951,13 @@
         "GHSA-v92g-xgxw-vvmm",
         "GHSA-v973-fxgf-6xhp"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "markdown-it-py",
@@ -1724,7 +2002,13 @@
         "GHSA-jrwr-5x3p-hvc3",
         "GHSA-vrjv-mxr7-vjf8"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "markupsafe",
@@ -1768,7 +2052,13 @@
         "mako"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "mdurl",
@@ -1797,7 +2087,13 @@
         "markdown-it-py"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "mpmath",
@@ -1829,7 +2125,13 @@
       "github_advisories_reviewed": [
         "GHSA-f865-m6cq-j9vx"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "multidict",
@@ -1880,7 +2182,13 @@
       "github_advisories_reviewed": [
         "GHSA-54p9-h82j-f925"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "networkx",
@@ -1922,7 +2230,13 @@
         "torch"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "numpy",
@@ -1978,7 +2292,13 @@
         "GHSA-fpfv-jqm9-f5jm",
         "GHSA-frgw-fgh6-9g52"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "packaging",
@@ -2020,7 +2340,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "pillow",
@@ -2187,7 +2513,13 @@
         "GHSA-xrcv-f9gm-v42c",
         "GHSA-xvh5-g6gv-559v"
       ],
-      "artifact_status": "REUSE_CANDIDATE_M2_ARTIFACT"
+      "artifact_status": "REUSE_CANDIDATE_M2_ARTIFACT",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "propcache",
@@ -2236,7 +2568,13 @@
         "yarl"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "psutil",
@@ -2265,7 +2603,13 @@
       "github_advisories_reviewed": [
         "GHSA-qfc5-mcwq-26q8"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "pydantic",
@@ -2316,7 +2660,13 @@
         "GHSA-5jqp-qgf6-3pvh",
         "GHSA-mr82-8j83-vxmv"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": true,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "pydantic-core",
@@ -2349,7 +2699,13 @@
         "pydantic"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "pygments",
@@ -2388,7 +2744,13 @@
         "GHSA-mrwq-x4v8-fh7p",
         "GHSA-pq64-v7f5-gqh8"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "pyyaml",
@@ -2429,7 +2791,13 @@
         "GHSA-8q59-q68h-6hv4",
         "GHSA-rprw-h62v-c2w7"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "regex",
@@ -2458,7 +2826,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "requests",
@@ -2510,7 +2884,13 @@
         "GHSA-pg2w-x9wp-vw92",
         "GHSA-x84v-xcm2-53pg"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "rich",
@@ -2543,7 +2923,13 @@
         "typer"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "safetensors",
@@ -2573,7 +2959,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "scipy",
@@ -2622,7 +3014,13 @@
         "GHSA-jrfm-2h82-xg28",
         "GHSA-xp76-357g-9wqq"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "sentencepiece",
@@ -2651,7 +3049,13 @@
       "github_advisories_reviewed": [
         "GHSA-38vq-g6vr-w8wf"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "setuptools",
@@ -2689,7 +3093,13 @@
         "GHSA-r9hx-vwmv-q579",
         "GHSA-xmj3-9gf7-h52w"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "shellingham",
@@ -2718,7 +3128,13 @@
         "typer"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "simpleeval",
@@ -2747,7 +3163,13 @@
       "github_advisories_reviewed": [
         "GHSA-44vg-5wv2-h2hg"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "sqlalchemy",
@@ -2797,7 +3219,13 @@
         "GHSA-887w-45rq-vxgf",
         "GHSA-hfg2-wf6j-x53p"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "sympy",
@@ -2839,7 +3267,13 @@
         "torch"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "tokenizers",
@@ -2881,7 +3315,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "tomlkit",
@@ -2912,7 +3352,13 @@
         "kernels"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "torch",
@@ -2965,7 +3411,13 @@
         "GHSA-vgrw-7cvw-pwgx",
         "GHSA-x3gm-94wq-g975"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "pytorch_cpu_core",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "torchsde",
@@ -2997,7 +3449,13 @@
       ],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "torchvision",
@@ -3028,7 +3486,13 @@
       ],
       "required_by": [],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "pytorch_cpu_core",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     },
     {
       "name": "tqdm",
@@ -3074,7 +3538,13 @@
         "GHSA-g7vv-2v7x-gj9p",
         "GHSA-r7q7-xcjw-qx8q"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "trampoline",
@@ -3103,7 +3573,13 @@
         "torchsde"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "transformers",
@@ -3176,7 +3652,13 @@
         "GHSA-x9r9-c232-4q39",
         "GHSA-xrqw-3rrv-vx5w"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "truststore",
@@ -3217,7 +3699,13 @@
         "httpx2"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "typer",
@@ -3255,7 +3743,13 @@
         "transformers"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "typing-extensions",
@@ -3309,7 +3803,13 @@
         "typing-inspection"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "typing-inspection",
@@ -3353,7 +3853,13 @@
         "pydantic"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "urllib3",
@@ -3419,7 +3925,13 @@
         "GHSA-wqvq-5m8c-6g24",
         "GHSA-www2-v7xj-xrc6"
       ],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_transitive_runtime",
+        "required_by_upstream_manifest": false,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": false
+      }
     },
     {
       "name": "yarl",
@@ -3471,7 +3983,31 @@
         "aiohttp"
       ],
       "github_advisories_reviewed": [],
-      "artifact_status": "METADATA_ONLY_NOT_APPROVED"
+      "artifact_status": "METADATA_ONLY_NOT_APPROVED",
+      "scope": {
+        "category": "other_comfyui_direct",
+        "required_by_upstream_manifest": true,
+        "upstream_optional_root_pulled_transitively": false,
+        "platform_specific_wheel": true
+      }
     }
-  ]
+  ],
+  "cloud_resource_observation": {
+    "date": "2026-12-04",
+    "python": "CPython 3.12.14",
+    "platform": "Linux x86_64, glibc 2.41",
+    "affinity_logical_cpus": 5,
+    "cgroup_cpu_quota_us": 400000,
+    "cgroup_cpu_period_us": 100000,
+    "cgroup_memory_max_bytes": 34359738368,
+    "host_swap_bytes": 0,
+    "workspace_available_bytes": 64035037184,
+    "workspace_and_tmp_share_overlay": true,
+    "cgroup_pids_max": "max",
+    "shell_cpu_and_virtual_memory_limit": "unlimited",
+    "provider_task_wall_time_limit": "NOT_VERIFIED",
+    "gpu_device_visible": false,
+    "cpu_boot_health": "PLAUSIBLE_FOR_SCOPED_SMOKE_NOT_RUN",
+    "cpu_inference": "NOT_VERIFIED"
+  }
 }
