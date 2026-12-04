@@ -1,6 +1,6 @@
 # Project status
 
-**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS · M5 PARTIAL**
+**V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS**
 
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
@@ -38,8 +38,8 @@ M4 đạt trong phạm vi cloud implementation. Các kiểm thử triển khai g
 
 - Bắt đầu sau khi xác minh M4 trên GitHub tại `bcc4a49`. Có bộ script doctor/security/verify/setup offline/start/test, venv riêng và marker hoàn tất. Không có installer hoặc wheel Windows trong Git.
 - Checkpoint mã `6e16a16` có **77 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff và hai smoke test PASS. Checkpoint tiếp theo cập nhật bằng chứng và phê duyệt, không sửa mã hoặc chạy lại bộ test Linux.
-- GitHub xác nhận **SUCCESS ở mức job** cho lượt CPU `windows-2025` duy nhất. API thiếu dữ liệu từng bước và Cloud nhận 403 từ host lưu log. Số test Windows, kết quả cài wheel trên runner và GUI **NOT VERIFIED**. Wheel Pillow Windows đã qua kiểm tra tĩnh trên Cloud. Windows 11 mục tiêu vẫn **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
-- GitHub xác nhận `main` ở `7b988c5`. Workflow đã khôi phục khóa `if: false`. Mã M5 vẫn ở nhánh riêng và mốc giữ **PARTIAL** đến khi có log kiểm thử. [Lượt CI](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237)
+- **M5 PASS trong phạm vi Windows CI.** GitHub xác nhận một job `windows-2025` thành công. `OWNER_SUPPLIED_CI_LOG_EVIDENCE` ghi **78 PASS, 0 FAIL, 0 SKIP**, toolchain, Pillow 13.0.0, PowerShell, Unicode, NTFS reparse/locking, setup/startup và Tkinter GUI smoke đạt. Source `24a9ea6` giữ nguyên so với checkpoint `6f3fda1`. Windows 11 và GTX 1660 SUPER trên PC mục tiêu vẫn **NOT VERIFIED**. [Hồ sơ CI và artifact](INSTALL_WINDOWS.md)
+- Lượt CI đã duyệt hoàn tất. Giữ nguyên workflow `if: false` từ `7b988c5` khi tích hợp M5. [Lượt CI](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237)
 - Hồ sơ M1B đã phân loại closure CPU từ 28 dependency trực tiếp. Phạm vi duyệt tĩnh gồm source đúng commit/tree và 79 wheel mới, 987.938.404 byte, tái sử dụng Pillow Linux đã xác minh. Cloud có quota 4 CPU và RAM 32 GiB. Inference thật vẫn chưa đo. Model, Windows CUDA và cài/chạy có cổng riêng. [Hồ sơ CPU](COMFYUI_CONTRACT.md#nhóm-artifact-dự-kiến-cho-smoke-test-cpu)
 
 ## Definition of Done M0
