@@ -7,7 +7,7 @@
 - **Kiểm thử PASS.** 35 unittest (20 adapter, 15 Foundation), 0 FAIL, 0 SKIP. Ruff 0.17.6 đã xác minh hash và hai smoke test Foundation đạt.
 - **M1B BLOCKED.** Git source ComfyUI khớp commit/tree, 79/79 wheel khớp size và SHA-256. Wheel PyAV 19.0.2 chứa FFmpeg 9.0.2 nằm trong dải ảnh hưởng CVE-2026-125204. Đã tách wheel này, giữ cổng cài/chạy đóng. Tải model Comfy-Org đã được duyệt có điều kiện. `huggingface.co` nằm ngoài allowlist, provenance **PARTIAL** và chưa có artifact để xác minh. Production inference vẫn khóa. [Contract](COMFYUI_CONTRACT.md) · [Hồ sơ model](MODEL_VERIFICATION.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
-- Đã đánh giá Diffusers ảnh tĩnh ở mức source và metadata. Closure CPU gồm 46 wheel tái sử dụng và 3 wheel mới. Ưu tiên giữ ComfyUI. Diffusers còn chờ config local, safety checker safetensors và duyệt kiến trúc. [So sánh engine và quyền mạng](M1B_ENGINE_FEASIBILITY.md)
+- Chủ sở hữu chọn ComfyUI làm engine chính, Diffusers giữ làm phương án dự phòng. Staging model đã sẵn sàng. Cổng xác minh tĩnh model độc lập với PyAV và đang chờ quyền HTTPS tạm cho host Hub, sau đó mới xác định CDN bằng HEAD. [Quyết định](DECISIONS.md) · [Preflight model](MODEL_VERIFICATION.md)
 
 ## M2 Backend
 

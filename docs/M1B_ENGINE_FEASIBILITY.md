@@ -12,7 +12,7 @@
 | Model và offline | Base Comfy-Org cần graph mask riêng và xác minh bytes. Giữ frontend local và cấu hình cấm egress. | Có đường inpainting 4 và 9 kênh trong source. Cần đủ config, tokenizer và checker local cùng lớp cấm egress. Hồ sơ tệp bổ sung chưa đủ. |
 | Phần cứng | Smoke CPU và GTX 1660 SUPER 6 GB chưa đo. | PyTorch CPU hỗ trợ đường kiểm thử trên 4 CPU hiệu dụng, RAM 32 GiB. Chưa đo thời gian hay RAM. Windows CUDA, FP16, offload và fit 6 GB cần pin và đo riêng trên máy mục tiêu. |
 
-**Đề xuất A** vì có phạm vi thay đổi và chi phí bảo trì thấp hơn. B khả thi về mặt metadata/API và giữ làm dự phòng. B vẫn **BLOCKED** để chọn làm engine khi thiếu tệp model và safety checker đã xác minh. MVP giữ một engine production.
+**Chủ sở hữu chọn A** ngày 2026-12-07. Phạm vi thay đổi thấp nhất khi có wheel PyAV đã vá. Giữ B ở mức phương án dự phòng, còn chờ hồ sơ model và safety checker đã xác minh trước khi có thể xét triển khai. [Quyết định dự án](DECISIONS.md)
 
 ## Delta chính xác của B
 
