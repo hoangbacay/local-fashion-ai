@@ -1242,5 +1242,27 @@
       ],
       "patch_evidence": "Upstream 1.6.57 and 1.6.59 changelogs; backports in exact CPU wheel unverified"
     }
+  ],
+  "replacement_candidates": [
+    {
+      "filename": "torchvision-0.29.2+cpu-py3-none-manylinux_2_28_x86_64.whl",
+      "version": "0.29.2+cpu",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_x86_64.whl",
+      "size_bytes": 1715515,
+      "sha256": "87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3",
+      "core_metadata_sha256": "ae01f8957c554b0e66e3e71f72389b3a2e5f04495cd5b06b4dd150704955177a",
+      "active_requirements": [
+        "numpy",
+        "torch>=2.14.0",
+        "pillow!=8.3.*,>=5.3.0"
+      ],
+      "record_members_verified": 197,
+      "libpng": {
+        "name": "libpng16.86585de4.so.16",
+        "version": "1.6.56",
+        "sha256": "5811dd1e9b1c7f1970cc19fba2462f65f75fd55021b4ede52e72cd674084702f"
+      },
+      "status": "BLOCKED: exact bundled libpng still requires patch evidence"
+    }
   ]
 }
