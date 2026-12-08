@@ -7,6 +7,20 @@ Tài liệu S0 dùng để chuẩn bị cho M7. Bắt đầu sau khi M6 đạt t
 3. Sau duyệt tải, lưu vào staging đã duyệt. Kiểm tra nguồn, hash/chữ ký, archive paths, nội dung script, CVE, quyền yêu cầu và quét bằng Defender. Staging chỉ là thư mục chuẩn bị. Có thể kiểm tra cô lập trong VM hoặc Windows Sandbox khi phù hợp, không dựa vào hỗ trợ CUDA tại đó.
 4. Xin duyệt riêng trước khi cài/chạy và trước khi chạy GPU test trên host. Dùng tài khoản thường, venv, artifact xác minh và loopback, không chỉnh bảo mật Windows hay driver. Sau khi chạy smoke test GPU, đo hiệu năng thực tế, kiểm thử offline và privacy trước khi nghiệm thu.
 
+## Danh mục chuẩn bị cho Windows 11 và GTX 1660 SUPER
+
+Danh mục này phục vụ chuẩn bị RC và thẩm định metadata. Giữ runtime ứng dụng và runtime ComfyUI ở hai venv. Các pin Windows phụ thuộc vào M1B và kết quả preflight chỉ đọc trên máy mục tiêu sau khi chủ sở hữu cấp quyền. [Model và runtime](COMFYUI_CONTRACT.md#windows-cuda-và-6-gb-vram)
+
+| Thành phần | Ứng viên và điều kiện còn thiếu |
+| --- | --- |
+| Desktop | CPython 3.14.10 x64 có GIL, Tkinter và Pillow 13.0.0 Windows. Đã kiểm thử trên runner Windows Server 2025. Artifact CPython cho máy mục tiêu còn cần hồ sơ nguồn, hash và chữ ký. |
+| ComfyUI | Source v0.47.0 tại `4ff9e8438fef74e5953a852e9ce22b738f0c837a`, CPython 3.13 x64 là ứng viên. Cần khóa closure Windows x64, xác minh license và có PyAV đã vá theo đúng platform. |
+| `torch-2.14.1+cu130-cp313-cp313-win_amd64.whl` | 1.990.610.146 byte. SHA-256 kỳ vọng `f064c797bb497daf2b2b5e32b6d794abef087e3f24e758e6c6f8010bd2698319`. [Artifact chính thức](https://download-r2.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp313-cp313-win_amd64.whl) |
+| `torchvision-0.29.1+cu130-cp313-cp313-win_amd64.whl` | 6.566.281 byte. SHA-256 kỳ vọng `8c3f9aea88ab9d28be63d8bc09103d49dccfae26965d8a94c99522417b8c8db1`. [Artifact chính thức](https://download-r2.pytorch.org/whl/cu130/torchvision-0.29.1%2Bcu130-cp313-cp313-win_amd64.whl) |
+| Model | Ưu tiên SD 1.5 Base Comfy-Org safetensors đã ghim. Tuyến tải còn BLOCKED. Cần xác minh bytes, license, kiến trúc và workflow trước khi thêm vào bộ cài offline. [Hồ sơ model](MODEL_VERIFICATION.md) |
+
+Size của hai wheel CUDA được ghi từ HTTP HEAD và hash lấy từ index. Chưa tải để kiểm tra native libraries, giấy phép nhúng hoặc `sm_75` của đúng artifact. Sau duyệt M7, đối chiếu driver hiện hữu với runtime, xác nhận kiến trúc trong `torch.cuda.get_arch_list()`, thử 512 × 512 batch 1 và đo peak VRAM. Giữ Windows 11 và GPU mục tiêu **NOT VERIFIED** đến khi có bằng chứng thực tế.
+
 ## M5 · Chuẩn bị offline
 
 Các script trong `scripts/windows/` đã được kiểm thử trên Windows Server 2025 GitHub-hosted. Kết quả runner và phạm vi nghiệm thu nằm ở cuối trang. Windows 11 và GTX 1660 SUPER trên PC mục tiêu vẫn **NOT VERIFIED**. Cổng duyệt cài và chạy trên PC áp dụng riêng.
