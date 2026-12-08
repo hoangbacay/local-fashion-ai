@@ -2,6 +2,7 @@
 
 **V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS**
 
+- **Diffusers là ứng viên ưu tiên cho ảnh tĩnh.** Đã tái xác minh SD 1.5 Base, xác minh tĩnh checker safetensors từ CompVis và kiểm tra lock 49 wheel. M1B vẫn BLOCKED vì cần binary native đã vá cùng kiểm chứng nạp checker. Hồi quy đủ suite chạy 81 PASS, 0 FAIL, 1 SKIP Windows-only. [Hồ sơ Diffusers](M1B_DIFFUSERS.md)
 - **Khôi phục V4.0 trên revision Cloud mới, ngày 2026-12-08.** GitHub và checkpoint đã xác minh. Hub/CDN truy cập được, SD 1.5 Base qua SHA-256 và kiểm tra safetensors tĩnh. Hai archive Conda đã kiểm tra lại và có lock ứng viên 159 gói. M1B vẫn **BLOCKED** vì cổng runtime và safety checker chưa đạt. 70 unit test, Ruff và hai smoke cấu hình đạt. [Bằng chứng khôi phục](M1B_CLOUD_RECOVERY.md)
 - **S0/M0 PASS.** Đã xác minh tích hợp trên remote main tại `e41c9d1` và `8dea917`.
 - **M1A PASS.** Contract REST đối chiếu ComfyUI v0.47.0 tại `4ff9e8438`. Client cố định loopback, từ chối redirect, giới hạn response, kiểm tra cấu trúc PNG và sở hữu job. Cleanup chỉ xóa history theo ID. Submit production từ chối trước khi mở kết nối khi thiếu workflow/model đã xác minh.
