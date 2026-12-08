@@ -126,6 +126,18 @@ Duyệt cài/chạy là bước riêng sau khi ghi nhận kết quả xác minh 
 1. Giải quyết PyAV trước. Ngày 2026-12-08, PyPI và GitHub Latest vẫn ghi PyAV 19.0.2, chưa có wheel chính thức 19.1. Nếu có wheel phù hợp, xác minh bản vá, khóa lại pin và closure rồi tự cài offline sau cổng V4.0. Dùng Python 3.12.14 riêng và kiểm soát startup `.pth`. Chạy quyền tối thiểu trong môi trường cách ly có loopback, egress bị chặn và môi trường không credential. Smoke khởi động và `/system_stats` trước khi thử inference. [PyPI](https://pypi.org/pypi/av/json) · [Release chính thức](https://github.com/PyAV-Org/PyAV/releases/latest)
 2. Xác minh model độc lập với PyAV. Chỉ nạp khi tuyến tải, size, SHA-256, header, license, kiến trúc, graph và runtime đã qua cổng V4.0. Khóa graph native masked img2img phù hợp SD 1.5 Base, loại node API, dataset và tải động. Dùng nhân vật trưởng thành hư cấu hoặc mannequin, ảnh và mask tổng hợp 512 × 512, batch 1 và steps thấp. Giới hạn 4 CPU, đặt ngân sách RAM và timeout, ghi peak RAM và thời gian. Kiểm tra đầu ra, vùng ngoài mask và dọn tệp. [Hồ sơ model](MODEL_VERIFICATION.md)
 
+### Phương án Conda Forge · xác minh tĩnh
+
+PyAV hướng dẫn cài qua Conda Forge. Hai package Linux x86_64 dưới đây đã tải vào staging riêng và đối chiếu SHA-256 theo index chính thức. Wheel PyPI chứa FFmpeg 9.0.2 vẫn cách ly. [PyAV hướng dẫn cài đặt](https://github.com/PyAV-Org/PyAV/blob/v19.0.2/docs/overview/installation.rst) · [Nguồn Conda Forge](https://conda.anaconda.org/conda-forge/linux-64/)
+
+| Package | Byte | SHA-256 đối chiếu | License trong archive |
+| --- | ---: | --- | --- |
+| `av-19.0.2-py312hc7def48_1.conda` | 1.413.182 | `babb9f75a222fdc274a73d1fdd081fc3e1ea61e928fbd28afb0901876a2f127e` | BSD-3-Clause |
+| `ffmpeg-9.1.0-lgpl_h8b0610f_1.conda` | 14.246.422 | `d3e28bfd9e94463d3c2e38dd3b6309202177dbf82d387bb8a5ecf112eaef2cf5` | LGPL-2.1-or-later |
+
+- Kiểm tra ZIP, tar paths, 488 hash nội bộ, 14 link tương đối, metadata và 60 ELF x86-64. PyAV tham chiếu 7 thư viện FFmpeg qua DT_NEEDED. Đã đối chiếu 7 SONAME trong package FFmpeg, thấy marker phiên bản 9.1. Source FFmpeg 9.1 có phần kiểm tra kích thước frame của bản vá CVE-2026-125204. Kết quả chỉ kiểm tra tĩnh, chưa xác minh cách hệ điều hành nạp các thư viện thực tế. [Recipe PyAV](https://github.com/conda-forge/av-feedstock/blob/main/recipe/meta.yaml) · [Recipe FFmpeg](https://github.com/conda-forge/ffmpeg-feedstock/blob/main/recipe/meta.yaml) · [FFmpeg 9.1](https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/encode.c)
+- **Cổng chạy vẫn đóng.** Candidate FFmpeg có 51 dependency trực tiếp ngoài glibc, gồm 13 package plugin hoặc frontend OpenVINO. Cần resolver đã thẩm định, lock toàn bộ Conda environment, kiểm tra native dependencies và ABI Python/NumPy/Pillow trước khi cài vào prefix cách ly. Hai archive chưa được cài hoặc chạy. Không ghép trực tiếp các thư viện Conda vào wheelhouse đang khóa cho pip.
+
 ### Tài nguyên CPU cloud quan sát ngày 2026-12-04
 
 Cgroup v2 báo CPU quota `400000/100000`, tương đương 4 CPU hiệu dụng, với affinity 5 CPU logic. RAM hard limit là 32 GiB và host không có swap. Workspace và `/tmp` chia sẻ cùng overlay còn khoảng 59,64 GiB ở thời điểm kiểm tra. Shell không đặt trần cho CPU time và virtual memory. Giới hạn wall time của dịch vụ và chi phí thực thi từng job chưa xác minh. Không thấy device GPU trong môi trường hiện tại.

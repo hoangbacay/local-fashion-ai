@@ -25,6 +25,27 @@
         "replacement": "NO VERIFIED OFFICIAL WHEEL"
       }
     },
+    "conda_runtime_candidate": {
+      "registry": "https://conda.anaconda.org/conda-forge/linux-64/",
+      "status": "STATIC CHECKS PASS; DEPENDENCY CLOSURE UNVERIFIED",
+      "av": {
+        "filename": "av-19.0.2-py312hc7def48_1.conda",
+        "size_bytes": 1413182,
+        "sha256": "babb9f75a222fdc274a73d1fdd081fc3e1ea61e928fbd28afb0901876a2f127e",
+        "license": "BSD-3-Clause"
+      },
+      "ffmpeg": {
+        "filename": "ffmpeg-9.1.0-lgpl_h8b0610f_1.conda",
+        "size_bytes": 14246422,
+        "sha256": "d3e28bfd9e94463d3c2e38dd3b6309202177dbf82d387bb8a5ecf112eaef2cf5",
+        "license": "LGPL-2.1-or-later",
+        "direct_dependencies_excluding_virtual_glibc": 51
+      },
+      "payload_hashes_verified": 488,
+      "elf_objects_reviewed": 60,
+      "matched_ffmpeg_sonames": 7,
+      "runtime_linkage": "NOT RUN"
+    },
     "model": {
       "repository": "Comfy-Org/stable-diffusion-1.5",
       "revision": "c36740b77a55ec396ace7c8c26589cdf2b4bc3da",
@@ -32,7 +53,8 @@
       "expected_size_bytes": 4265146304,
       "expected_sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
       "declared_license": "CreativeML OpenRAIL-M",
-      "network_status": "BLOCKED: huggingface.co outside enforced allowlist",
+      "network_status": "BLOCKED: proxy CONNECT 403; running configuration differs from latest publication",
+      "cdn_hostname": null,
       "provenance": "PARTIAL",
       "artifact_bytes_verified": false,
       "static_verifier": "src/local_fashion_ai/model_verification.py"
