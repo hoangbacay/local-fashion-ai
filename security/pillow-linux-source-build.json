@@ -1,0 +1,356 @@
+{
+  "status": "PASS_LOCAL_CLOUD_PILLOW_REGRESSION",
+  "scope": "Linux x86_64 Debian 13, CPython 3.12.14. Rebuilt Pillow only; full engine gate separate.",
+  "source": {
+    "filename": "pillow-13.0.0.tar.gz",
+    "size_bytes": 47058631,
+    "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+    "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+    "license": "MIT-CMU",
+    "license_sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+    "pypi_publisher": "python-pillow/Pillow, release-pypi, wheels.yml",
+    "provenance_scope": "Official PyPI digest and publisher metadata; attestation signature not validated"
+  },
+  "wheel": {
+    "filename": "pillow-13.0.0-cp312-cp312-linux_x86_64.whl",
+    "size_bytes": 566976,
+    "sha256": "98362ec98a221a27d218b7b7a773199fd7cde9e3d96f004e4770b659ca483d5c",
+    "record_members_verified": 116,
+    "clean_rebuild_byte_identical": true
+  },
+  "toolchain": {
+    "origin": "Cloud-provisioned Debian toolchain and Codex CPython runtime",
+    "dpkg_versions": [
+      "binutils 2.44-3",
+      "debian-archive-keyring 2025.1",
+      "g++-14 14.2.0-19",
+      "gcc-14 14.2.0-19",
+      "libc6 2.41-12+deb13u4",
+      "libc6-dev 2.41-12+deb13u4",
+      "libgcc-14-dev 14.2.0-19"
+    ],
+    "executables": {
+      "/usr/bin/gcc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "/usr/bin/g++": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "/usr/bin/as": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+      "/usr/bin/ld": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "/usr/bin/ar": "f8fe09d485b40b1d47c534c96f5cbaaa9148e247aa0494c087104421f48ac5eb",
+      "/usr/bin/ranlib": "4610e832470b987c8c9d82d78c1c16e5e2bc9b8c64db455fad0cf63d420ec86e",
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1plus": "3064a74d411cc6a72fa3d8d2ce47d72925a42807d89d60618d8467b0eb10c948"
+    },
+    "python": {
+      "version": "3.12.14",
+      "binary_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "header_inventory": "215 header paths, sorted; SHA256 and relative path per line",
+      "header_inventory_sha256": "a88e7fba0c778f4aaeb8c5bb84eeaf96dd39c9bc299e2c3a45a10c51d3429b4a"
+    },
+    "python_build_wheels": [
+      {
+        "filename": "pybind11-3.1.0-py3-none-any.whl",
+        "size_bytes": 319402,
+        "sha256": "b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0",
+        "license": "BSD-3-Clause",
+        "record_members_verified": 77
+      },
+      {
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "size_bytes": 876263,
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "license": "MIT",
+        "record_members_verified": 348
+      }
+    ]
+  },
+  "debian_indices": {
+    "stable": {
+      "url": "https://deb.debian.org/debian/dists/trixie/",
+      "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "packages_xz_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "verification": "sqv with Cloud Debian archive keyring; Packages.xz SHA256 in signed InRelease"
+    },
+    "stable-security": {
+      "url": "https://deb.debian.org/debian-security/dists/trixie-security/",
+      "inrelease_sha256": "dbb1a48e053e3a0cbea933650951a01e1fc9e2854167cffcdb196afd161a7d88",
+      "packages_xz_sha256": "477f492d3a55d18c46f068f4f8be430bc5ed30f871e7815cc46ea15395e4af7b",
+      "verification": "sqv with Cloud Debian archive keyring; Packages.xz SHA256 in signed InRelease"
+    }
+  },
+  "native_inputs": [
+    {
+      "Package": "libjpeg62-turbo-dev",
+      "Version": "1:2.1.5-4",
+      "Filename": "pool/main/libj/libjpeg-turbo/libjpeg62-turbo-dev_2.1.5-4_amd64.deb",
+      "SHA256": "e687e3c8b24a3aa74974928b8e0b07f6df2442187492d85cbcea7dacd91e3aba",
+      "Size": "291604",
+      "Source": "libjpeg-turbo",
+      "Depends": "libc-dev, libjpeg62-turbo (= 1:2.1.5-4)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo-dev_2.1.5-4_amd64.deb"
+    },
+    {
+      "Package": "libjpeg62-turbo",
+      "Version": "1:2.1.5-4",
+      "Filename": "pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_amd64.deb",
+      "SHA256": "5504299ad0e3c0a9ca9f962a68a650a040db52f9f416a109e74df48d55601d3f",
+      "Size": "168152",
+      "Source": "libjpeg-turbo",
+      "Depends": "libc6 (>= 2.14)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.1.5-4_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libjpeg.so.62.3.0",
+          "sha256": "0928fd49fa79e10f72eb3276f1cf603d928201a628cd78e0118a2e9c01fd2dac"
+        }
+      ]
+    },
+    {
+      "Package": "libwebp-dev",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libwebp-dev_1.5.0-0.1_amd64.deb",
+      "SHA256": "cac680fe731eb850575dbb29ecfc8a5d30faaec5979df939fee5f314dbaa5130",
+      "Size": "449772",
+      "Source": "libwebp",
+      "Depends": "libwebp7 (= 1.5.0-0.1), libwebpdemux2 (= 1.5.0-0.1), libwebpmux3 (= 1.5.0-0.1), libwebpdecoder3 (= 1.5.0-0.1), libsharpyuv-dev",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebp-dev_1.5.0-0.1_amd64.deb"
+    },
+    {
+      "Package": "libwebp7",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libwebp7_1.5.0-0.1_amd64.deb",
+      "SHA256": "c749744b04abdd1426b0c7718e516362c03a557c5151662092d6d4f2cef6e7c1",
+      "Size": "317856",
+      "Source": "libwebp",
+      "Depends": "libc6 (>= 2.34), libsharpyuv0 (>= 1.5.0)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebp7_1.5.0-0.1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libwebp.so.7.1.10",
+          "sha256": "5f547b804f9c8f70aa2d64a70d49eb406ec4e295fa0772ebcadfba719f8c8668"
+        }
+      ]
+    },
+    {
+      "Package": "libwebpdemux2",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libwebpdemux2_1.5.0-0.1_amd64.deb",
+      "SHA256": "b6e4aba184b2c3f7ce88b3e49557fe0c38c909df54528ebe5e167ad651f0f593",
+      "Size": "113392",
+      "Source": "libwebp",
+      "Depends": "libc6 (>= 2.14), libwebp7 (>= 1.5.0)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebpdemux2_1.5.0-0.1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libwebpdemux.so.2.0.16",
+          "sha256": "8f65a245c3c643dfe70e4260ad0e956bcd607de8eddc6d27fdaf01e85229677c"
+        }
+      ]
+    },
+    {
+      "Package": "libwebpmux3",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libwebpmux3_1.5.0-0.1_amd64.deb",
+      "SHA256": "8bc86d509406ad496b6414c7068b3dadc0f8c502027973cbf1765c7bb54fabdf",
+      "Size": "126140",
+      "Source": "libwebp",
+      "Depends": "libc6 (>= 2.29), libwebp7 (>= 1.5.0)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libwebpmux3_1.5.0-0.1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libwebpmux.so.3.1.1",
+          "sha256": "ee1bd367a626ef8e05867b27b227619ba6ae3c0345d4e80aaa99ce76c762a772"
+        }
+      ]
+    },
+    {
+      "Package": "libsharpyuv0",
+      "Version": "1.5.0-0.1",
+      "Filename": "pool/main/libw/libwebp/libsharpyuv0_1.5.0-0.1_amd64.deb",
+      "SHA256": "51934833d909588f7761fd84362114e90d8d2d38af57edf5df5c4a705e037547",
+      "Size": "115612",
+      "Source": "libwebp",
+      "Depends": "libc6 (>= 2.29)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/libw/libwebp/libsharpyuv0_1.5.0-0.1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libsharpyuv.so.0.1.1",
+          "sha256": "36969fea33a1afb64c381f053a8870b486c41cba93e9cc4779a42687c1b391ca"
+        }
+      ]
+    },
+    {
+      "Package": "zlib1g",
+      "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "Filename": "pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "SHA256": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb",
+      "Size": "88720",
+      "Source": "zlib",
+      "Depends": "libc6 (>= 2.14)",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libz.so.1.3.1",
+          "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+        }
+      ]
+    },
+    {
+      "Package": "zlib1g-dev",
+      "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "Filename": "pool/main/z/zlib/zlib1g-dev_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "SHA256": "88ebb839a7a54c97dceb647e2a2bfa2451d6f440801ceef3d56f654022637eb9",
+      "Size": "919568",
+      "Source": "zlib",
+      "Depends": "zlib1g (= 1:1.3.dfsg+really1.3.1-1+deb13u1), libc6-dev | libc-dev",
+      "repo": "stable",
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "host_files_matched": [
+        {
+          "file": "libz.a",
+          "sha256": "7818da3ec35f602c6f3ea5b0e574a208bb3e492a247e9c2fa994ee539d3c5069"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "network": "Seccomp socket, connect and io_uring denial inherited by build",
+    "source_date_epoch": 1796688000,
+    "required_features": [
+      "jpeg",
+      "webp",
+      "zlib"
+    ],
+    "disabled_features": [
+      "tiff",
+      "freetype",
+      "raqm",
+      "lcms",
+      "jpeg2000",
+      "imagequant",
+      "xcb",
+      "avif"
+    ],
+    "platform_guessing": false,
+    "startup_site_disabled": true
+  },
+  "native_validation": {
+    "debian_tracker_sha256": "a6c05d7b9c05eba87403fbd7f26d79a99cb766a497278c2fe5530d9e2d0032e6",
+    "codec_packages_reviewed": [
+      "libjpeg-turbo",
+      "libwebp",
+      "zlib"
+    ],
+    "codec_advisory_result": "No open Debian trixie entries or installed version below a Debian fixed version in snapshot",
+    "elf": [
+      {
+        "package": "pillow",
+        "member": "PIL/_imaging.cpython-312-x86_64-linux-gnu.so",
+        "SONAME": [],
+        "NEEDED": [
+          "libjpeg.so.62",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "RUNPATH": [],
+        "RPATH": []
+      },
+      {
+        "package": "pillow",
+        "member": "PIL/_imagingmath.cpython-312-x86_64-linux-gnu.so",
+        "SONAME": [],
+        "NEEDED": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "RUNPATH": [],
+        "RPATH": []
+      },
+      {
+        "package": "pillow",
+        "member": "PIL/_imagingmorph.cpython-312-x86_64-linux-gnu.so",
+        "SONAME": [],
+        "NEEDED": [],
+        "RUNPATH": [],
+        "RPATH": []
+      },
+      {
+        "package": "pillow",
+        "member": "PIL/_imagingtk.cpython-312-x86_64-linux-gnu.so",
+        "SONAME": [],
+        "NEEDED": [
+          "libc.so.6"
+        ],
+        "RUNPATH": [],
+        "RPATH": []
+      },
+      {
+        "package": "pillow",
+        "member": "PIL/_webp.cpython-312-x86_64-linux-gnu.so",
+        "SONAME": [],
+        "NEEDED": [
+          "libwebp.so.7",
+          "libwebpmux.so.3",
+          "libwebpdemux.so.2",
+          "libc.so.6"
+        ],
+        "RUNPATH": [],
+        "RPATH": []
+      }
+    ],
+    "actual_runtime_maps": {
+      "libsharpyuv.so.0.1.1": {
+        "path": "/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0.1.1",
+        "sha256": "36969fea33a1afb64c381f053a8870b486c41cba93e9cc4779a42687c1b391ca"
+      },
+      "libwebp.so.7.1.10": {
+        "path": "/usr/lib/x86_64-linux-gnu/libwebp.so.7.1.10",
+        "sha256": "5f547b804f9c8f70aa2d64a70d49eb406ec4e295fa0772ebcadfba719f8c8668"
+      },
+      "libjpeg.so.62.3.0": {
+        "path": "/usr/lib/x86_64-linux-gnu/libjpeg.so.62.3.0",
+        "sha256": "0928fd49fa79e10f72eb3276f1cf603d928201a628cd78e0118a2e9c01fd2dac"
+      },
+      "libwebpdemux.so.2.0.16": {
+        "path": "/usr/lib/x86_64-linux-gnu/libwebpdemux.so.2.0.16",
+        "sha256": "8f65a245c3c643dfe70e4260ad0e956bcd607de8eddc6d27fdaf01e85229677c"
+      },
+      "libz.so.1.3.1": {
+        "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+      },
+      "libc.so.6": {
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+      },
+      "libm.so.6": {
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+      },
+      "libwebpmux.so.3.1.1": {
+        "path": "/usr/lib/x86_64-linux-gnu/libwebpmux.so.3.1.1",
+        "sha256": "ee1bd367a626ef8e05867b27b227619ba6ae3c0345d4e80aaa99ce76c762a772"
+      },
+      "ld-linux-x86-64.so.2": {
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "sha256": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307"
+      }
+    },
+    "libpng_or_freetype_in_pillow_import_maps": false
+  },
+  "regression": {
+    "pass": 81,
+    "fail": 0,
+    "skip": 1,
+    "skip_reason": "Windows file sharing semantics",
+    "ImageTk": "PIL.ImageTk import, native extension load, and Tcl PyImagingPhoto command registration pass with Tcl 9.0.4. Actual display PhotoImage creation not exercised.",
+    "ruff": "PASS",
+    "configuration_smoke": "PASS"
+  }
+}

@@ -1,5 +1,7 @@
 # M1B · Ưu tiên Diffusers trên Cloud
 
+> Cập nhật bản build Pillow và lock ứng viên dùng PIL. [Hồ sơ xử lý native](M1B_NATIVE_REMEDIATION.md)
+
 Bắt đầu từ checkpoint `9a2d577` và GitHub `main` tại `51aa1fd` ngày 2026-12-08. Diffusers là ứng viên chính cho inpainting ảnh tĩnh. ComfyUI tiếp tục làm phương án dự phòng. **M1B BLOCKED** tại cổng runtime V4.0.
 
 ## Model và bộ lọc nội dung

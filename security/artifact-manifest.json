@@ -130,7 +130,16 @@
       },
       "engine_installation": "NOT RUN",
       "adapter_integration": "NOT RUN",
-      "reason": "Native libpng and FreeType backports unverified; strict checker weight loading and end-to-end safety still unverified"
+      "reason": "Native libpng and FreeType backports unverified; strict checker weight loading and end-to-end safety still unverified",
+      "native_remediation": {
+        "pillow_source_build": "security/pillow-linux-source-build.json",
+        "pil_candidate_lock": "security/diffusers-linux-cpu-pil.candidate.json",
+        "new_baseline": "48 candidate wheels, torchvision excluded by active metadata and static upstream PIL path",
+        "inference_status": "NOT RUN",
+        "remaining_gate": "Rust SBOM advisory patch/applicability evidence and actual checker load; no worker or engine installation",
+        "torch_2_15_cpu": "Verified byte hash and PEP 658 metadata; runtime audit pending",
+        "rehashed_existing_model_and_checker": true
+      }
     }
   },
   "artifacts": [
