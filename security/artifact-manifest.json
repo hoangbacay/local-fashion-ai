@@ -3,15 +3,17 @@
   "m1b_cloud_gate": {
     "policy": "V4.0",
     "date": "2026-12-08",
-    "engine": "ComfyUI",
-    "runtime_status": "BLOCKED",
+    "engine": "Diffusers",
+    "runtime_status": "PASS_CLOUD_CPU",
     "source": {
+      "engine": "ComfyUI",
       "commit": "4ff9e8438fef74e5953a852e9ce22b738f0c837a",
       "tree": "f38afe1afbc9153f6aa6359973c9945b8adee412",
       "git_integrity": "PASS",
       "publisher_signature": "UNSIGNED"
     },
     "cpu_wheels": {
+      "engine": "ComfyUI",
       "inventory_manifest": "security/comfyui-cpu-candidate-metadata.json",
       "inventory_sha256": "3a3beffd53966f072a2cda4acf254bbe6d02f3c52b30a31f2ae47ab9bdc2dd3b",
       "wheel_hashes_verified": 79,
@@ -76,9 +78,9 @@
         "has_text_encoder": true,
         "has_vae": true
       },
-      "load_status": "NOT RUN; staging only"
+      "load_status": "PASS with local Diffusers CPU inpainting"
     },
-    "real_inference": "NOT RUN",
+    "real_inference": "PASS with Cloud CPU, synthetic mannequin and garment mask",
     "recovery": {
       "base_checkpoint": "0650f140bd1bab82a3a8689beb1b2291d3467d4f",
       "remote_main_at_recovery": "51aa1fd0f9512e7c2a01b42e4d24420d0022313e",
@@ -91,7 +93,8 @@
     "preferred_candidate": "Diffusers",
     "engine_fallback": "ComfyUI",
     "diffusers_candidate": {
-      "status": "BLOCKED",
+      "status": "PASS_CLOUD_CPU",
+      "verified_runtime_lock": "security/pytorch-cpu-conda.candidate.json",
       "wheel_inventory": "security/diffusers-linux-cpu.candidate.json",
       "package_count": 49,
       "wheel_bytes_verified": 271119928,
@@ -109,7 +112,7 @@
         "tensor_count": 397,
         "architecture": "CLIP vision, 24 blocks, width 1024, projection 768, 17 concepts and 3 special-care concepts",
         "static_integrity": "PASS",
-        "runtime_compatibility": "NOT RUN; legacy nested CLIP keys differ from Transformers 5.25.0 module paths",
+        "runtime_compatibility": "PASS: legacy key mapping, 396 learned parameters loaded strictly, CLIP PIL and real clear/rejected verdicts",
         "config_sha256": "a069f3ab23e39f3d608b220d9ae6067a94e43405557e575cf7f98d7e8d2a255c",
         "preprocessor_config_sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2"
       },
@@ -128,9 +131,9 @@
           "vae/config.json": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de"
         }
       },
-      "engine_installation": "NOT RUN",
-      "adapter_integration": "NOT RUN",
-      "reason": "Native libpng and FreeType backports unverified; strict checker weight loading and end-to-end safety still unverified",
+      "engine_installation": "PASS: offline Conda CPU prefix with private glibc and disjoint hash-locked wheel layer",
+      "adapter_integration": "PASS: real controller inference, final Safety Checker, timeout, cancellation and cleanup",
+      "historical_hold": "Wheel libpng, FreeType, Rust and oneMKL issues addressed by the verified Cloud CPU build and lock",
       "native_remediation": {
         "pillow_source_build": "security/pillow-linux-source-build.json",
         "pil_candidate_lock": "security/diffusers-linux-cpu-pil.candidate.json",

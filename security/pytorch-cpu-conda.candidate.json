@@ -1,5 +1,5 @@
 {
-  "status": "OFFLINE_CPU_SMOKE_PASS; APPLICATION_ACCEPTANCE_PENDING",
+  "status": "ACCEPTED_CLOUD_CPU",
   "platform": "Conda Forge linux-64/noarch, CPython 3.12 x86-64, CPU generic OpenBLAS",
   "reference_checkpoint": "218f6f7f2a98a057c6e545637e5a216e87ccb3ac",
   "assessed_utc_date": "2026-12-08",
@@ -138,9 +138,7 @@
     "elf_needed_missing_providers": {},
     "min_glibc_version_from_entrypoint_elf": "GLIBC_2.17"
   },
-  "holds": [
-    "Run application adapter acceptance, failure, cancellation, watchdog and cleanup checks."
-  ],
+  "holds": [],
   "packages": [
     {
       "name": "_openmp_mutex",
@@ -2096,5 +2094,24 @@
     "inference_and_composite_check_seconds": 42.05,
     "peak_rss_kib": 9947840,
     "synthetic_image_sha256": "4261c51fcfa7c1bee4150aefb6392906347e060216ae98d89568c7d9c6f90a54"
+  },
+  "controller_acceptance": {
+    "scope": "Cloud Linux x86-64 CPU batch 1 with a 512x512 synthetic mannequin and garment mask",
+    "inference_seconds": 64.23,
+    "final_checker_seconds": 13.15,
+    "peak_child_rss_kib": 8750052,
+    "output_sha256": "11e39ac016bd3e536dd783f53c4cbfc3f99cf68f48fefc1f04641da6d7c6b6b2",
+    "mask_and_output": "PASS: PNG valid, all pixels outside mask identical, selected pixels changed",
+    "content_safety": "PASS: generated and final composited images bound to explicit clear verdicts",
+    "fail_closed": "PASS: rejected inference in direct smoke and missing/malformed/changed verdict tests in regression",
+    "process": "PASS: finite timeout, process group cancellation, cleanup, no inherited credentials",
+    "repeated_output_digest_matches": true,
+    "launcher_headless": "PASS: Tk import and expected exit 2 with no display",
+    "unit_tests": 72,
+    "imaging_tests": 12,
+    "passed": 83,
+    "windows_only_skipped": 1,
+    "ruff": "PASS",
+    "configuration_smoke": "PASS: valid 0, invalid 2"
   }
 }
