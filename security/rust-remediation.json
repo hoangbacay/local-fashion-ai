@@ -1,5 +1,5 @@
 {
-  "status": "INDEPENDENT_BUILDS_PASS_FULL_ENGINE_BLOCKED",
+  "status": "FIVE_REBUILDS_PASS_ISOLATED_SMOKE_FULL_ENGINE_HELD_ONE_MKL",
   "toolchain": {
     "origin": "Signed Debian trixie-backports indexes; extracted .deb without installation or privilege escalation",
     "rustc": "1.98.1",
@@ -65,6 +65,54 @@
         "Architecture": "amd64",
         "repo": "stable",
         "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-22/libllvm22_22.1.8-1~deb13u5_amd64.deb"
+      }
+    ],
+    "cmake_expansion": [
+      {
+        "Package": "cmake",
+        "Version": "4.3.4-1~bpo13+1",
+        "Depends": "procps, libarchive13t64 (>= 3.3.3), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.0), libjsoncpp26 (>= 1.9.6), librhash1 (>= 1.4.5), libstdc++6 (>= 14), libuv1t64 (>= 1.38.0), zlib1g (>= 1:1.1.4)",
+        "Filename": "pool/main/c/cmake/cmake_4.3.4-1~bpo13+1_amd64.deb",
+        "Size": "15934436",
+        "SHA256": "3f24bab2f00e2a98ab19fd838c6b2511bcfc19ef0c8a0f0937eaf90771ae6183",
+        "Architecture": "amd64",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/c/cmake/cmake_4.3.4-1~bpo13+1_amd64.deb"
+      },
+      {
+        "Package": "cmake-data",
+        "Source": "cmake",
+        "Version": "4.3.4-1~bpo13+1",
+        "Filename": "pool/main/c/cmake/cmake-data_4.3.4-1~bpo13+1_all.deb",
+        "Size": "16076",
+        "SHA256": "3ee9315ad723524759a9a04a9d9769cec244551a95f9f271b2e2f5b750e8f2e5",
+        "Architecture": "all",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/c/cmake/cmake-data_4.3.4-1~bpo13+1_all.deb"
+      },
+      {
+        "Package": "libuv1t64",
+        "Source": "libuv1",
+        "Version": "1.50.0-2",
+        "Depends": "libc6 (>= 2.38)",
+        "Filename": "pool/main/libu/libuv1/libuv1t64_1.50.0-2_amd64.deb",
+        "Size": "153752",
+        "SHA256": "5fec8035002e0c745b64d1c5b3e1dc42790d1a77574315b976cf3e4aab9ddc0a",
+        "Architecture": "amd64",
+        "repo": "stable",
+        "url": "https://deb.debian.org/debian/pool/main/libu/libuv1/libuv1t64_1.50.0-2_amd64.deb"
+      },
+      {
+        "Package": "librhash1",
+        "Source": "rhash",
+        "Version": "1.4.5-1",
+        "Depends": "libc6 (>= 2.34)",
+        "Filename": "pool/main/r/rhash/librhash1_1.4.5-1_amd64.deb",
+        "Size": "132184",
+        "SHA256": "9bf56d7d8ce3e7680a0dd8e3cfe8acdf50e0aa3b98b0a907cf744a4d1711af72",
+        "Architecture": "amd64",
+        "repo": "stable",
+        "url": "https://deb.debian.org/debian/pool/main/r/rhash/librhash1_1.4.5-1_amd64.deb"
       }
     ]
   },
@@ -289,13 +337,362 @@
           "RUSTSEC-2026-0650"
         ]
       }
+    },
+    "hf-xet": {
+      "source": {
+        "filename": "hf_xet-1.8.0.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/2f/18/d91c20f815df6cc496a5d0ad8db6d274dad5c0cfcd59babfa2440a9aba44/hf_xet-1.8.0.tar.gz",
+        "size_bytes": 1013014,
+        "sha256": "10ed23b51dacf7917d64f335c25048deb470efa755e9989b218fc0531386138e",
+        "source_dir": "hf_xet-1.8.0"
+      },
+      "upstream_cargo_lock_sha256": "9f185fbac4a0d16444956b8fde15eb99470a8c3716ec58b38a7c1da1171ea3ad",
+      "cargo_lock": "security/rust-locks/hf_xet-1.8.0.Cargo.lock",
+      "cargo_lock_sha256": "da295138f3bef07e237d50ac4941e390f0ddb6968fb426ec101aebbf78abfc70",
+      "cargo_lock_updates": {
+        "form_urlencoded": [
+          "1.2.2",
+          "1.2.3"
+        ],
+        "pin-project-lite": [
+          "0.2.17",
+          "0.2.19"
+        ],
+        "quinn-udp": [
+          "0.5.14",
+          "0.5.16"
+        ],
+        "serde_json": [
+          "1.0.149",
+          "1.0.157"
+        ],
+        "spin": [
+          "0.10.0",
+          "0.10.1"
+        ],
+        "url": [
+          "2.5.8",
+          "2.5.9"
+        ]
+      },
+      "rustix_update": [
+        "1.1.4",
+        "1.1.6"
+      ],
+      "build_features": [
+        "pyo3/extension-module"
+      ],
+      "wheel": {
+        "filename": "hf_xet-1.8.0-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 6040985,
+        "sha256": "0f81e11dbf3278e4532aa5fd673603e6f292eb0f8fe75f5ebb52d6ce2e44c62c",
+        "record_members_verified": 7
+      },
+      "elf": {
+        "filename": "libhf_xet.so",
+        "size_bytes": 16742392,
+        "sha256": "e2b458e4f04e525a04d504d1656f27a3084074137ef10e8cb828d58e793f7746",
+        "rpath_runpath": "none",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ]
+      },
+      "sbom": {
+        "filename": "hf-xet-built.cdx.json",
+        "size_bytes": 134585,
+        "sha256": "ee34e7b528b9729c8bbee996b3366c624f86295e22a80e94507e7258939b4e64",
+        "components": 221
+      },
+      "osv_scope": 215,
+      "osv_matches": [
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "chrono"
+          },
+          "version": "0.4.44",
+          "advisories": [
+            "RUSTSEC-2026-0543"
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "humantime"
+          },
+          "version": "2.3.0",
+          "advisories": [
+            "RUSTSEC-2026-0542"
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "pin-utils"
+          },
+          "version": "0.1.0",
+          "advisories": [
+            "RUSTSEC-2026-0441"
+          ]
+        }
+      ],
+      "aws_lc": "5.7.0 from aws-lc-sys 0.45.0 source header; reviewed official AWS-LC advisories",
+      "status": "PASS_ISOLATED_NATIVE_IMPORT",
+      "reproducible_elf": "NOT CHECKED",
+      "advisory_resolution": {
+        "FIXED": [
+          "RUSTSEC-2026-0486",
+          "RUSTSEC-2026-0538",
+          "RUSTSEC-2026-0592",
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650"
+        ],
+        "NOT_AFFECTED": {
+          "RUSTSEC-2026-0186": "memmap2 is absent in the compiled wheel graph; upstream Cargo.lock parent symbolic-common is outside this profile",
+          "RUSTSEC-2026-0194": "quick-xml is absent in the compiled wheel graph; inferno profiling is not selected",
+          "RUSTSEC-2026-0195": "same quick-xml exclusion verified in actual build events"
+        }
+      }
+    },
+    "kernels": {
+      "source": {
+        "filename": "kernels-0.19.1.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/36/21/c0393537fcc3cb5ebaa95fb4bc2b0a2372d8b28ce0c76ee425eb99f92078/kernels-0.19.1.tar.gz",
+        "size_bytes": 469005,
+        "sha256": "86950bdaead9890c68e9e87aed507167590f46e55994d08e9061db9150b2c173",
+        "source_dir": "kernels-0.19.1"
+      },
+      "upstream_cargo_lock_sha256": "a70ab25a088fab7cfeb9a06663ceec9964954a7cc1c388ef5fcf778d3248b369",
+      "cargo_lock": "security/rust-locks/kernels-0.19.1.Cargo.lock",
+      "cargo_lock_sha256": "db0df1f5b434288b1931a2a1fe3dfb10915d72d5ad16c50ae449ca978dbc3dbe",
+      "cargo_lock_updates": {
+        "chacha20": [
+          "0.10.0",
+          "0.10.2"
+        ],
+        "form_urlencoded": [
+          "1.2.2",
+          "1.2.3"
+        ],
+        "h2": [
+          "0.4.13",
+          "0.4.19"
+        ],
+        "pin-project-lite": [
+          "0.2.17",
+          "0.2.19"
+        ],
+        "quinn-proto": [
+          "0.11.14",
+          "0.11.19"
+        ],
+        "quinn-udp": [
+          "0.5.14",
+          "0.5.16"
+        ],
+        "rustls": [
+          "0.23.40",
+          "0.23.46"
+        ],
+        "serde_json": [
+          "1.0.149",
+          "1.0.157"
+        ],
+        "tokio": [
+          "1.52.1",
+          "1.53.3"
+        ],
+        "url": [
+          "2.5.8",
+          "2.5.9"
+        ]
+      },
+      "rustix_update": [
+        "1.1.4",
+        "1.1.6"
+      ],
+      "build_features": [
+        "pyo3/extension-module"
+      ],
+      "wheel": {
+        "filename": "kernels-0.19.1-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 2229023,
+        "sha256": "6a44e11f4e99ee3598815b7936948674ff8e4fe95ddb6afeb0cf5f8691e822e4",
+        "record_members_verified": 57
+      },
+      "elf": {
+        "filename": "lib_rust.so",
+        "size_bytes": 6629128,
+        "sha256": "da244ec1f46e7415436a2f63693b7832afa34af84e0542aef2374682c55cc678",
+        "rpath_runpath": "none",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ]
+      },
+      "sbom": {
+        "filename": "kernels-built.cdx.json",
+        "size_bytes": 152773,
+        "sha256": "580f0cab39bdc9c915aff7f1e23531df38a9b04d8bda0fed8c34c127c5661629",
+        "components": 249
+      },
+      "osv_scope": 246,
+      "osv_matches": [
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "chrono"
+          },
+          "version": "0.4.44",
+          "advisories": [
+            "RUSTSEC-2026-0543"
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "humantime"
+          },
+          "version": "2.3.0",
+          "advisories": [
+            "RUSTSEC-2026-0542"
+          ]
+        }
+      ],
+      "aws_lc": "5.7.0 from aws-lc-sys 0.45.0 source header; reviewed official AWS-LC advisories",
+      "status": "PASS_ISOLATED_NATIVE_IMPORT",
+      "reproducible_elf": "NOT CHECKED",
+      "git_dependency": {
+        "repository": "https://github.com/huggingface/hf-hub",
+        "commit": "fda205e21db9be05bc0de80c73f82eca75d620a2",
+        "tree": "2700b14e740662e24be7d13adf59b5a68bbe07e6",
+        "git_fsck": "PASS"
+      },
+      "advisory_resolution": {
+        "FIXED": [
+          "GHSA-qwgh-2vcv-g2f7",
+          "GHSA-4w2j-m93h-cj5j",
+          "GHSA-2mjx-qc3c-rqvc",
+          "GHSA-c8m5-c952-6cm4",
+          "GHSA-h2v8-394m-p7vv",
+          "GHSA-w44r-93j7-qv28",
+          "RUSTSEC-2026-0185",
+          "RUSTSEC-2026-0258",
+          "RUSTSEC-2026-0285",
+          "RUSTSEC-2026-0338",
+          "RUSTSEC-2026-0339",
+          "RUSTSEC-2026-0340",
+          "RUSTSEC-2026-0342",
+          "RUSTSEC-2026-0346",
+          "RUSTSEC-2026-0348",
+          "RUSTSEC-2026-0349",
+          "RUSTSEC-2026-0386",
+          "RUSTSEC-2026-0486",
+          "RUSTSEC-2026-0523",
+          "RUSTSEC-2026-0524",
+          "RUSTSEC-2026-0538",
+          "RUSTSEC-2026-0592",
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650"
+        ],
+        "NOT_AFFECTED": {
+          "git2 advisories": "git2 is absent in the built Python extension graph; workspace hf-kernel-builder excluded",
+          "libz-sys advisories": "libz-sys absent in the built Python extension graph",
+          "RUSTSEC-2026-0344": "ruzstd absent in compiled Python extension graph"
+        }
+      }
     }
   },
-  "full_engine_gate": "BLOCKED: hf-xet and kernels remain required by active Linux metadata. Full checkpoint, CLIP and inference not run.",
-  "pypi_api_compatibility": "Static inspection of Diffusers and Transformers import surfaces matched safetensors RC. Runtime integration pending.",
+  "full_engine_gate": "BLOCKED: PyTorch 2.15.0+cpu bundles oneMKL 2024.2, in range of CVE-2025-31948",
+  "pypi_api_compatibility": "Static Diffusers/Transformers import surface matched. Offline pip dry-run resolved all metadata with safetensors 0.9.0rc1. Isolated PyTorch/safetensors CPU tensor roundtrip passed before oneMKL hold. Actual Diffusers import and checker still not run.",
   "held_build_tool": {
     "name": "maturin",
     "version": "1.16.0",
     "reason": "Embedded SBOM includes affected zip and serde_json releases; direct Cargo build and deterministic standard-library wheel assembly used."
+  },
+  "native_runtime_hold": {
+    "package": "torch",
+    "version": "2.15.0+cpu",
+    "observed_embedded_library": "Intel oneAPI MKL 2024.2, build 20240605",
+    "advisory": "CVE-2025-31948",
+    "status": "AFFECTED_VERSION_RUNTIME_APPLICABILITY_UNDER_INVESTIGATION",
+    "severity_cvss_4": 4.8,
+    "vendor_fixed_version": "2025.2",
+    "source_url": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01366.html",
+    "linkage": "torch.__config__.show reports USE_MKL=ON. No libmkl DT_NEEDED on libtorch_cpu.so; no system swap can be considered a validated remediation.",
+    "remaining_evidence": "Fixed wheel or official source-built CPU wheel without vulnerable MKL, audit native closure and then re-run candidate audit.",
+    "candidate_no_mkl_registry_records": [
+      {
+        "filename": "pytorch-2.15.0-cpu_generic_py312_he39f7a4_2.conda",
+        "size_bytes": 30747325,
+        "sha256": "6ed3a5c398b78ef62344e1b02f18956318f711d33e7eea03d1f4156c98479ac5",
+        "depends": [
+          "__glibc >=2.17,<3.0.a0",
+          "_openmp_mutex * *_llvm",
+          "_openmp_mutex >=4.5",
+          "filelock",
+          "fmt >=12.1.0,<12.2.0a0",
+          "fsspec >=0.8.5",
+          "jinja2",
+          "libabseil * cxx17*",
+          "libabseil >=20260817.0,<20260818.0a0",
+          "libcblas >=3.9.0,<4.0a0",
+          "libgcc >=15",
+          "liblapack >=3.9.0,<4.0a0",
+          "libprotobuf >=7.35.1,<7.35.2.0a0",
+          "libstdcxx >=15",
+          "libtorch 2.15.0 cpu_generic_hb08e346_2",
+          "libuv >=1.52.1,<2.0a0",
+          "libzlib >=1.3.2,<2.0a0",
+          "llvm-openmp >=23.1.6",
+          "networkx >=2.5.1",
+          "nomkl",
+          "numpy >=1.25,<3",
+          "onednn >=3.14.2,<4.0a0",
+          "optree >=0.13.0",
+          "pybind11",
+          "pybind11-abi 12",
+          "python >=3.12,<3.13.0a0",
+          "python_abi 3.12.* *_cp312",
+          "scikit-build-core",
+          "setuptools >=77.0.3",
+          "sleef >=3.9.0,<4.0a0",
+          "sympy >=1.13.3",
+          "typing_extensions >=4.13.0"
+        ],
+        "status": "METADATA_ONLY_NO_SEPARATE_PREFIX_AUDIT"
+      },
+      {
+        "filename": "libtorch-2.15.0-cpu_generic_hb08e346_2.conda",
+        "size_bytes": 62759278,
+        "sha256": "c80b898c2300d3a00af37e7fd1413394934cd50b1feb9f705f4c51cd161c9977",
+        "depends": [
+          "__glibc >=2.17,<3.0.a0",
+          "_openmp_mutex * *_llvm",
+          "_openmp_mutex >=4.5",
+          "fmt >=12.1.0,<12.2.0a0",
+          "libabseil * cxx17*",
+          "libabseil >=20260817.0,<20260818.0a0",
+          "libblas >=3.9.0,<4.0a0",
+          "libcblas >=3.9.0,<4.0a0",
+          "libgcc >=15",
+          "liblapack >=3.9.0,<4.0a0",
+          "libprotobuf >=7.35.1,<7.35.2.0a0",
+          "libstdcxx >=15",
+          "libuv >=1.52.1,<2.0a0",
+          "libzlib >=1.3.2,<2.0a0",
+          "llvm-openmp >=23.1.6",
+          "onednn >=3.14.2,<4.0a0",
+          "pybind11-abi 12",
+          "sleef >=3.9.0,<4.0a0"
+        ],
+        "status": "METADATA_ONLY_NO_SEPARATE_PREFIX_AUDIT"
+      }
+    ]
   }
 }

@@ -2,7 +2,7 @@
 
 **V0.4.0 đang phát triển · CLOUD · M1A PASS · M1B BLOCKED · M2 CLOUD IMPLEMENTATION PASS · M3 CLOUD IMPLEMENTATION PASS · M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS**
 
-- **Khắc phục Rust.** Đã build và smoke offline safetensors, tokenizers và pydantic-core với crate đã vá. Đang hoàn thiện audit hf-xet/kernels. M1B vẫn BLOCKED. [Hồ sơ Rust](M1B_RUST_REMEDIATION.md)
+- **Khắc phục Rust.** Đã build và smoke offline năm extension, gồm safetensors, tokenizers, pydantic-core, hf-xet và kernels. Lock 48 wheel qua pip dry-run. M1B vẫn BLOCKED vì PyTorch 2.15.0+cpu nhúng oneMKL 2024.2 trong dải CVE-2025-31948. [Hồ sơ Rust](M1B_RUST_REMEDIATION.md)
 - **Pillow build từ source đạt hồi quy Cloud.** Hai build offline cho wheel giống hệt, các codec MVP dùng thư viện Debian đã đối chiếu. Lock Diffusers ứng viên còn 48 wheel và bỏ torchvision theo metadata. M1B vẫn BLOCKED vì advisory crate Rust nhúng và cổng nạp checker thật chưa đạt. [Hồ sơ xử lý native](M1B_NATIVE_REMEDIATION.md)
 - **Diffusers là ứng viên ưu tiên cho ảnh tĩnh.** Đã tái xác minh SD 1.5 Base, xác minh tĩnh checker safetensors từ CompVis và kiểm tra lock 49 wheel. M1B vẫn BLOCKED vì cần binary native đã vá cùng kiểm chứng nạp checker. Hồi quy đủ suite chạy 81 PASS, 0 FAIL, 1 SKIP Windows-only. [Hồ sơ Diffusers](M1B_DIFFUSERS.md)
 - **Khôi phục V4.0 trên revision Cloud mới, ngày 2026-12-08.** GitHub và checkpoint đã xác minh. Hub/CDN truy cập được, SD 1.5 Base qua SHA-256 và kiểm tra safetensors tĩnh. Hai archive Conda đã kiểm tra lại và có lock ứng viên 159 gói. M1B vẫn **BLOCKED** vì cổng runtime và safety checker chưa đạt. 70 unit test, Ruff và hai smoke cấu hình đạt. [Bằng chứng khôi phục](M1B_CLOUD_RECOVERY.md)

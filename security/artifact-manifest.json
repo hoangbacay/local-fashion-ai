@@ -142,7 +142,9 @@
       },
       "rust_remediation": {
         "manifest": "security/rust-remediation.json",
-        "status": "THREE_COMPONENT_SMOKES_PASS_ENGINE_BLOCKED"
+        "status": "FIVE_COMPONENT_SMOKES_PASS_ENGINE_BLOCKED",
+        "candidate_lock": "security/diffusers-linux-cpu-rust.candidate.json",
+        "native_runtime_hold": "CVE-2025-31948 in embedded oneMKL"
       }
     }
   },
