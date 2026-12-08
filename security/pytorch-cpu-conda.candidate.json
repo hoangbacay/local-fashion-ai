@@ -1,5 +1,5 @@
 {
-  "status": "BLOCKED_FOR_ENGINE_INSTALLATION",
+  "status": "OFFLINE_CPU_SMOKE_PASS; APPLICATION_ACCEPTANCE_PENDING",
   "platform": "Conda Forge linux-64/noarch, CPython 3.12 x86-64, CPU generic OpenBLAS",
   "reference_checkpoint": "218f6f7f2a98a057c6e545637e5a216e87ccb3ac",
   "assessed_utc_date": "2026-12-08",
@@ -60,7 +60,10 @@
       "libblas * *openblas",
       "liblapack * *openblas",
       "libopenblas * openmp_*",
-      "nomkl"
+      "nomkl",
+      "openssl ==3.5.10",
+      "zstd ==1.6.0",
+      "xorg-libx11"
     ],
     "virtual_packages": {
       "__glibc-2.41-0.conda": {
@@ -98,17 +101,20 @@
     },
     "repodata": {
       "https://conda.anaconda.org/conda-forge/linux-64/current_repodata.json.zst": "38af901666187b9471cc8665d2f156712749f001a11472f6ab541d57e21d5c0b",
-      "https://conda.anaconda.org/conda-forge/noarch/current_repodata.json.zst": "09f6f940bcdfc49179bc1261e1c3a0989dc99235ff2c7b95ff0ff27b5e19eecb"
+      "https://conda.anaconda.org/conda-forge/noarch/current_repodata.json.zst": "09f6f940bcdfc49179bc1261e1c3a0989dc99235ff2c7b95ff0ff27b5e19eecb",
+      "https://conda.anaconda.org/conda-forge/linux-64/repodata.json.zst": "bf35c7e90edff661d40fb7a843478895119fa7a753a28262bc6e235a5fe86c21"
     },
-    "lock_replay": "PASS using only selected package records and the same virtual packages",
-    "package_count": 59,
-    "download_bytes": 198044669
+    "lock_replay": "PASS for 64 packages using only pinned records and the same virtual packages",
+    "package_count": 64,
+    "download_bytes": 199215671,
+    "selection_detail": "Current Linux-64 and noarch records, plus the exact 3.5.10 LTS OpenSSL row from full Linux-64 repodata.",
+    "package_records_sha256": "8f524a44393808eaeed98559a30e084852653aca106a36163b4e7e152d809f96"
   },
   "inspection": {
-    "archives_matching_upstream_size_and_sha256": 59,
+    "archives_matching_upstream_size_and_sha256": 64,
     "payload_check": "Archive type and names, info/paths.json regular-file SHA-256 and sizes, relative nonescaping symlinks",
-    "elf_count": 280,
-    "binary_prefix_relocation_count": 161,
+    "elf_count": 310,
+    "binary_prefix_relocation_count": 162,
     "torch_cpu_elf": {
       "sha256": "20568e2fe8436021bdf0387137df6a88388a96032a28784bd774eaa46facbdf8",
       "size": 350245864
@@ -128,12 +134,12 @@
     ],
     "locked_blas_target": "lib/libopenblasp-r0.3.34.so",
     "nomkl_and_cpu_generic": true,
-    "runtime_loader_and_mkl_check": "NOT_RUN"
+    "runtime_loader_and_mkl_check": "PASS: BLAS_INFO=open, LAPACK_INFO=open, torch.backends.mkl.is_available() False. OpenBLAS 0.3.34 loaded. No libmkl or libiomp mappings.",
+    "elf_needed_missing_providers": {},
+    "min_glibc_version_from_entrypoint_elf": "GLIBC_2.17"
   },
   "holds": [
-    "Complete advisory and ABI review of the new Conda native closure and the reused wheel layer",
-    "Verify the offline Conda installation path, including native prefix relocation, then inspect the actual loaded libraries",
-    "Run real checker, Diffusers and CPU inference acceptance"
+    "Run application adapter acceptance, failure, cancellation, watchdog and cleanup checks."
   ],
   "packages": [
     {
@@ -275,21 +281,20 @@
     {
       "name": "ld_impl_linux-64",
       "version": "2.46.1",
-      "build": "default_hbd61a6d_103",
-      "build_number": 103,
+      "build": "bootstrap_ha15bf96_3",
+      "build_number": 3,
       "subdir": "linux-64",
-      "size": 742109,
-      "sha256": "901649b1edbe841fd4ee7e2d491a05184ed540eb01cdae506872f344babc1d28",
+      "size": 745094,
+      "sha256": "c3111ef2fcc5372d3c9fc36116f571107f7cd5de94a0f443a803fc037a5aeea7",
       "license": "GPL-3.0-only",
       "depends": [
-        "__glibc >=2.17,<3.0.a0",
-        "zstd >=1.5.7,<1.6.0a0"
+        "__glibc >=2.17,<3.0.a0"
       ],
       "constrains": [
         "binutils_impl_linux-64 2.46.1"
       ],
-      "filename": "ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda",
-      "url": "https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda"
+      "filename": "ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda"
     },
     {
       "name": "libabseil",
@@ -679,6 +684,26 @@
       "url": "https://conda.anaconda.org/conda-forge/linux-64/libuv-1.52.1-h280c20c_1.conda"
     },
     {
+      "name": "libxcb",
+      "version": "1.17.0",
+      "build": "hb83e432_3",
+      "build_number": 3,
+      "subdir": "linux-64",
+      "size": 398900,
+      "sha256": "38021f35547021762c04860d1c9f2d3186b83e090e5f1773216045de06cf10cc",
+      "license": "MIT",
+      "depends": [
+        "__glibc >=2.17,<3.0.a0",
+        "libgcc >=15",
+        "pthread-stubs",
+        "xorg-libxau >=1.0.12,<2.0a0",
+        "xorg-libxdmcp >=1.1.5,<2.0a0"
+      ],
+      "constrains": [],
+      "filename": "libxcb-1.17.0-hb83e432_3.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libxcb-1.17.0-hb83e432_3.conda"
+    },
+    {
       "name": "libxcrypt",
       "version": "4.4.38",
       "build": "h280c20c_0",
@@ -869,12 +894,12 @@
     },
     {
       "name": "openssl",
-      "version": "3.6.5",
+      "version": "3.5.10",
       "build": "h781a0a9_0",
       "build_number": 0,
       "subdir": "linux-64",
-      "size": 3195299,
-      "sha256": "9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c",
+      "size": 3164517,
+      "sha256": "57e4df9df78560e0399ed0c43d13889f9f3196a7d34da00b804dd22477dbf735",
       "license": "Apache-2.0",
       "depends": [
         "__glibc >=2.17,<3.0.a0",
@@ -882,8 +907,8 @@
         "libgcc >=15"
       ],
       "constrains": [],
-      "filename": "openssl-3.6.5-h781a0a9_0.conda",
-      "url": "https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda"
+      "filename": "openssl-3.5.10-h781a0a9_0.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/openssl-3.5.10-h781a0a9_0.conda"
     },
     {
       "name": "optree",
@@ -938,6 +963,23 @@
       "constrains": [],
       "filename": "pathspec-1.1.1-pyhd8ed1ab_0.conda",
       "url": "https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda"
+    },
+    {
+      "name": "pthread-stubs",
+      "version": "0.4",
+      "build": "h7cc23a3_1004",
+      "build_number": 1004,
+      "subdir": "linux-64",
+      "size": 9630,
+      "sha256": "4a44fd00ea73b79ca2c89b0727b9ccf61c506ead71e67a9abfa4c590042b5a4a",
+      "license": "MIT",
+      "depends": [
+        "__glibc >=2.17,<3.0.a0",
+        "libgcc >=15"
+      ],
+      "constrains": [],
+      "filename": "pthread-stubs-0.4-h7cc23a3_1004.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda"
     },
     {
       "name": "pybind11",
@@ -1271,21 +1313,788 @@
       "url": "https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda"
     },
     {
-      "name": "zstd",
-      "version": "1.5.7",
-      "build": "hb78ec9c_7",
-      "build_number": 7,
+      "name": "xorg-libx11",
+      "version": "1.8.14",
+      "build": "hb83e432_0",
+      "build_number": 0,
       "subdir": "linux-64",
-      "size": 601301,
-      "sha256": "47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60",
+      "size": 846774,
+      "sha256": "1815dc9900bf3a4678caeb343bccbbc74cd5e5a5ff3f6e0a2c01c5e19cd9d30b",
+      "license": "MIT",
+      "depends": [
+        "__glibc >=2.17,<3.0.a0",
+        "libgcc >=15",
+        "libxcb >=1.17.0,<2.0a0"
+      ],
+      "constrains": [],
+      "filename": "xorg-libx11-1.8.14-hb83e432_0.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/xorg-libx11-1.8.14-hb83e432_0.conda"
+    },
+    {
+      "name": "xorg-libxau",
+      "version": "1.0.12",
+      "build": "hb03c661_2",
+      "build_number": 2,
+      "subdir": "linux-64",
+      "size": 16419,
+      "sha256": "cbf891f6cc1a859347680af1c8562bc6b033bf182a2a3bb536016932be3206de",
+      "license": "MIT",
+      "depends": [
+        "__glibc >=2.17,<3.0.a0",
+        "libgcc >=14"
+      ],
+      "constrains": [],
+      "filename": "xorg-libxau-1.0.12-hb03c661_2.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/xorg-libxau-1.0.12-hb03c661_2.conda"
+    },
+    {
+      "name": "xorg-libxdmcp",
+      "version": "1.1.5",
+      "build": "hb03c661_2",
+      "build_number": 2,
+      "subdir": "linux-64",
+      "size": 21120,
+      "sha256": "c50a16c05ccd7fe7dd6d6cfb539f4e9a491d50f9ed7a5c902fec638f7d0d27be",
+      "license": "MIT",
+      "depends": [
+        "__glibc >=2.17,<3.0.a0",
+        "libgcc >=14"
+      ],
+      "constrains": [],
+      "filename": "xorg-libxdmcp-1.1.5-hb03c661_2.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/xorg-libxdmcp-1.1.5-hb03c661_2.conda"
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "build": "h5c3369b_0",
+      "build_number": 0,
+      "subdir": "linux-64",
+      "size": 507257,
+      "sha256": "9be09472e95d66a2785b4cea74e7705b3da1e31202d5fcf6127aaa4d8557eb61",
       "license": "BSD-3-Clause",
       "depends": [
         "__glibc >=2.17,<3.0.a0",
         "libzlib >=1.3.2,<2.0a0"
       ],
       "constrains": [],
-      "filename": "zstd-1.5.7-hb78ec9c_7.conda",
-      "url": "https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda"
+      "filename": "zstd-1.6.0-h5c3369b_0.conda",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda"
     }
-  ]
+  ],
+  "advisories": {
+    "CVE-2025-31948": {
+      "conda_cpu_generic": "NOT_AFFECTED",
+      "evidence": "Verified recipe, ELF BLAS SONAME and OpenBLAS providers, actual torch.__config__.show(), backend flag and process maps.",
+      "source": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01366.html"
+    },
+    "CVE-2026-44627": {
+      "conda_cpu_generic": "FIXED",
+      "evidence": "Actual embedded oneDNN 3.13.3 and shared package 3.14.2. Intel specifies 3.11.2 for open-source oneDNN.",
+      "source": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01494.html"
+    },
+    "CVE-2026-124851": {
+      "initial_zstd_1_5_7": "AFFECTED",
+      "conda_lock_zstd_1_6_0": "FIXED",
+      "installer": "NOT_AFFECTED for the link-only procedure; no compressed input or fallback archive is available to the installer.",
+      "source": "https://github.com/facebook/zstd/releases/tag/v1.6.0"
+    },
+    "CVE-2026-85091": {
+      "conda_libzlib_1_3_2_build_4": "FIXED",
+      "evidence": "Archive recipe carries CVE-2026-85091.patch from the pinned feedstock version used to build the binary.",
+      "source": "https://github.com/conda-forge/zlib-feedstock/tree/7b9eee4ca8f47dcb1443b6f220bf3e77e98e0b0a"
+    },
+    "openssl_lts": {
+      "status": "FIXED",
+      "evidence": "Pinned 3.5.10 LTS for the disclosed QUIC/DTLS and AES-GCM-SIV fixes. Socket creation and connect are denied in worker.",
+      "advisories": [
+        "CVE-2026-88822",
+        "CVE-2026-88823",
+        "CVE-2026-95690",
+        "CVE-2026-95691",
+        "CVE-2026-95692"
+      ],
+      "source": "https://openssl-library.org/news/vulnerabilities-3.5/"
+    },
+    "pytorch_project_advisories": {
+      "CVE-2026-24747": "FIXED upstream at 2.10.0",
+      "CVE-2025-32434": "FIXED upstream at 2.6.0",
+      "pickle_file_read_advisory": "FIXED upstream at 2.15.0; offline smoke also rejected torch.load",
+      "source": "https://github.com/pytorch/pytorch/security/advisories"
+    },
+    "python_distribution_osv": "No matches for 18 Conda Python version queries (including torch proxy); native advisories evaluated separately."
+  },
+  "glibc_runtime": {
+    "package": "libc6_2.41-12+deb13u5_amd64.deb",
+    "size": 2850108,
+    "sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+    "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+    "evidence": "Debian signed Trixie archive Packages index, privately extracted; patched loader and libc observed in CPU smoke.",
+    "loader_sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "libc_sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+  },
+  "installer": {
+    "name": "py-rattler",
+    "version": "0.29.0",
+    "sha256": "0125c99183549cea1889595b95aa40cece2bbb60e1b867fbbaba188e014c9535",
+    "provenance": "PyPI SHA, 85 wheel RECORD entries, Fulcio GitHub workflow certificate, DSSE signature, Rekor inclusion proof, signed entry timestamp and checkpoint verified.",
+    "role": "Separate offline link-only process, Full validation, no link scripts. Archive SHA and regular file SHA checked independently before handing the extracted cache to the installer.",
+    "advisory_scope": "No archive fallback or sockets. Only pinned file URLs and verified metadata with ASCII keys and no reserved serde raw-value keys. Maintenance notices in CycloneDX and OSV are not findings of a vulnerability on this path.",
+    "source": "https://pypi.org/project/py-rattler/0.29.0/"
+  },
+  "wheel_layer": {
+    "combined_python_distributions": {
+      "annotated-doc": [
+        "wheel",
+        "0.0.7",
+        []
+      ],
+      "annotated-types": [
+        "wheel",
+        "0.8.0",
+        []
+      ],
+      "anyio": [
+        "wheel",
+        "4.16.0",
+        [
+          "idna>=2.8",
+          "typing_extensions>=4.16.0; python_version < \"3.15\""
+        ]
+      ],
+      "certifi": [
+        "wheel",
+        "2026.11.20",
+        []
+      ],
+      "charset-normalizer": [
+        "wheel",
+        "3.5.3",
+        []
+      ],
+      "click": [
+        "wheel",
+        "8.5.1",
+        []
+      ],
+      "diffusers": [
+        "wheel",
+        "0.43.0",
+        [
+          "Pillow",
+          "filelock",
+          "huggingface-hub<3.0,>=1.32.0",
+          "importlib_metadata",
+          "numpy",
+          "regex!=2019.12.17",
+          "requests",
+          "safetensors>=0.8.0"
+        ]
+      ],
+      "exceptiongroup": [
+        "conda",
+        "1.3.2",
+        [
+          "typing-extensions>=4.6.0; python_version < \"3.13\""
+        ]
+      ],
+      "filelock": [
+        "conda",
+        "4.3.3",
+        []
+      ],
+      "fsspec": [
+        "conda",
+        "2026.9.0",
+        []
+      ],
+      "h11": [
+        "wheel",
+        "0.16.0",
+        []
+      ],
+      "hf-xet": [
+        "wheel",
+        "1.8.0",
+        []
+      ],
+      "httpcore2": [
+        "wheel",
+        "2.17.0",
+        [
+          "h11>=0.16",
+          "truststore>=0.10"
+        ]
+      ],
+      "httpx2": [
+        "wheel",
+        "2.17.0",
+        [
+          "anyio>=4.10; sys_platform != \"emscripten\"",
+          "httpcore2==2.17.0; sys_platform != \"emscripten\"",
+          "idna>=3.18",
+          "truststore>=0.10; sys_platform != \"emscripten\"",
+          "typing-extensions>=4.5.0; python_version < \"3.13\""
+        ]
+      ],
+      "huggingface-hub": [
+        "wheel",
+        "2.5.0",
+        [
+          "click<9.0.0,>=8.4.2",
+          "filelock>=3.10.0",
+          "fsspec>=2023.5.0",
+          "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+          "httpx2<3,>=2.0.0",
+          "packaging>=20.9",
+          "pyyaml>=5.1",
+          "tqdm>=4.42.1",
+          "typing-extensions>=4.1.0"
+        ]
+      ],
+      "idna": [
+        "wheel",
+        "3.20",
+        []
+      ],
+      "importlib-metadata": [
+        "wheel",
+        "10.1.0",
+        [
+          "zipp>=3.20"
+        ]
+      ],
+      "jinja2": [
+        "conda",
+        "3.1.6",
+        [
+          "MarkupSafe>=2.0"
+        ]
+      ],
+      "kernels": [
+        "wheel",
+        "0.19.1",
+        [
+          "huggingface-hub>=1.32.0",
+          "packaging>=20.0",
+          "pyyaml>=6",
+          "tomlkit>=0.13.3"
+        ]
+      ],
+      "markdown-it-py": [
+        "wheel",
+        "4.3.0",
+        [
+          "mdurl~=0.1"
+        ]
+      ],
+      "markupsafe": [
+        "conda",
+        "3.0.4",
+        []
+      ],
+      "mdurl": [
+        "wheel",
+        "0.1.2",
+        []
+      ],
+      "mpmath": [
+        "conda",
+        "1.4.1",
+        []
+      ],
+      "networkx": [
+        "conda",
+        "3.7",
+        []
+      ],
+      "numpy": [
+        "conda",
+        "2.5.5",
+        []
+      ],
+      "optree": [
+        "conda",
+        "0.20.0",
+        [
+          "typing-extensions>=4.10.0"
+        ]
+      ],
+      "packaging": [
+        "conda",
+        "26.4",
+        []
+      ],
+      "pathspec": [
+        "conda",
+        "1.1.1",
+        []
+      ],
+      "pillow": [
+        "wheel",
+        "13.0.0",
+        []
+      ],
+      "pybind11": [
+        "conda",
+        "3.1.0",
+        []
+      ],
+      "pybind11-global": [
+        "conda",
+        "3.1.0",
+        []
+      ],
+      "pydantic": [
+        "wheel",
+        "2.14.4",
+        [
+          "annotated-types>=0.6.0",
+          "pydantic-core==2.50.5",
+          "typing-extensions>=4.16.0",
+          "typing-inspection>=0.4.4"
+        ]
+      ],
+      "pydantic-core": [
+        "wheel",
+        "2.50.5",
+        [
+          "typing-extensions>=4.16.0"
+        ]
+      ],
+      "pygments": [
+        "wheel",
+        "2.21.0",
+        []
+      ],
+      "pyyaml": [
+        "wheel",
+        "6.0.4",
+        []
+      ],
+      "regex": [
+        "wheel",
+        "2026.11.30",
+        []
+      ],
+      "requests": [
+        "wheel",
+        "2.34.2",
+        [
+          "certifi>=2023.5.7",
+          "charset_normalizer<4,>=2",
+          "idna<4,>=2.5",
+          "urllib3<3,>=1.26"
+        ]
+      ],
+      "rich": [
+        "wheel",
+        "15.0.0",
+        [
+          "markdown-it-py>=2.2.0",
+          "pygments<3.0.0,>=2.13.0"
+        ]
+      ],
+      "safetensors": [
+        "wheel",
+        "0.9.0rc1",
+        []
+      ],
+      "scikit-build-core": [
+        "conda",
+        "1.1.2",
+        [
+          "packaging>=23.2",
+          "pathspec>=0.12.0"
+        ]
+      ],
+      "setuptools": [
+        "conda",
+        "84.2.1",
+        []
+      ],
+      "shellingham": [
+        "wheel",
+        "1.5.4",
+        []
+      ],
+      "sympy": [
+        "conda",
+        "1.14.0",
+        [
+          "mpmath<1.5,>=1.1.0"
+        ]
+      ],
+      "tokenizers": [
+        "wheel",
+        "0.23.3",
+        [
+          "huggingface-hub<3.0,>=0.16.4"
+        ]
+      ],
+      "tomli": [
+        "conda",
+        "2.5.0",
+        []
+      ],
+      "tomlkit": [
+        "wheel",
+        "0.15.3",
+        []
+      ],
+      "torch": [
+        "conda",
+        "2.15.0",
+        [
+          "filelock",
+          "fsspec>=0.8.5",
+          "jinja2",
+          "networkx>=2.5.1",
+          "setuptools>=77.0.3",
+          "sympy>=1.13.3",
+          "typing-extensions>=4.13.0"
+        ]
+      ],
+      "tqdm": [
+        "wheel",
+        "4.70.1",
+        []
+      ],
+      "transformers": [
+        "wheel",
+        "5.25.0",
+        [
+          "huggingface-hub<3.0,>=2.4.0",
+          "kernels<0.20,>=0.19.1",
+          "numpy>=1.17",
+          "packaging>=20.0",
+          "pyyaml>=5.1",
+          "regex>=2025.10.22",
+          "safetensors>=0.8.0",
+          "tokenizers<0.24.0,>=0.23.1",
+          "tqdm>=4.60",
+          "typer"
+        ]
+      ],
+      "truststore": [
+        "wheel",
+        "0.10.5",
+        []
+      ],
+      "typer": [
+        "wheel",
+        "0.29.3",
+        [
+          "annotated-doc>=0.0.2",
+          "pydantic>=2.5.3",
+          "rich>=13.8.0",
+          "shellingham>=1.3.0"
+        ]
+      ],
+      "typing-extensions": [
+        "conda",
+        "4.16.0",
+        []
+      ],
+      "typing-inspection": [
+        "wheel",
+        "0.4.5",
+        [
+          "typing-extensions>=4.15.0"
+        ]
+      ],
+      "urllib3": [
+        "wheel",
+        "2.8.0",
+        []
+      ],
+      "zipp": [
+        "wheel",
+        "4.1.2",
+        []
+      ]
+    },
+    "packages": [
+      {
+        "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+        "name": "annotated-doc",
+        "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+        "size_bytes": 5286,
+        "version": "0.0.7"
+      },
+      {
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "name": "annotated-types",
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "size_bytes": 13427,
+        "version": "0.8.0"
+      },
+      {
+        "filename": "anyio-4.16.0-py3-none-any.whl",
+        "name": "anyio",
+        "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+        "size_bytes": 134521,
+        "version": "4.16.0"
+      },
+      {
+        "filename": "certifi-2026.11.20-py3-none-any.whl",
+        "name": "certifi",
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "size_bytes": 127913,
+        "version": "2026.11.20"
+      },
+      {
+        "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "name": "charset-normalizer",
+        "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+        "size_bytes": 257134,
+        "version": "3.5.3"
+      },
+      {
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "name": "click",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "size_bytes": 126163,
+        "version": "8.5.1"
+      },
+      {
+        "filename": "diffusers-0.43.0-py3-none-any.whl",
+        "name": "diffusers",
+        "sha256": "8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6",
+        "size_bytes": 6518637,
+        "version": "0.43.0"
+      },
+      {
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "name": "h11",
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "size_bytes": 37515,
+        "version": "0.16.0"
+      },
+      {
+        "filename": "hf_xet-1.8.0-cp312-cp312-linux_x86_64.whl",
+        "name": "hf-xet",
+        "sha256": "0f81e11dbf3278e4532aa5fd673603e6f292eb0f8fe75f5ebb52d6ce2e44c62c",
+        "size_bytes": 6040985,
+        "version": "1.8.0"
+      },
+      {
+        "filename": "httpcore2-2.17.0-py3-none-any.whl",
+        "name": "httpcore2",
+        "sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f",
+        "size_bytes": 86100,
+        "version": "2.17.0"
+      },
+      {
+        "filename": "httpx2-2.17.0-py3-none-any.whl",
+        "name": "httpx2",
+        "sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+        "size_bytes": 100259,
+        "version": "2.17.0"
+      },
+      {
+        "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+        "name": "huggingface-hub",
+        "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+        "size_bytes": 863578,
+        "version": "2.5.0"
+      },
+      {
+        "filename": "idna-3.20-py3-none-any.whl",
+        "name": "idna",
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "size_bytes": 69583,
+        "version": "3.20"
+      },
+      {
+        "filename": "importlib_metadata-10.1.0-py3-none-any.whl",
+        "name": "importlib-metadata",
+        "sha256": "cf45ce66a929c64e994185a809c04840d0501db17e663810d993d0f4829265c7",
+        "size_bytes": 32221,
+        "version": "10.1.0"
+      },
+      {
+        "filename": "kernels-0.19.1-cp312-cp312-linux_x86_64.whl",
+        "name": "kernels",
+        "sha256": "6a44e11f4e99ee3598815b7936948674ff8e4fe95ddb6afeb0cf5f8691e822e4",
+        "size_bytes": 2229023,
+        "version": "0.19.1"
+      },
+      {
+        "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+        "name": "markdown-it-py",
+        "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+        "size_bytes": 96951,
+        "version": "4.3.0"
+      },
+      {
+        "filename": "mdurl-0.1.2-py3-none-any.whl",
+        "name": "mdurl",
+        "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "size_bytes": 9979,
+        "version": "0.1.2"
+      },
+      {
+        "filename": "pillow-13.0.0-cp312-cp312-linux_x86_64.whl",
+        "name": "pillow",
+        "sha256": "98362ec98a221a27d218b7b7a773199fd7cde9e3d96f004e4770b659ca483d5c",
+        "size_bytes": 566976,
+        "version": "13.0.0"
+      },
+      {
+        "filename": "pydantic-2.14.4-py3-none-any.whl",
+        "name": "pydantic",
+        "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+        "size_bytes": 494865,
+        "version": "2.14.4"
+      },
+      {
+        "filename": "pydantic_core-2.50.5-cp312-cp312-linux_x86_64.whl",
+        "name": "pydantic-core",
+        "sha256": "5bd2a1248d821aa2f2e4f0caf61a972a885ed0976cfe70a38bf950d5c21a8bb1",
+        "size_bytes": 2183190,
+        "version": "2.50.5"
+      },
+      {
+        "filename": "pygments-2.21.0-py3-none-any.whl",
+        "name": "pygments",
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "size_bytes": 1250147,
+        "version": "2.21.0"
+      },
+      {
+        "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "name": "pyyaml",
+        "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+        "size_bytes": 849249,
+        "version": "6.0.4"
+      },
+      {
+        "filename": "regex-2026.11.30-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "name": "regex",
+        "sha256": "cb443e16e74e00bd1700e2460a7224a25cbfb4b22a6f9119d6f4e257c3942ca9",
+        "size_bytes": 821020,
+        "version": "2026.11.30"
+      },
+      {
+        "filename": "requests-2.34.2-py3-none-any.whl",
+        "name": "requests",
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+        "size_bytes": 73075,
+        "version": "2.34.2"
+      },
+      {
+        "filename": "rich-15.0.0-py3-none-any.whl",
+        "name": "rich",
+        "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+        "size_bytes": 310654,
+        "version": "15.0.0"
+      },
+      {
+        "filename": "safetensors-0.9.0rc1-cp312-cp312-linux_x86_64.whl",
+        "name": "safetensors",
+        "sha256": "3abe22fb9ba4b0109eec7545106e0adc4e9237d2beee99aed3177e13d75c6393",
+        "size_bytes": 576538,
+        "version": "0.9.0rc1"
+      },
+      {
+        "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+        "name": "shellingham",
+        "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+        "size_bytes": 9755,
+        "version": "1.5.4"
+      },
+      {
+        "filename": "tokenizers-0.23.3-cp312-cp312-linux_x86_64.whl",
+        "name": "tokenizers",
+        "sha256": "d5f7b6d5c000614b79316013a3f57f95774c6820f59fbb3f4ec3d3d6b5c71a3c",
+        "size_bytes": 3493790,
+        "version": "0.23.3"
+      },
+      {
+        "filename": "tomlkit-0.15.3-py3-none-any.whl",
+        "name": "tomlkit",
+        "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+        "size_bytes": 55467,
+        "version": "0.15.3"
+      },
+      {
+        "filename": "tqdm-4.70.1-py3-none-any.whl",
+        "name": "tqdm",
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+        "size_bytes": 80199,
+        "version": "4.70.1"
+      },
+      {
+        "filename": "transformers-5.25.0-py3-none-any.whl",
+        "name": "transformers",
+        "sha256": "8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52",
+        "size_bytes": 13761841,
+        "version": "5.25.0"
+      },
+      {
+        "filename": "truststore-0.10.5-py3-none-any.whl",
+        "name": "truststore",
+        "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+        "size_bytes": 19017,
+        "version": "0.10.5"
+      },
+      {
+        "filename": "typer-0.29.3-py3-none-any.whl",
+        "name": "typer",
+        "sha256": "1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c",
+        "size_bytes": 121082,
+        "version": "0.29.3"
+      },
+      {
+        "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+        "name": "typing-inspection",
+        "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+        "size_bytes": 14874,
+        "version": "0.4.5"
+      },
+      {
+        "filename": "urllib3-2.8.0-py3-none-any.whl",
+        "name": "urllib3",
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+        "size_bytes": 135717,
+        "version": "2.8.0"
+      },
+      {
+        "filename": "zipp-4.1.2-py3-none-any.whl",
+        "name": "zipp",
+        "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+        "size_bytes": 10581,
+        "version": "4.1.2"
+      }
+    ],
+    "replaced_by_conda": [
+      "filelock",
+      "fsspec",
+      "jinja2",
+      "markupsafe",
+      "mpmath",
+      "networkx",
+      "numpy",
+      "packaging",
+      "setuptools",
+      "sympy",
+      "torch",
+      "typing-extensions"
+    ],
+    "replaced_by_conda_count": 12,
+    "requirements_python_abi": "3.12.16",
+    "reused_wheel_count": 36,
+    "requirements_sha256": "e4c1d662230531adca0d6d1120fe88d2222b1f3e4fd57424866891a5915e7799"
+  },
+  "standalone_diffusers_smoke": {
+    "result": "PASS",
+    "success": "CPU, batch 1, synthetic mannequin, garment mask. Output and final composite cleared; pixels outside mask identical.",
+    "refusal_test": "The first true inference was rejected by the checker; no result image was written.",
+    "learned_checker_tensors": 396,
+    "pipeline_load_seconds": 5.98,
+    "inference_and_composite_check_seconds": 42.05,
+    "peak_rss_kib": 9947840,
+    "synthetic_image_sha256": "4261c51fcfa7c1bee4150aefb6392906347e060216ae98d89568c7d9c6f90a54"
+  }
 }
