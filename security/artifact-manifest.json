@@ -139,6 +139,10 @@
         "remaining_gate": "Rust SBOM advisory patch/applicability evidence and actual checker load; no worker or engine installation",
         "torch_2_15_cpu": "Verified byte hash and PEP 658 metadata; runtime audit pending",
         "rehashed_existing_model_and_checker": true
+      },
+      "rust_remediation": {
+        "manifest": "security/rust-remediation.json",
+        "status": "THREE_COMPONENT_SMOKES_PASS_ENGINE_BLOCKED"
       }
     }
   },

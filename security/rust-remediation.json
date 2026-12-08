@@ -1,0 +1,301 @@
+{
+  "status": "INDEPENDENT_BUILDS_PASS_FULL_ENGINE_BLOCKED",
+  "toolchain": {
+    "origin": "Signed Debian trixie-backports indexes; extracted .deb without installation or privilege escalation",
+    "rustc": "1.98.1",
+    "cargo": "1.98.1",
+    "inrelease_sha256": "22812e81e6df1e69f5032c42660d7ac8fb9ef57306da4f7d639638d4fb5b48cd",
+    "packages_index_sha256": "52daa1f5768518210a1309658dabcb32aaae9ad995bf99757ff486fdbef4c08e",
+    "verified_debs": [
+      {
+        "Package": "cargo",
+        "Source": "rustc",
+        "Version": "1.98.1+dfsg1-1~bpo13+1",
+        "Depends": "libc6 (>= 2.39), libcurl4t64 (>= 7.28.0), libgcc-s1 (>= 4.2), libgit2-1.9 (>= 1.9.0), libsqlite3-0 (>= 3.24.0), libssh2-1t64 (>= 1.2.5), libssl3t64 (>= 3.0.0), rustc (= 1.98.1+dfsg1-1~bpo13+1), binutils, gcc | clang | c-compiler",
+        "Filename": "pool/main/r/rustc/cargo_1.98.1+dfsg1-1~bpo13+1_amd64.deb",
+        "Size": "7588740",
+        "SHA256": "3e438ef0972c92eb4da42908c4443a5497a4b57ee600f70b4ccaf0f42d047052",
+        "Architecture": "amd64",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/r/rustc/cargo_1.98.1+dfsg1-1~bpo13+1_amd64.deb"
+      },
+      {
+        "Package": "libstd-rust-1.98",
+        "Source": "rustc",
+        "Version": "1.98.1+dfsg1-1~bpo13+1",
+        "Depends": "libc6 (>= 2.39), libgcc-s1 (>= 4.2), libllvm22, libstdc++6 (>= 13.1)",
+        "Filename": "pool/main/r/rustc/libstd-rust-1.98_1.98.1+dfsg1-1~bpo13+1_amd64.deb",
+        "Size": "21604184",
+        "SHA256": "81c412cf64b65e90f62fb18ef8ed9d7420a4c2e23e9748132af5508438aa2d56",
+        "Architecture": "amd64",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/r/rustc/libstd-rust-1.98_1.98.1+dfsg1-1~bpo13+1_amd64.deb"
+      },
+      {
+        "Package": "libstd-rust-dev",
+        "Source": "rustc",
+        "Version": "1.98.1+dfsg1-1~bpo13+1",
+        "Depends": "libstd-rust-1.98 (= 1.98.1+dfsg1-1~bpo13+1)",
+        "Filename": "pool/main/r/rustc/libstd-rust-dev_1.98.1+dfsg1-1~bpo13+1_amd64.deb",
+        "Size": "36976508",
+        "SHA256": "782eff5d04712b8000220f49d3362e678504252082dddd7a830d81d4a05966ff",
+        "Architecture": "amd64",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/r/rustc/libstd-rust-dev_1.98.1+dfsg1-1~bpo13+1_amd64.deb"
+      },
+      {
+        "Package": "rustc",
+        "Version": "1.98.1+dfsg1-1~bpo13+1",
+        "Depends": "libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstd-rust-dev (= 1.98.1+dfsg1-1~bpo13+1), gcc, libc-dev, binutils (>= 2.26)",
+        "Filename": "pool/main/r/rustc/rustc_1.98.1+dfsg1-1~bpo13+1_amd64.deb",
+        "Size": "4318712",
+        "SHA256": "1f278b112eb84e29824678c7de11ae9486765203565ad49d0de03a8d52be3dd2",
+        "Architecture": "amd64",
+        "repo": "backports",
+        "url": "https://deb.debian.org/debian/pool/main/r/rustc/rustc_1.98.1+dfsg1-1~bpo13+1_amd64.deb"
+      },
+      {
+        "Package": "libllvm22",
+        "Source": "llvm-toolchain-22",
+        "Version": "1:22.1.8-1~deb13u5",
+        "Depends": "libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 4.3), libstdc++6 (>= 12), libxml2 (>= 2.7.4), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)",
+        "Filename": "pool/main/l/llvm-toolchain-22/libllvm22_22.1.8-1~deb13u5_amd64.deb",
+        "Size": "29478960",
+        "SHA256": "2b299d0615054df8cf0bd9f99b51bad1c4595ee4fa6cda61c060176f90950566",
+        "Architecture": "amd64",
+        "repo": "stable",
+        "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-22/libllvm22_22.1.8-1~deb13u5_amd64.deb"
+      }
+    ]
+  },
+  "isolation": "seccomp denies socket/connect/io_uring, permits only AF_UNIX socketpair for local Rust subprocess IPC; empty credential environment; source replacement by checked local vendor",
+  "native_builds": {
+    "safetensors": {
+      "source": {
+        "filename": "safetensors-0.9.0rc1.tar.gz",
+        "size_bytes": 354903,
+        "sha256": "8a70d139a45d71557e116339f5115afe88af2d80b08701c31ce0478d5bfc8d93",
+        "url": "https://files.pythonhosted.org/packages/60/82/5c68745e51b3e7432c5932c7d4f87a9b134dfe4fb81026aa70558ffeb1c1/safetensors-0.9.0rc1.tar.gz",
+        "release_commit": "659534d9cbd0f40b8463b2e090aee6d979ee8351"
+      },
+      "upstream_cargo_lock_sha256": "58bc2639bb53f4548690a938e14f2a6b4a6d52fadbbef204bbd4b6d683b1e582",
+      "cargo_lock": "security/rust-locks/safetensors-0.9.0rc1.Cargo.lock",
+      "cargo_lock_sha256": "fcfb172b6b4ed98a881a028f7079133aaae0aac8f1d45bca74cce9946053436b",
+      "cargo_lock_updates": {
+        "serde_json": [
+          "1.0.151",
+          "1.0.157"
+        ],
+        "rustix": [
+          "1.1.4",
+          "1.1.6"
+        ]
+      },
+      "build_features": [
+        "pyo3/extension-module"
+      ],
+      "wheel": {
+        "filename": "safetensors-0.9.0rc1-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 576538,
+        "sha256": "3abe22fb9ba4b0109eec7545106e0adc4e9237d2beee99aed3177e13d75c6393",
+        "record_members_verified": 15
+      },
+      "elf": {
+        "filename": "libsafetensors_rust.so",
+        "size_bytes": 1461824,
+        "sha256": "01f5bf9fb56c71101997f78aca4c3b85696fd25753a15d0ca4cfdbc7bafcae18",
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath_runpath": "none"
+      },
+      "sbom": {
+        "filename": "safetensors-built.cdx.json",
+        "size_bytes": 20232,
+        "sha256": "4694446789d88233084294bedb8db0e3f102c91ef970235886d4af406445f539",
+        "components": 35
+      },
+      "osv_scope": 45,
+      "osv_matches": [],
+      "status": "PASS_ISOLATED_COMPONENT_SMOKE",
+      "reproducible_elf": true,
+      "advisory_resolution": {
+        "FIXED": [
+          "GHSA-36hh-v3qg-5jq4",
+          "GHSA-chgr-c6px-7xpp",
+          "RUSTSEC-2026-0176",
+          "RUSTSEC-2026-0177",
+          "RUSTSEC-2026-0186",
+          "RUSTSEC-2026-0486",
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650"
+        ],
+        "pins": {
+          "pyo3": "0.29.2",
+          "memmap2": "0.9.11",
+          "serde_json": "1.0.157",
+          "rustix": "1.1.6"
+        }
+      }
+    },
+    "tokenizers": {
+      "source": {
+        "filename": "tokenizers-0.23.3.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz",
+        "size_bytes": 385286,
+        "sha256": "cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438",
+        "source_dir": "tokenizers-0.23.3"
+      },
+      "upstream_cargo_lock_sha256": "afcedf7f2ebe008b068d7afd25e77f7d9d8e433c24153bc35a1eb5611083ee5b",
+      "cargo_lock": "security/rust-locks/tokenizers-0.23.3.Cargo.lock",
+      "cargo_lock_sha256": "4860a716b81225036640d9b4bfdaf90701a5cfaee9f53a3ff67d29c8177f1e97",
+      "cargo_lock_updates": {
+        "pin-project-lite": [
+          "0.2.17 (yanked)",
+          "0.2.19"
+        ],
+        "serde_json": [
+          "1.0.151",
+          "1.0.157"
+        ],
+        "rustix": [
+          "1.1.4",
+          "1.1.6"
+        ],
+        "tokio": [
+          "1.53.1",
+          "1.53.3"
+        ]
+      },
+      "build_features": [
+        "pyo3/extension-module",
+        "abi3"
+      ],
+      "wheel": {
+        "filename": "tokenizers-0.23.3-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 3493790,
+        "sha256": "d5f7b6d5c000614b79316013a3f57f95774c6820f59fbb3f4ec3d3d6b5c71a3c",
+        "record_members_verified": 33
+      },
+      "elf": {
+        "filename": "libtokenizers.so",
+        "size_bytes": 11020880,
+        "sha256": "9b7d50333201168c1464e13bb8f6eb039ec1fd140141e6542f0a6fbcfbb7ab2a",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath_runpath": "none"
+      },
+      "sbom": {
+        "filename": "tokenizers-built.cdx.json",
+        "size_bytes": 73472,
+        "sha256": "9eab4963b43f0225bb4842b8c169d157fe6a1632c49c8dad5bba2add6f286c52",
+        "components": 124
+      },
+      "osv_scope": 131,
+      "osv_matches": [
+        {
+          "package": {
+            "ecosystem": "crates.io",
+            "name": "paste"
+          },
+          "version": "1.0.15",
+          "advisories": [
+            "RUSTSEC-2024-0436"
+          ]
+        }
+      ],
+      "status": "PASS_ISOLATED_COMPONENT_SMOKE",
+      "reproducible_elf": "NOT CHECKED",
+      "advisory_resolution": {
+        "FIXED": [
+          "RUSTSEC-2026-0386",
+          "RUSTSEC-2026-0486",
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650"
+        ],
+        "maintenance_notice": "RUSTSEC-2024-0436 on paste; proc-macro build input, informational no unsafe API claimed",
+        "bundled_native": {
+          "Oniguruma": "6.9.10 from onig_sys 69.9.3; publisher GitHub advisory listing checked"
+        }
+      }
+    },
+    "pydantic-core": {
+      "source": {
+        "filename": "pydantic_core-2.50.5.tar.gz",
+        "url": "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz",
+        "size_bytes": 523285,
+        "sha256": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+        "source_dir": "pydantic_core-2.50.5"
+      },
+      "upstream_cargo_lock_sha256": "1ddf927d1c3788643c4b92a25060ef5bea64d0b081bda7c517193fb531506444",
+      "cargo_lock": "security/rust-locks/pydantic_core-2.50.5.Cargo.lock",
+      "cargo_lock_sha256": "cc03efc977d298c64380fe9711398bd40384fb992d9be0969074828ec07b6b5f",
+      "cargo_lock_updates": {
+        "serde_json": [
+          "1.0.151",
+          "1.0.157"
+        ],
+        "url": [
+          "2.5.8",
+          "2.5.9"
+        ],
+        "form_urlencoded": [
+          "1.2.2",
+          "1.2.3"
+        ]
+      },
+      "build_features": [
+        "pyo3/extension-module"
+      ],
+      "wheel": {
+        "filename": "pydantic_core-2.50.5-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 2183190,
+        "sha256": "5bd2a1248d821aa2f2e4f0caf61a972a885ed0976cfe70a38bf950d5c21a8bb1",
+        "record_members_verified": 11
+      },
+      "elf": {
+        "filename": "lib_pydantic_core.so",
+        "size_bytes": 5412944,
+        "sha256": "bd63320cbd6130ecd5d1e3c389b43a05a179611fc4c51a6e7bfb2e641ec846b5",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath_runpath": "none"
+      },
+      "sbom": {
+        "filename": "pydantic-built.cdx.json",
+        "size_bytes": 52949,
+        "sha256": "eee99e3210461f5c273b43b946d192e88e5679830f9453580cb730fee21b5713",
+        "components": 88
+      },
+      "osv_scope": 87,
+      "osv_matches": [],
+      "status": "PASS_ISOLATED_COMPONENT_SMOKE",
+      "reproducible_elf": "NOT CHECKED",
+      "advisory_resolution": {
+        "FIXED": [
+          "RUSTSEC-2026-0592",
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650"
+        ]
+      }
+    }
+  },
+  "full_engine_gate": "BLOCKED: hf-xet and kernels remain required by active Linux metadata. Full checkpoint, CLIP and inference not run.",
+  "pypi_api_compatibility": "Static inspection of Diffusers and Transformers import surfaces matched safetensors RC. Runtime integration pending.",
+  "held_build_tool": {
+    "name": "maturin",
+    "version": "1.16.0",
+    "reason": "Embedded SBOM includes affected zip and serde_json releases; direct Cargo build and deterministic standard-library wheel assembly used."
+  }
+}
