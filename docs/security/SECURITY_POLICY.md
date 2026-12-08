@@ -4,8 +4,16 @@
 - Theo V3.3, workflow DRAFT chỉ có trong tài liệu hoặc test. Production từ chối gửi job trước khi có workflow và checkpoint đã xác minh. M1B vẫn chặn phát hành và triển khai PC.
 - Dùng nguồn chính thức và phiên bản đã khóa. Giữ TLS verification, kiểm tra hash/chữ ký khi có. Không chạy script tải trực tiếp, installer không rõ nguồn, custom nodes hoặc model pickle.
 - Repository Public đã được duyệt. Giữ ảnh, log riêng tư, secret, wheel, binary, model và venv ngoài Git/CI. Kiểm tra diff, tệp staged và phạm vi lịch sử liên quan trước mọi push. Chỉ dùng quyền GitHub đã cấp và tuân thủ quy tắc nhánh, PR và review bắt buộc khi tích hợp.
-- Xin duyệt trước khi tải artifact mới, cài/đổi dependency, chạy mã ngoài lần đầu, mở mạng, dùng tài nguyên trả phí, đổi kiến trúc lớn, quyền hoặc visibility và phát hành. Việc tải, cài/chạy và kiểm thử GPU trên PC phải được duyệt theo các cổng riêng.
+- Tuân thủ cơ chế tự chủ V4.0 và cổng kiểm tra tự động dưới đây. Chủ sở hữu duyệt riêng việc cấp quyền nền tảng, phát sinh chi phí ngoài phạm vi, tải hoặc cài/chạy trên PC, kiểm thử GPU mục tiêu và phát hành Stable Release. Giữ nguyên quyền tài khoản và visibility.
 - Không thay thiết lập Windows, Defender, Firewall, SmartScreen, UAC, driver hoặc cấp quyền quản trị để chạy app. Xem [kế hoạch Windows](../INSTALL_WINDOWS.md).
+
+## Cổng tự động Codex Cloud V4.0
+
+Từ ngày 2026-12-08, chủ sở hữu cho phép tự động nghiên cứu, tải từ nguồn chính thức trong allowlist, xác minh, cài đặt cách ly và kiểm thử trên Codex Cloud. Áp dụng theo thứ tự nghiên cứu → tải staging → xác minh → audit → cài cách ly → kiểm thử → commit → push. Quy trình thay các lượt xin duyệt artifact và thực thi Cloud trong V3.0–V3.3. Giữ các cổng triển khai PC, Windows/GPU mục tiêu và stable release riêng. [Quy trình artifact](ARTIFACT_VERIFICATION.md)
+
+- Trước cài hoặc chạy artifact, chốt publisher, revision, size, SHA-256 đối chiếu, license, lock dependency bắc cầu, advisory và kiểm tra nội dung. Ghi bằng chứng trong security manifest. Thiếu bằng chứng hoặc có rủi ro nghiêm trọng thì giữ artifact ngoài runtime, cách ly và tìm phương án thay thế.
+- Chạy với quyền tối thiểu, thư mục và môi trường cách ly, không credential hoặc dữ liệu cá nhân, chặn Internet khi kiểm thử không cần mạng. Engine local chỉ bind loopback. Chỉ nạp weights safetensors đã xác minh, giữ kiểm soát nội dung và safety checker của engine. Không chạy remote code, unsafe pickle hoặc custom nodes chưa xác minh.
+- Thay dependency hoặc engine trong phạm vi MVP chỉ sau khi xác minh an toàn, tương thích model, safety checker và contract backend. Chỉ một engine production. Khi mốc đạt tiêu chí, rà diff và dữ liệu công khai rồi tiếp tục qua quy trình Git đã cấp quyền. Một blocker chỉ dừng phần liên quan.
 
 ## Kiểm soát tệp desktop M4
 
@@ -17,4 +25,4 @@ Trước từng job, người dùng xác nhận có quyền và sự đồng thu
 
 ## Xử lý sự cố và báo cáo
 
-Khi gặp checksum sai, chữ ký lỗi, secret bị lộ, artifact đáng ngờ, truy cập bất ngờ hoặc lỗ hổng nghiêm trọng, dừng thao tác liên quan, giữ bằng chứng trong phạm vi được phép và báo riêng cho chủ sở hữu. Báo revision, thành phần, triệu chứng, phạm vi và đề xuất xử lý đã lược bỏ dữ liệu nhạy cảm. Không chạy lại artifact, khôi phục file cách ly hoặc tự xóa bằng chứng. Nếu secret từng được commit, dừng phát hành và phối hợp thu hồi/đổi secret trước khi xử lý lịch sử. Chờ quyết định của chủ sở hữu để tiếp tục công việc liên quan.
+Khi gặp checksum sai, chữ ký lỗi, secret bị lộ, artifact đáng ngờ, truy cập bất ngờ hoặc lỗ hổng nghiêm trọng, dừng thao tác liên quan, giữ bằng chứng và báo riêng cho chủ sở hữu. Báo revision, thành phần, triệu chứng, phạm vi và hướng xử lý đã lược bỏ dữ liệu nhạy cảm. Không chạy lại artifact, khôi phục file cách ly hoặc tự xóa bằng chứng. Chủ động tìm phương án an toàn và tiếp tục phần độc lập. Nếu secret từng được commit, dừng phát hành và phối hợp thu hồi/đổi secret trước khi xử lý lịch sử. Nếu cần quyền nền tảng, chi phí hoặc quyết định về rủi ro hay license chưa giải quyết được, báo chủ sở hữu.
