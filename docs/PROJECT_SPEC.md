@@ -13,7 +13,7 @@ Local Fashion AI (LFA) là ứng dụng chỉnh sửa trang phục bằng text-b
 
 ## Phát triển cloud theo V3.2
 
-Chủ sở hữu chấp thuận giữ repository GitHub ở chế độ Public. Codex có thể tự động commit, push và cập nhật main sau khi đạt tiêu chí milestone, rà soát dữ liệu công khai và tuân thủ quy tắc nhánh. Milestone kế tiếp chỉ bắt đầu khi xác minh milestone trước đã tích hợp trên remote main. Tải artifact mới, cài/chạy lần đầu và triển khai trên PC cần phê duyệt riêng.
+Chủ sở hữu chấp thuận giữ repository GitHub ở chế độ Public. Codex có thể tự động commit, push và cập nhật main sau khi đạt tiêu chí milestone, rà soát dữ liệu công khai và tuân thủ quy tắc nhánh. Milestone kế tiếp chỉ bắt đầu khi xác minh milestone trước đã tích hợp trên remote main. V4.0 cho phép tự tải, xác minh, cài và chạy trong Codex Cloud theo cổng bảo mật. Triển khai PC, quyền nền tảng mới và stable release vẫn cần phê duyệt riêng. [Security Policy](security/SECURITY_POLICY.md)
 
 ## Runtime mục tiêu
 
