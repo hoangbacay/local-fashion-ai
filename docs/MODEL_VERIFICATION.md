@@ -20,12 +20,12 @@
 | Chữ ký commit | **OWNER_SUPPLIED_METADATA**. Chủ sở hữu ghi nhận Hub hiển thị **Verified** cho commit `c36740b`. Xác minh chữ ký, danh tính người ký, nguồn gốc đầy đủ và SHA-256 của bytes tải là các kiểm tra riêng. |
 | Giấy phép | **DECLARED AT PINNED REVISION**. Khai báo CreativeML OpenRAIL-M trên cây và con trỏ LFS cùng revision gắn điều khoản khai báo với đúng filename và digest ở mức metadata. Văn bản CompVis quy định giới hạn mục đích sử dụng. Khi phân phối lại, cần chuyển giao giấy phép và thông báo gốc, giữ các hạn chế sử dụng và ghi chú nếu đã sửa tệp. Rà soát áp dụng cho cách dùng và phát hành thực tế vẫn chờ trước khi nạp hoặc phân phối. [Toàn văn từ CompVis](https://huggingface.co/spaces/CompVis/stable-diffusion-license/blob/main/license.txt) · [Văn bản đã đối chiếu qua GitHub](https://github.com/CompVis/stable-diffusion/blob/main/LICENSE) · [Model card tham chiếu](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) · [Bản lưu model card RunwayML](https://archive.ph/OqBQR) |
 
-**Chủ sở hữu đã duyệt có điều kiện** tải đúng một checkpoint Comfy-Org Base vào staging Codex Cloud để kiểm tra tĩnh. Bằng chứng con trỏ, quan hệ slug, digest đối chiếu và khai báo giấy phép tại revision đáp ứng phần nhận diện và rà soát điều khoản cho phạm vi này. Tải **BLOCKED** theo chính sách egress hiện tại. Phê duyệt chỉ bao gồm tệp đã định danh và kiểm tra tĩnh. [URL ứng viên tại revision](https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors) · [URL slug cũ được Comfy-Org ghim](https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors)
+**Ứng viên ưu tiên theo V4.0** là checkpoint Comfy-Org Base tại revision đã khóa. Bằng chứng con trỏ, quan hệ slug, digest đối chiếu và khai báo giấy phép đáp ứng phần nhận diện và rà soát điều khoản tại staging. Tải **BLOCKED** theo chính sách egress hiện tại. [URL ứng viên tại revision](https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors) · [URL slug cũ được Comfy-Org ghim](https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors)
 
 - **Host khởi đầu đã biết** là `huggingface.co` qua HTTPS cổng 443, giới hạn ở đường dẫn `/resolve/` của đúng artifact và revision trên. Kiểm tra ngày 2026-12-07 xác nhận policy Restricted đang được thực thi và host này vẫn ngoài allowlist hiệu lực.
 - **Host chuyển hướng của artifact: NOT VERIFIED.** Chuyển hướng slug do chủ sở hữu cung cấp là của trang `/tree/`. Host phục vụ bytes tại `/resolve/` và mọi hop còn phải được xác nhận rồi đối chiếu với quyền mạng hiện có trước khi theo redirect. Phạm vi cần thiết là host khởi đầu và chỉ các host chuyển hướng đã xác nhận cho đúng tệp. Phiên này giữ nguyên allowlist và chưa gửi request tới Hub.
 - **Staging sẵn sàng.** `/workspace/scratch/lfa-m1b-model` ngoài Git, quyền `0700`, trống và còn khoảng 58,7 GiB tại lần đo ngày 2026-12-07. Cùng workspace đã giữ Git source ComfyUI và các wheel qua các phiên. Đã kiểm tra lại Git tree và `git fsck --strict`, băm lại đủ 79 wheel M1B và Pillow Linux tái sử dụng. Đây là bằng chứng lưu giữ trong workspace hiện hành. Chưa xác minh lưu giữ khi thay hoặc tái tạo môi trường.
-- **Sau khi đủ điều kiện tải**, đối chiếu 4.265.146.304 byte và SHA-256 cả tệp. Đọc độ dài header little-endian có giới hạn và JSON metadata, kiểm tra dtype, shape và vùng byte tương ứng. Từ chối key trùng, offsets ngoài payload hoặc tensor chồng lấn. Dùng số kênh đầu vào trong shape của `input_blocks.0.0.weight` nếu nhận diện được key, kết hợp nhóm keys UNet, VAE và text encoder để phân loại kiến trúc tĩnh. Sau khi hoàn tất thì báo chủ sở hữu thu hồi host tạm. Nạp model, graph thử nghiệm, cài runtime và inference cần phê duyệt thực thi riêng. [Model detection tại pin ComfyUI](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/comfy/model_detection.py#L1257-L1275)
+- **Sau khi đủ điều kiện tải**, đối chiếu 4.265.146.304 byte và SHA-256 cả tệp. Đọc độ dài header little-endian có giới hạn và JSON metadata, kiểm tra dtype, shape và vùng byte tương ứng. Từ chối key trùng, offsets ngoài payload hoặc tensor chồng lấn. Dùng số kênh đầu vào trong shape của `input_blocks.0.0.weight` nếu nhận diện được key, kết hợp nhóm keys UNet, VAE và text encoder để phân loại kiến trúc tĩnh. Sau khi hoàn tất thì báo chủ sở hữu thu hồi host tạm. Nạp model và chạy inference trên Cloud chỉ sau khi model, graph và runtime qua cổng V4.0. [Model detection tại pin ComfyUI](https://github.com/Comfy-Org/ComfyUI/blob/4ff9e8438fef74e5953a852e9ce22b738f0c837a/comfy/model_detection.py#L1257-L1275)
 
 Attachment A giới hạn các mục đích như hoạt động trái pháp luật và hành vi gây hại trẻ vị thành niên. LFA quản lý giấy phép weights riêng với giấy phép mã ứng dụng. [Điều khoản CompVis](https://github.com/CompVis/stable-diffusion/blob/main/LICENSE#L42-L69)
 
@@ -55,15 +55,22 @@ Attachment A giới hạn các mục đích như hoạt động trái pháp lu�
 | `RUNTIME_VERIFIED` | **NOT VERIFIED**. Chưa nạp checkpoint trên ComfyUI thật. |
 | `GPU_INFERENCE_VERIFIED` | **NOT VERIFIED**. Chưa thử inference trên Windows 11 hoặc GTX 1660 SUPER 6 GB. |
 
-## Điều kiện mở cổng model
+## Điều kiện mở cổng model V4.0
 
-1. Áp dụng phê duyệt tải tĩnh cho đúng artifact sau khi xác minh toàn bộ tuyến được phép, staging đủ dung lượng và việc tải nằm trong phạm vi chi phí đã duyệt. Giữ các nhãn bằng chứng về license và provenance theo phạm vi đã kiểm tra.
-2. Kiểm tra kích thước và SHA-256 sau tải, phân tích header safetensors, tensor name/shape, dtype và offset. Giữ quy tắc safetensors-only và không dùng remote code, pickle hay tệp chuyển đổi từ pickle.
-3. Xin duyệt riêng trước khi nạp model, thay đổi graph hoặc chạy thử. Dùng ảnh tổng hợp và mask kiểm soát trên runtime được cấp quyền. Chỉ kết luận tương thích Windows/GPU khi có kiểm thử tương ứng. [Quy trình artifact](security/ARTIFACT_VERIFICATION.md)
+1. Tự tải đúng artifact khi toàn bộ tuyến HTTPS thuộc allowlist, staging đủ dung lượng và việc tải nằm trong phạm vi chi phí hiện có. Snapshot mạng ngày 2026-12-08 ghi `huggingface.co` ngoài allowlist. Host chuyển hướng chưa xác minh. Hồ sơ license và provenance giữ bằng chứng theo phạm vi đã kiểm tra.
+2. Dùng trình kiểm tra Python chuẩn bên dưới trên tệp local sau khi tải. Trình kiểm tra băm luồng, giới hạn header 8 MiB cho profile SD, kiểm tra kiểu tensor và vùng payload, báo dấu hiệu UNet/VAE/text encoder. Kết quả cấu trúc chỉ là một phần của cổng model.
+3. Khi cả model, graph và runtime đạt cổng tự động V4.0, chạy thử cách ly ở Cloud với ảnh và mask tổng hợp. Windows 11 và GPU mục tiêu vẫn cần duyệt triển khai PC và kiểm thử thực tế. [Quy trình artifact](security/ARTIFACT_VERIFICATION.md)
+
+```sh
+PYTHONPATH=src python3 -B -m local_fashion_ai.model_verification \
+  /workspace/scratch/lfa-m1b-model/v1-5-pruned-emaonly.safetensors \
+  --size 4265146304 \
+  --sha256 6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa
+```
 
 ## Đường ngắn nhất qua M1B
 
-1. Giữ phê duyệt tĩnh chỉ cho Comfy-Org Base đã định danh. Nếu chọn Base để chạy, cần duyệt graph nghiên cứu riêng. Graph inpainting chuyên dụng và mặc định production giữ ở cổng hiện tại. Nội dung thử nghiệm chỉ dùng nhân vật trưởng thành hư cấu hoặc mannequin.
+1. Ưu tiên đúng Comfy-Org Base đã định danh. Chọn graph masked img2img theo kiến trúc đã xác minh. Nội dung thử nghiệm chỉ dùng nhân vật trưởng thành hư cấu hoặc mannequin.
 2. Xác minh nhóm runtime CPU riêng để mở đường smoke khởi động và health. Tiếp tục thẩm định artifact model theo hồ sơ tải tĩnh ở trên trước khi chạy graph. [Contract engine](COMFYUI_CONTRACT.md)
-3. Khi tuyến tải được xác nhận và đủ quyền, dùng phê duyệt đã cấp để tải và kiểm tra tĩnh. Xác minh byte và safetensors header rồi xin duyệt riêng cài/chạy cô lập. Smoke test sớm trên CPU với ảnh tổng hợp chỉ khi khả năng tương thích được xác nhận. Kiểm tra localhost, timeout/cancel, cleanup và output trước khi xin quyền thử Windows 11/GPU.
+3. Khi model và runtime qua cổng V4.0, chạy smoke sớm trên CPU với ảnh tổng hợp. Kiểm tra localhost, timeout/cancel, cleanup và output trước khi xin quyền thử Windows 11/GPU.
 4. Với GTX 1660 SUPER 6 GB, đối chiếu PyTorch/CUDA, Windows driver và binary chính thức theo cấu hình thật. Chưa xác minh hiệu năng, fit VRAM, native runtime hoặc real inference. Giữ khóa production cho tới khi toàn bộ bằng chứng bắt buộc đạt.

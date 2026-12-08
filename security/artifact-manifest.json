@@ -1,5 +1,44 @@
 {
   "schema_version": 1,
+  "m1b_cloud_gate": {
+    "policy": "V4.0",
+    "date": "2026-12-08",
+    "engine": "ComfyUI",
+    "runtime_status": "BLOCKED",
+    "source": {
+      "commit": "4ff9e8438fef74e5953a852e9ce22b738f0c837a",
+      "tree": "f38afe1afbc9153f6aa6359973c9945b8adee412",
+      "git_integrity": "PASS",
+      "publisher_signature": "UNSIGNED"
+    },
+    "cpu_wheels": {
+      "inventory_manifest": "security/comfyui-cpu-candidate-metadata.json",
+      "inventory_sha256": "3a3beffd53966f072a2cda4acf254bbe6d02f3c52b30a31f2ae47ab9bdc2dd3b",
+      "wheel_hashes_verified": 79,
+      "reused_pillow_linux": true,
+      "blocked_artifact": {
+        "filename": "av-19.0.2-cp312-abi3-manylinux_2_28_x86_64.whl",
+        "sha256": "9c1da7aad0fa6c13b4a5c1e7985be0d13f8526a96284573acaf3d55ead6d3fe8",
+        "bundled_ffmpeg": "9.0.2",
+        "advisory": "CVE-2026-125204",
+        "status": "QUARANTINED",
+        "replacement": "NO VERIFIED OFFICIAL WHEEL"
+      }
+    },
+    "model": {
+      "repository": "Comfy-Org/stable-diffusion-1.5",
+      "revision": "c36740b77a55ec396ace7c8c26589cdf2b4bc3da",
+      "filename": "v1-5-pruned-emaonly.safetensors",
+      "expected_size_bytes": 4265146304,
+      "expected_sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "declared_license": "CreativeML OpenRAIL-M",
+      "network_status": "BLOCKED: huggingface.co outside enforced allowlist",
+      "provenance": "PARTIAL",
+      "artifact_bytes_verified": false,
+      "static_verifier": "src/local_fashion_ai/model_verification.py"
+    },
+    "real_inference": "NOT RUN"
+  },
   "artifacts": [
     {
       "name": "ruff",

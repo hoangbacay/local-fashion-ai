@@ -4,6 +4,7 @@
 | --- | --- |
 | Cloud-first, local-first | Đã xác định. S0–M6 làm trên cloud, M7 mới xác minh trực tiếp Windows/GPU khi được duyệt. |
 | GitHub Public và tự động hóa V3.2 | Chủ sở hữu chấp thuận giữ Public. Tự động commit, push và tích hợp có điều kiện sau test, rà soát bảo mật/diff và theo quy tắc nhánh. Kiểm chứng remote main trước khi bắt đầu mốc kế tiếp. Quyền này không thay đổi các cổng duyệt artifact, chi phí, PC và phát hành. |
+| Tự chủ Cloud V4.0 | Chủ sở hữu cho phép tự tải, xác minh, cài và chạy trên Codex Cloud khi qua cổng tự động. Đổi engine cần chứng minh an toàn, model, safety checker và khả năng dùng contract hiện có. Main nhận checkpoint chính sách tại `51aa1fd`. Các quyền nền tảng, chi phí ngoài phạm vi, PC và stable release có cổng riêng. [Security Policy](security/SECURITY_POLICY.md) |
 | Checkpoint V3.3 | Tích hợp M1A khi contract, kiểm thử và rà soát bảo mật đạt. M1B giữ cổng model, workflow và runtime. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main. SD 1.5 Base chỉ là phương án dự phòng chưa duyệt. |
 | MVP text-based inpainting | Đã xác định. Một adapter ComfyUI dùng native nodes. Mock chỉ dùng trong test. |
 | Engine M1B ngày 2026-12-07 | Chủ sở hữu chọn ComfyUI làm engine chính và giữ Diffusers ở mức phương án dự phòng. Mở đánh giá PyAV khi có release chính thức hoặc bằng chứng bản vá mới. Xác minh tĩnh model có cổng riêng và có thể thực hiện khi tuyến tải được duyệt. [So sánh engine](M1B_ENGINE_FEASIBILITY.md) · [Hồ sơ model](MODEL_VERIFICATION.md) |
