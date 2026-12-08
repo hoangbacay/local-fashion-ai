@@ -1,5 +1,7 @@
 # Xác minh model SD 1.5 theo V3.3
 
+> Cập nhật ngày 2026-12-08 về model, mạng và quyết định runtime. [Bằng chứng khôi phục V4.0](M1B_CLOUD_RECOVERY.md)
+
 **M1B BLOCKED · Workflow DRAFT · Inference NOT RUN.** Cloud áp dụng egress hạn chế và `huggingface.co` nằm ngoài allowlist hiệu lực. Đối chiếu độc lập dùng tài liệu Diffusers và mã nguồn ComfyUI công khai qua miền GitHub được phép. Các liên kết Hub bên dưới do chủ sở hữu cung cấp. Chưa đổi checkpoint mặc định, tải weights hoặc chạy inference. [Hợp đồng ComfyUI](COMFYUI_CONTRACT.md)
 
 ## Metadata do chủ sở hữu cung cấp
@@ -20,7 +22,7 @@
 | Chữ ký commit | **OWNER_SUPPLIED_METADATA**. Chủ sở hữu ghi nhận Hub hiển thị **Verified** cho commit `c36740b`. Xác minh chữ ký, danh tính người ký, nguồn gốc đầy đủ và SHA-256 của bytes tải là các kiểm tra riêng. |
 | Giấy phép | **DECLARED AT PINNED REVISION**. Khai báo CreativeML OpenRAIL-M trên cây và con trỏ LFS cùng revision gắn điều khoản khai báo với đúng filename và digest ở mức metadata. Văn bản CompVis quy định giới hạn mục đích sử dụng. Khi phân phối lại, cần chuyển giao giấy phép và thông báo gốc, giữ các hạn chế sử dụng và ghi chú nếu đã sửa tệp. Rà soát áp dụng cho cách dùng và phát hành thực tế vẫn chờ trước khi nạp hoặc phân phối. [Toàn văn từ CompVis](https://huggingface.co/spaces/CompVis/stable-diffusion-license/blob/main/license.txt) · [Văn bản đã đối chiếu qua GitHub](https://github.com/CompVis/stable-diffusion/blob/main/LICENSE) · [Model card tham chiếu](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) · [Bản lưu model card RunwayML](https://archive.ph/OqBQR) |
 
-**Ứng viên ưu tiên theo V4.0** là checkpoint Comfy-Org Base tại revision đã khóa. Bằng chứng con trỏ, quan hệ slug, digest đối chiếu và khai báo giấy phép đáp ứng phần nhận diện và rà soát điều khoản tại staging. Tải **BLOCKED** theo chính sách egress hiện tại. [URL ứng viên tại revision](https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors) · [URL slug cũ được Comfy-Org ghim](https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors)
+**Ứng viên ưu tiên theo V4.0** là checkpoint Comfy-Org Base tại revision đã khóa. Bằng chứng con trỏ, quan hệ slug, digest đối chiếu và khai báo giấy phép đáp ứng phần nhận diện và rà soát điều khoản tại staging. Tải và kiểm tra tĩnh **PASS** trên revision Cloud mới. [URL ứng viên tại revision](https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors) · [URL slug cũ được Comfy-Org ghim](https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors)
 
 - **Host khởi đầu đã biết** là `huggingface.co` qua HTTPS cổng 443, giới hạn ở đường dẫn `/resolve/` của đúng artifact và revision trên. Kiểm tra ngày 2026-12-07 xác nhận policy Restricted đang được thực thi và host này vẫn ngoài allowlist hiệu lực.
 - **HEAD bị chặn tại máy đang chạy.** Codex thấy revision cấu hình đã xuất bản mới hơn revision của instance hiện hành. Policy trên instance vẫn Restricted và không có `huggingface.co`. Kiểm tra đúng URL bằng HEAD không theo redirect trả `CONNECT 403` tại proxy, chưa nhận phản hồi HTTP của Hub. CDN **NOT VERIFIED**. Áp dụng revision đã xuất bản cho tác vụ nếu giao diện hỗ trợ. Nếu cần tác vụ mới, dùng checkpoint Git và kiểm tra lại staging trước khi tải lại artifact. Chỉ ghi hostname khi phát hiện redirect, giữ HTTPS và kiểm tra từng hop theo allowlist.
@@ -50,14 +52,14 @@ Attachment A giới hạn các mục đích như hoạt động trái pháp lu�
 | --- | --- |
 | `OWNER_SUPPLIED_METADATA` | **RECORDED**. Thông tin mirror, định dạng bị loại và metadata Base ở bảng trên. |
 | `INDEPENDENTLY_VERIFIED_METADATA` | **PARTIAL**. Mã Comfy-Org ghim đúng revision, filename và digest. Nguồn AUTOMATIC1111 đối chiếu digest RunwayML lịch sử. Kích thước, chuyển hướng, nhãn Verified và khai báo trên Hub có nguồn chủ sở hữu. |
-| `ARTIFACT_HASH_VERIFIED` | **NOT RUN**. Chưa tải artifact để tính SHA-256 tệp thực. |
-| `SOURCE_PROVENANCE_VERIFIED` | **PARTIAL**. Nguồn Comfy-Org, dấu vết RunwayML và con trỏ tại revision thống nhất digest kỳ vọng. Chữ ký và danh tính người ký chưa được xác minh độc lập. Nguồn gốc đầy đủ của artifact và bytes thực chờ xác minh riêng. |
+| `ARTIFACT_HASH_VERIFIED` | **PASS**. Tệp local khớp SHA-256 và kích thước đã ghim. Kiểm tra safetensors nhận 1.145 tensor và UNet 4 kênh. |
+| `SOURCE_PROVENANCE_VERIFIED` | **PARTIAL**. Nguồn Comfy-Org, dấu vết RunwayML và con trỏ tại revision thống nhất digest kỳ vọng. Chữ ký và danh tính người ký chưa được xác minh độc lập. Bytes thực đã khớp hash. Nguồn gốc đầy đủ và chữ ký vẫn cần bằng chứng độc lập. |
 | `RUNTIME_VERIFIED` | **NOT VERIFIED**. Chưa nạp checkpoint trên ComfyUI thật. |
 | `GPU_INFERENCE_VERIFIED` | **NOT VERIFIED**. Chưa thử inference trên Windows 11 hoặc GTX 1660 SUPER 6 GB. |
 
 ## Điều kiện mở cổng model V4.0
 
-1. Tự tải đúng artifact khi toàn bộ tuyến HTTPS thuộc allowlist, staging đủ dung lượng và việc tải nằm trong phạm vi chi phí hiện có. Snapshot mạng ngày 2026-12-08 ghi `huggingface.co` ngoài allowlist. Host chuyển hướng chưa xác minh. Hồ sơ license và provenance giữ bằng chứng theo phạm vi đã kiểm tra.
+1. Tự tải đúng artifact khi toàn bộ tuyến HTTPS thuộc allowlist, staging đủ dung lượng và việc tải nằm trong phạm vi chi phí hiện có. Revision Cloud mới đã truy cập được `huggingface.co` và xác minh host chuyển hướng `us.aws.cdn.hf.co`. Hồ sơ license và provenance giữ bằng chứng theo phạm vi đã kiểm tra.
 2. Dùng trình kiểm tra Python chuẩn bên dưới trên tệp local sau khi tải. Trình kiểm tra băm luồng, giới hạn header 8 MiB cho profile SD, kiểm tra kiểu tensor và vùng payload, báo dấu hiệu UNet/VAE/text encoder. Kết quả cấu trúc chỉ là một phần của cổng model.
 3. Khi cả model, graph và runtime đạt cổng tự động V4.0, chạy thử cách ly ở Cloud với ảnh và mask tổng hợp. Windows 11 và GPU mục tiêu vẫn cần duyệt triển khai PC và kiểm thử thực tế. [Quy trình artifact](security/ARTIFACT_VERIFICATION.md)
 

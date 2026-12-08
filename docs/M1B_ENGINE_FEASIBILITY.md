@@ -1,5 +1,7 @@
 # M1B · Engine dự phòng cho ảnh tĩnh
 
+> Cập nhật ngày 2026-12-08 về model, mạng và quyết định runtime. [Bằng chứng khôi phục V4.0](M1B_CLOUD_RECOVERY.md)
+
 Đánh giá source và metadata ngày 2026-12-07. Remote `main` tại `f37a638`, M1B bắt đầu từ `2de5466`. M5 Windows CI có 78 test và Tkinter smoke đạt theo log chủ sở hữu. PyAV 19.0.2 vẫn cách ly. PyAV 19.1.0 chưa phát hành. Bundle PyAV-FFmpeg 9.1-2 đã phát hành nhưng chưa có wheel PyAV tương thích được xác nhận dùng bundle đó. [Hồ sơ runtime](COMFYUI_CONTRACT.md) · [PyAV changelog](https://github.com/PyAV-Org/PyAV/blob/master/CHANGELOG.rst) · [CVE-2026-125204](https://github.com/advisories/GHSA-44g2-w5qj-hv47)
 
 ## So sánh

@@ -23,11 +23,12 @@
         "advisory": "CVE-2026-125204",
         "status": "QUARANTINED",
         "replacement": "NO VERIFIED OFFICIAL WHEEL"
-      }
+      },
+      "current_workspace_inventory": "Prior wheelhouse absent; no engine wheels installed or restored"
     },
     "conda_runtime_candidate": {
       "registry": "https://conda.anaconda.org/conda-forge/linux-64/",
-      "status": "STATIC CHECKS PASS; DEPENDENCY CLOSURE UNVERIFIED",
+      "status": "BLOCKED",
       "av": {
         "filename": "av-19.0.2-py312hc7def48_1.conda",
         "size_bytes": 1413182,
@@ -44,7 +45,16 @@
       "payload_hashes_verified": 488,
       "elf_objects_reviewed": 60,
       "matched_ffmpeg_sonames": 7,
-      "runtime_linkage": "NOT RUN"
+      "runtime_linkage": "NOT RUN",
+      "candidate_lock": "security/conda-av-ffmpeg-linux-64.candidate.json",
+      "candidate_package_count": 159,
+      "candidate_total_bytes": 223490416,
+      "archive_bytes_reverified": 2,
+      "ffmpeg_source_sha256": "a7a5c7219a9232e2017f7584922b50e96c1d6d7b55737184f94e394a229d13c7",
+      "ffmpeg_source_patch_evidence": "n9.1 libavcodec/encode.c checks exact frame width and height against the encoder",
+      "libavcodec_sha256": "243d288dbf051dd8e1b62608003fab8ade4b7f30715c229ee351eeff3c11053b",
+      "advisory_hold": "CVE-2026-137076 through 9.1; applicability and mitigation for exact runtime unverified",
+      "runtime_advisory_audit": "INCOMPLETE"
     },
     "model": {
       "repository": "Comfy-Org/stable-diffusion-1.5",
@@ -53,13 +63,31 @@
       "expected_size_bytes": 4265146304,
       "expected_sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
       "declared_license": "CreativeML OpenRAIL-M",
-      "network_status": "BLOCKED: proxy CONNECT 403; running configuration differs from latest publication",
-      "cdn_hostname": null,
+      "network_status": "PASS: Hub 302 and official CDN 200, LFS metadata corroborated",
+      "cdn_hostname": "us.aws.cdn.hf.co",
       "provenance": "PARTIAL",
-      "artifact_bytes_verified": false,
-      "static_verifier": "src/local_fashion_ai/model_verification.py"
+      "artifact_bytes_verified": true,
+      "static_verifier": "src/local_fashion_ai/model_verification.py",
+      "actual_size_bytes": 4265146304,
+      "actual_sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "static_structure": {
+        "tensor_count": 1145,
+        "unet_input_channels": 4,
+        "has_text_encoder": true,
+        "has_vae": true
+      },
+      "load_status": "NOT RUN; staging only"
     },
-    "real_inference": "NOT RUN"
+    "real_inference": "NOT RUN",
+    "recovery": {
+      "base_checkpoint": "0650f140bd1bab82a3a8689beb1b2291d3467d4f",
+      "remote_main_at_recovery": "51aa1fd0f9512e7c2a01b42e4d24420d0022313e",
+      "cloud_spec_revision": 4,
+      "network_policy": "unrestricted; enforced; source is latest published configuration",
+      "previous_staging": "NOT PRESENT in this workspace",
+      "restored_comfyui_source": "PASS: exact commit and tree; strict fsck",
+      "ruff_0_17_6_reverified": "PASS: wheel and installed executable SHA-256; lint passed"
+    }
   },
   "artifacts": [
     {

@@ -1,5 +1,7 @@
 # Hợp đồng ComfyUI M1A và cổng M1B
 
+> Cập nhật ngày 2026-12-08 về model, mạng và quyết định runtime. [Bằng chứng khôi phục V4.0](M1B_CLOUD_RECOVERY.md)
+
 **M1A · Transport và protocol HTTP với fixture tổng hợp**
 
 **M1B · Workflow DRAFT · Engine thật, model và GPU NOT VERIFIED**
