@@ -17,10 +17,10 @@ Chủ sở hữu chấp thuận giữ repository GitHub ở chế độ Public. 
 
 ## Runtime mục tiêu
 
-V3.3 cho phép nghiệm thu M1A bằng contract và kiểm thử cloud, rồi triển khai phần backend M2 độc lập sau khi xác minh M1A trên remote main. M1B vẫn là cổng bắt buộc cho engine, model, workflow, inference và triển khai PC. SD 1.5 Base là ứng viên dự phòng chưa được duyệt. Workflow DRAFT không được dùng để gửi job production.
+V3.3 tách nghiệm thu M1A (contract), M1B (runtime/model) và triển khai PC. M1B đã đạt cho Diffusers Cloud CPU với SD 1.5 Base Safetensors và Safety Checker CompVis. ComfyUI giữ làm phương án dự phòng với cổng runtime và workflow riêng. Triển khai local cần thẩm định artifact Windows, worker và phê duyệt chủ sở hữu. [An toàn Windows](INSTALL_WINDOWS.md)
 
-Windows 11, GTX 1660 SUPER 6 GB GDDR6, RAM từ 64 GB. Baseline đề xuất 512 × 512, batch 1, 20 steps, CFG 7, Euler, scheduler Normal, seed cấu hình được và ưu tiên low VRAM. Chỉ bổ sung 512 × 768 sau kiểm thử. Xác minh tương thích driver, PyTorch, CUDA runtime và ComfyUI trước khi chốt. Xử lý OOM bằng thông báo rõ và lựa chọn cấu hình đã kiểm chứng. Chuyển CPU cần quyết định rõ của người dùng.
+Windows 11 x64, GTX 1660 SUPER Turing 6 GB GDDR6, compute capability 7.5 và RAM từ 64 GB. Baseline ứng viên Diffusers dùng 512 × 512 batch 1 và profile DDIM của Cloud RC. Thử FP16, offload, slicing và 512 × 768 theo ma trận M7 sau khi baseline đạt. Đối chiếu đúng driver, PyTorch/CUDA, DLL và worker trên máy đích. Xử lý OOM có giới hạn và giữ Safety Checker. Chuyển CPU cần quyết định rõ của người dùng. [Benchmark M7](M7_PREPARATION.md)
 
-Ứng dụng sau cài đặt hướng tới inference offline, UI và engine bind loopback, không cần cloud login hoặc API tạo ảnh trả phí. Windows/GPU, tốc độ và chất lượng inference chờ xác minh thực tế.
+Ứng dụng sau cài đặt hướng tới inference offline trong worker cục bộ, không cần cloud login hoặc API tạo ảnh trả phí. Giao diện Tkinter và xử lý ảnh giữ contract hiện có. Windows/GPU, tốc độ và chất lượng trang phục ở máy đích chờ xác minh thực tế.
 
 Xem [kiến trúc](ARCHITECTURE.md), [roadmap](ROADMAP.md) và [kế hoạch kiểm thử](TEST_PLAN.md).

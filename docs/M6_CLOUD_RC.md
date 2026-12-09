@@ -2,6 +2,8 @@
 
 Hồ sơ ứng viên Linux x86-64 dùng Diffusers 0.43.0 và PyTorch 2.15.0 CPU generic. Luồng Cloud dùng batch 1, SD 1.5 Base, CLIP PIL và Safety Checker CompVis. ComfyUI tiếp tục là phương án dự phòng. [Roadmap](ROADMAP.md) · [Hồ sơ PyTorch](M1B_PYTORCH_REMEDIATION.md)
 
+Source `c44dd4e` đã được đóng băng và lắp lại trong một prefix mới từ các artifact đã xác minh. [Tái lập RC](M6_CLOUD_RC_RESTORE.md)
+
 ## Kiểm tra Cloud
 
 | Hạng mục | Bằng chứng |

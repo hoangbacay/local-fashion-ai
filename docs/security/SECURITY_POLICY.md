@@ -1,7 +1,7 @@
 # Chính sách bảo mật dự án
 
-- Tiến trình local chạy với quyền thường. Tkinter không mở listener. ComfyUI chỉ được phép bind loopback, không share hoặc public tunnel. Xác minh chính sách telemetry theo phiên bản và kiểm tra offline ở M7.
-- Theo V3.3, workflow DRAFT chỉ có trong tài liệu hoặc test. Production từ chối gửi job trước khi có workflow và checkpoint đã xác minh. M1B vẫn chặn phát hành và triển khai PC.
+- Tiến trình local chạy với quyền thường. Tkinter không mở listener. Diffusers chạy trong worker cách ly và chỉ đọc artifact local đã xác minh. ComfyUI dự phòng chỉ được bind loopback, không share hoặc public tunnel. Xác minh egress, timeout và cleanup ở từng hệ điều hành.
+- Workflow DRAFT chỉ có trong tài liệu hoặc test. Cloud CPU đã qua M1B với Diffusers. Windows cần Security Gate riêng cho đúng artifact, checker và boundary mạng. Chờ chủ sở hữu duyệt trước triển khai PC hoặc phát hành Stable Release. [Chuẩn bị Windows](../INSTALL_WINDOWS.md)
 - Dùng nguồn chính thức và phiên bản đã khóa. Giữ TLS verification, kiểm tra hash/chữ ký khi có. Không chạy script tải trực tiếp, installer không rõ nguồn, custom nodes hoặc model pickle.
 - Repository Public đã được duyệt. Giữ ảnh, log riêng tư, secret, wheel, binary, model và venv ngoài Git/CI. Kiểm tra diff, tệp staged và phạm vi lịch sử liên quan trước mọi push. Chỉ dùng quyền GitHub đã cấp và tuân thủ quy tắc nhánh, PR và review bắt buộc khi tích hợp.
 - Tuân thủ cơ chế tự chủ V4.0 và cổng kiểm tra tự động dưới đây. Chủ sở hữu duyệt riêng việc cấp quyền nền tảng, phát sinh chi phí ngoài phạm vi, tải hoặc cài/chạy trên PC, kiểm thử GPU mục tiêu và phát hành Stable Release. Giữ nguyên quyền tài khoản và visibility.

@@ -11,21 +11,24 @@
     "vram_gib": 6,
     "ram_gib_min": 64
   },
-  "python_abi": "CPython 3.14 GIL, Windows AMD64; candidate 3.14.10",
+  "python_abi": "CPython 3.14.11 GIL, Windows AMD64 (cp314 and abi3)",
   "reference_interpreter": {
-    "filename": "python-3.14.10-amd64.exe",
-    "size": 33498520,
-    "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
-    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+    "filename": "python-3.14.11-amd64.exe",
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe",
+    "size": 33396784,
+    "sha256": "6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae",
     "license": "PSF-2.0 plus bundled component terms",
-    "sigstore_subject_digest_match": true,
-    "sigstore_and_authenticode_trust_verification": "Pending; installer reference only, excluded from the deployment lock.",
+    "sigstore_url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.sigstore",
+    "sigstore_sha256": "43458d960b22cc21a81e9d3d6c471854646ebeeecef0409f81d60bf7adeb1420",
+    "sigstore_verification": "PASS: signed artifact digest, release-manager signer and issuer, Fulcio certificate, Rekor entry and signed inclusion checkpoint",
+    "sbom_url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json",
+    "sbom_sha256": "a44861a76619a099eb5bd66c19adc30ec0ffac14edd92dbba17756768bf964f6",
     "bundled_from_spdx": {
-      "openssl": "3.5.9",
-      "tcl": "9.0.4.0",
-      "tk": "9.0.4.1"
+      "openssl": "3.5.10",
+      "tcl": "9.0.5.0",
+      "tk": "9.0.5.0"
     },
-    "disposition": "HOLD: known OpenSSL 3.5.9 affected ranges; no script installation or registry changes"
+    "disposition": "STATIC_REFERENCE; installer excluded from project deployment, installed interpreter and Authenticode require preflight"
   },
   "cuda": {
     "python_distribution": "torch 2.15.0+cu132",
@@ -54,7 +57,10 @@
     "driver_minimum_note": "CUDA 13.x minor compatibility table starts at 580. CUDA 13.2 GA Windows toolkit-driver mapping is N/A; exact supported installed Windows driver and feature paths remain unverified.",
     "driver_source": "https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html",
     "license": "Bundled NVIDIA CUDA and cuDNN redistribution terms require component notice review",
-    "classification": "sm_75 static PASS; driver and runtime NOT RUN"
+    "classification": "sm_75 static PASS; driver and runtime NOT RUN",
+    "cudnn_matrix_source": "https://docs.nvidia.com/deeplearning/cudnn/backend/v9.26.0/reference/support-matrix.html",
+    "cudnn_matrix_evidence": "The matched cuDNN 9.26 CUDA 13.x matrix lists CUDA 13.2 and Turing 7.5. Driver version for Windows is N/A in that matrix.",
+    "windows_libuv_version_evidence": "uv.dll version marker 1.40.0 agrees with exact PyTorch source's pinned Windows build input. Runtime linkage and advisory call-path scope remain part of the Windows native audit."
   },
   "external_static_imports": {
     "windows_system_and_api_set": [
@@ -135,30 +141,40 @@
     {
       "component": "torch_cpu.dll",
       "advisory": "CVE-2025-31948",
-      "status": "UNDER_INVESTIGATION",
-      "evidence": "Intel oneMKL strings are present inside the DLL. A version at or above the 2025.2 fix has not been demonstrated."
+      "status": "FIXED_STATIC_VERSION_EVIDENCE",
+      "evidence": "PE export at::get_mkl_version leads to the native formatter. The year and minor constants are 2026 and 2, followed by Product and build stamp 20260915. Intel fixed CVE-2025-31948 at 2025.2.",
+      "torch_cpu_dll_sha256": "683dd29b415d16deba7bc4951a30cadd2b19c96a5d1d5a49f9109e0ebd780ca5",
+      "oneMKL_version": "2026.2",
+      "build_stamp": "20260915",
+      "version_formatter_audit_sha256": "abf384a15b9ba2fa2514d481efa4ebef009c882e395674a2f7236f67d8df5c9d",
+      "observed_runtime": "NOT RUN",
+      "source": "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-01366.html"
     },
     {
       "component": "pillow 13.0.0 Windows",
       "advisory": "CVE-2026-50811",
       "status": "HOLD",
-      "evidence": "Wheel SBOM identifies FreeType 2.14.3. Native libpng is present in the FreeType extension. Exact backports and Windows codec closure require evidence."
+      "evidence": "Exact wheel SBOM reports FreeType 2.14.3, and the _imagingft PE contains the libpng 1.6.58 version marker. Backport evidence is missing.",
+      "additional_advisories": [
+        "CVE-2026-46675"
+      ]
     },
     {
       "component": "CPython reference installer",
       "advisory": "CVE-2026-95690 and related 3.5.10 fixes",
-      "status": "HOLD",
-      "evidence": "python.org SPDX lists bundled OpenSSL 3.5.9."
+      "status": "FIXED_IN_3_14_11_REFERENCE",
+      "evidence": "Replaced Python.org reference build 3.14.10 (OpenSSL 3.5.9) with Sigstore-verified 3.14.11 (OpenSSL 3.5.10 in published SPDX). Windows runtime was not executed."
     },
     {
       "component": "Five Rust wheels",
       "advisory": "RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659",
       "status": "HOLD",
-      "evidence": "The Windows SBOMs contain serde_json 1.0.149 or 1.0.151. Additional OSV matches are recorded per artifact. Linux rebuilds are target-specific."
+      "evidence": "The Windows SBOMs contain serde_json 1.0.149 or 1.0.151. Additional OSV matches are recorded per artifact. Linux rebuilds are target-specific.",
+      "hf_xet_1_8_2_alternative": "Verified official ABI3 Windows wheel still lists serde_json 1.0.149, url 2.5.8 and quinn-udp 0.5.14. Keep candidate held."
     }
   ],
   "windows_test_scope": {
-    "source_metadata_and_wheel_size_sha256": "49/49 verified; recursive PEP 508 closure evaluated with Windows CPython 3.14.10",
+    "source_metadata_and_wheel_size_sha256": "49/49 verified; recursive PEP 508 closure rechecked with Windows CPython 3.14.11",
     "native_inventory": "86 PE modules/DLLs/executable templates in the exact wheel set; native RECORD entries checked",
     "window_system_execution": "NOT RUN",
     "cuda_inference": "NOT RUN",
@@ -169,7 +185,7 @@
     "wheel_download": 2183593384,
     "wheel_payload_uncompressed": 3339955271,
     "models_and_configs": 5482721647,
-    "windows_interpreter_reference_excluded_from_capacity": 33498520,
+    "windows_interpreter_reference_excluded_from_capacity": 33396784,
     "planned_free_space_gib": 20
   },
   "model_inputs": [
@@ -255,7 +271,7 @@
   "required_existing_host_providers": {
     "microsoft": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
     "nvidia": "https://www.nvidia.com/en-us/drivers/",
-    "cpython": "https://www.python.org/downloads/release/python-31410/",
+    "cpython": "https://www.python.org/downloads/release/python-31411/",
     "policy": "Record actual versions, publisher signatures and SHA-256 after separate local preflight approval. Project makes no machine-wide installation."
   },
   "artifacts": [
@@ -2120,7 +2136,7 @@
       "url": "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp314-cp314-win_amd64.whl",
       "version": "2.15.0+cu132",
       "license_evidence": "Exact wheel METADATA or PyPI release metadata",
-      "disposition": "HOLD_EMBEDDED_ONEMKL_PATCH_LEVEL_UNPROVEN",
+      "disposition": "CANDIDATE_STATIC_SM75_AND_ONEMKL_THRESHOLD_PASS_RUNTIME_NOT_RUN",
       "pe": {
         "archive_sha256": "f070bea62298fa4964c365b0d8788754a2f50610ea5885f7a3d1d103bb8de64b",
         "embedded_license_paths": [
@@ -2932,5 +2948,24 @@
       "license_evidence": "Exact wheel METADATA or PyPI release metadata",
       "disposition": "STAGED_CANDIDATE"
     }
-  ]
+  ],
+  "superseded_interpreter": {
+    "filename": "python-3.14.10-amd64.exe",
+    "size": 33498520,
+    "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+    "license": "PSF-2.0 plus bundled component terms",
+    "sigstore_subject_digest_match": true,
+    "sigstore_and_authenticode_trust_verification": "Pending; installer reference only, excluded from the deployment lock.",
+    "bundled_from_spdx": {
+      "openssl": "3.5.9",
+      "tcl": "9.0.4.0",
+      "tk": "9.0.4.1"
+    },
+    "disposition": "HOLD: known OpenSSL 3.5.9 affected ranges; no script installation or registry changes",
+    "sbom_url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe.spdx.json",
+    "sbom_sha256": "631d10bf095ea6855a0d20fa0553d2de6f68288fc5b5ca943f1cb74d8dcc0b5c",
+    "sigstore_url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe.sigstore",
+    "sigstore_sha256": "bfa89bb109277c21c785afd368c58d8d524fca7c0e8b1c42797bb723a16e842e"
+  }
 }

@@ -86,9 +86,11 @@ def offline(seccomp: Path) -> None:
                 raise
 
 
-def wheel_to(path: Path, target: Path) -> None:
+def wheel_to(path: Path, target: Path, *, ignored_startup: str | None = None) -> None:
     with zipfile.ZipFile(path) as wheel:
-        table, = [n for n in wheel.namelist() if n.endswith(".dist-info/RECORD")]
+        table, = [
+            n for n in wheel.namelist() if n.count("/") == 1 and n.endswith(".dist-info/RECORD")
+        ]
         rows = list(csv.reader(wheel.read(table).decode("utf-8").splitlines()))
         files = [info.filename for info in wheel.infolist() if not info.is_dir()]
         names = set(files)
@@ -100,7 +102,8 @@ def wheel_to(path: Path, target: Path) -> None:
             rel = PurePosixPath(name)
             if (
                 rel.is_absolute() or ".." in rel.parts or not rel.parts
-                or "\\" in name or name.endswith(("/", ".pth")) or rel.parts[0].endswith(".data")
+                or "\\" in name or name.endswith("/") or rel.parts[0].endswith(".data")
+                or (name.endswith(".pth") and name != ignored_startup)
                 or stat.S_ISLNK(wheel.getinfo(name).external_attr >> 16)
             ):
                 raise ValueError("Wheel contains an unsupported path.")
@@ -111,6 +114,8 @@ def wheel_to(path: Path, target: Path) -> None:
                     raise ValueError("Invalid wheel RECORD self-entry.")
             elif expected != "sha256=" + encoded or len(data) != int(size):
                 raise ValueError("Wheel member differs from RECORD.")
+            if name == ignored_startup:
+                continue
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("xb") as stream:

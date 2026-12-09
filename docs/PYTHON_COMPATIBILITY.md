@@ -1,6 +1,6 @@
 # Python và tương thích Windows/AI Engine
 
-Đối chiếu ngày 2026-12-01. Kiểm tra interpreter sẵn có trên Codex Cloud và metadata upstream qua HTTPS. Chưa thử Windows, tải wheel/installer/model hoặc chạy mã upstream.
+Bản khảo sát bên dưới ghi bằng chứng tại ngày 2026-12-01. Ưu tiên hồ sơ M7 khi chọn runtime mục tiêu. M7 giải được đồ thị Diffusers theo ABI CPython 3.14 Windows x64 có GIL và xác minh tĩnh đúng wheel PyTorch chứa `sm_75`. CPython tham chiếu và một số wheel native vẫn chờ khắc phục bảo mật. [Hồ sơ M7](M7_PREPARATION.md)
 
 ## Đề xuất theo môi trường
 
@@ -30,7 +30,7 @@ Metadata PyPI của các phiên bản dưới đây có wheel còn hiệu lực 
 | audioop-lts 0.2.2 | Gradio khai báo gói này từ 3.13 trở lên. Wheel `cp313-abi3-win_amd64` có ABI ổn định dùng được trên 3.14 x64 bản có GIL. | [audioop-lts](https://pypi.org/pypi/audioop-lts/0.2.2/json) |
 | huggingface-hub 2.5.0 → hf-xet 1.8.0 | Hugging Face Hub khai báo hf-xet với marker kiến trúc bao gồm Windows x64. Wheel `cp38-abi3-win_amd64` dùng được trên 3.12 và 3.14 bản có GIL. | [huggingface-hub](https://pypi.org/pypi/huggingface-hub/2.5.0/json) · [hf-xet](https://pypi.org/pypi/hf-xet/1.8.0/json) |
 
-Vòng đời cung cấp binary của CPython và các thẻ wheel trên là căn cứ ưu tiên 3.14 x64 bản có GIL cho Windows. Kiểm thử cần xác nhận khóa dependency theo Windows, import, thao tác ảnh với Pillow và việc Gradio vận hành loopback khi mạng ngoài bị chặn. Gói Hugging Face trong đồ thị là một phần cần đối chiếu khi kiểm tra offline. Môi trường Python riêng của ComfyUI tiếp tục theo revision engine đã thẩm định.
+Vòng đời cung cấp binary của CPython và các thẻ wheel trên là căn cứ ưu tiên 3.14 x64 bản có GIL cho Windows. MVP dùng Tkinter và Diffusers, với khóa Windows và worker offline kiểm chứng riêng. Gradio và ComfyUI nằm trong hồ sơ phương án đã khảo sát. [Danh mục Diffusers Windows](../security/windows-m7.candidate.json)
 
 ## Bằng chứng cho engine
 
@@ -40,5 +40,5 @@ Vòng đời cung cấp binary của CPython và các thẻ wheel trên là căn
 
 ## Xác minh tiếp theo
 
-- M1 chọn revision ComfyUI, kiểm tra phiên bản Python nhúng hoặc Python cài thủ công, wheel và dependency bắc cầu. Xác minh CUDA runtime, kiến trúc GPU do wheel hỗ trợ và yêu cầu driver bằng nguồn NVIDIA/PyTorch chính thức. Cấu hình riêng cho tiến trình ứng dụng và ComfyUI để adapter localhost chỉ phụ thuộc contract của engine.
+- M7 dùng đúng bản Windows đã qua cổng phụ thuộc và xác minh driver, DLL, boundary offline cùng Safety Checker trên máy đích sau phê duyệt. [Kế hoạch triển khai](INSTALL_WINDOWS.md)
 - M5 kiểm tra Foundation và đường dẫn trên Windows GitHub-hosted theo phạm vi đã duyệt. M7 mới xác nhận driver, CUDA, khả năng khởi động và inference trên GTX 1660 SUPER 6 GB khi chủ sở hữu cho phép. Đến lúc đó mới chốt khả năng chạy preset 512 × 512 trong ngân sách VRAM.

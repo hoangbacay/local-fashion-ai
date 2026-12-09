@@ -10,8 +10,9 @@
 | M3 | V0.4.0 | Tkinter/ttk dark mode, ảnh local, mask, settings, before/after và export. Kiểm thử headless cho logic; GUI Windows xác minh riêng. |
 | M4 | V0.5.0 | Safety/privacy controls, giới hạn tài nguyên, regression, dependency audit, static analysis và secret scan có báo cáo. |
 | M5 | V0.6.0 | Windows CI GitHub-hosted và script quyền thường. Test đường dẫn, startup, profile và phục hồi lỗi. |
-| M6 | V0.9.0-rc.1 | Cloud audit, lock, manifest, license review, hướng dẫn Windows và checklist. Dừng để chờ duyệt triển khai local. |
-| M7 | V0.9.x | Windows preflight, xác minh artifact trước thực thi, inference và peak VRAM trên GTX 1660 SUPER, offline/privacy và regression. |
+| M6 | V0.9.0-rc.1 | Cloud RC kỹ thuật với Diffusers, lock và quy trình tái lập. Duyệt giấy phép mã nguồn theo đặc tả. |
+| M7 · Chuẩn bị | V0.9.x | Danh mục bản Windows, isolation, benchmark, runbook offline và rollback. Dừng tại LOCAL DEPLOYMENT APPROVAL GATE. |
+| M7 · Triển khai | V0.9.x | Sau phê duyệt local, kiểm tra artifact Windows đã đạt, worker/egress, inference và peak VRAM trên GTX 1660 SUPER, chất lượng và regression. |
 | M8 | V1.0.0 | Đạt tiêu chí cloud và local, hoàn tất rà soát bảo mật/giấy phép, chuẩn bị release để chủ sở hữu duyệt. |
 
-Mỗi mốc có nhánh riêng. Tích hợp tự động khi tiêu chí đạt, dữ liệu public đã rà soát và quy tắc nhánh cho phép. Dùng PR khi GitHub yêu cầu. Từ V3.3, M2 độc lập có thể bắt đầu sau khi xác minh M1A trên remote main. M1B vẫn chặn phát hành. Từ V4.0, thao tác artifact trên Codex Cloud theo [cổng kiểm tra tự động](security/ARTIFACT_VERIFICATION.md). Triển khai PC vẫn có cổng duyệt riêng.
+Mỗi mốc có nhánh riêng. Tích hợp tự động khi tiêu chí đạt, dữ liệu public đã rà soát và quy tắc nhánh cho phép. Dùng PR khi GitHub yêu cầu. M1B đạt ở phạm vi Cloud CPU. Từ V4.0, thao tác artifact trên Codex Cloud theo cổng kiểm tra tự động. Triển khai PC và phát hành stable có phê duyệt riêng. [Security Gate](security/ARTIFACT_VERIFICATION.md) · [Chuẩn bị M7](M7_PREPARATION.md)

@@ -18,3 +18,5 @@ M0 dùng `unittest` cho bộ test hiện tại. Sau khi Ruff được phê duy�
 Xem [tình trạng milestone](docs/PROJECT_STATUS.md) và [đánh giá tương thích Python](docs/PYTHON_COMPATIBILITY.md).
 
 Hồ sơ Cloud CPU có cách chạy Diffusers với runtime và model đã xác minh. [Cloud Release Candidate](docs/M6_CLOUD_RC.md)
+
+Hồ sơ M7 ghi tập artifact Windows, Security Gate và quy trình triển khai offline sau phê duyệt. [Chuẩn bị Windows](docs/M7_PREPARATION.md)

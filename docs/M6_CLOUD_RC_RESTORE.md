@@ -1,0 +1,60 @@
+# Tái lập Cloud Release Candidate
+
+Bản freeze ghim source tại `c44dd4ed3e829e076c98e4fd32faeb36e747478c` và tree `043cbeeeb53c028b482c39028e982b59725b14ed`. SHA-256 của mã engine, đồng hồ kiểm thử, các manifest và Cargo.lock được lưu riêng. Các digest trong hồ sơ nghiệm thu cũ giữ nguyên. [Freeze](../security/cloud-rc.freeze.json) · [Commit GitHub](https://github.com/hoangbacay/local-fashion-ai/commit/c44dd4ed3e829e076c98e4fd32faeb36e747478c)
+
+## Staging và lắp lại prefix
+
+Chuẩn bị staging ngoài Git trên Debian Cloud x86-64 với các công cụ khớp hash trong freeze. Tách tải và dựng offline. Sau khi đối chiếu nguồn, tải đúng pin còn thiếu, kiểm tra kích thước, hash và chữ ký áp dụng, dùng cấu trúc sau.
+
+| Đường dẫn dưới staging | Nguồn |
+| --- | --- |
+| `conda/<filename>` | 64 archive, URL và SHA-256 theo mục `packages` của lock OpenBLAS. |
+| `wheels/<filename>` | 36 wheel theo `wheel_layer.packages`. URL upstream cho wheel nguyên bản nằm trong lock Rust ứng viên, tra theo tên file và SHA-256. Sáu wheel nội bộ lấy từ bản sao đã xác minh hoặc dựng lại theo phần bên dưới. |
+| `tools/<filename>` | Gói glibc Debian khớp Packages index đã ký và wheel Rattler dùng riêng để link cache. Freeze ghi pin và nguồn. |
+| `model/`, `diffusers/config/`, `diffusers/checker/`, `diffusers/feature_extractor/` | URL Hugging Face ghim revision và SHA-256 của 13 tệp model/config trong freeze. Model nguồn dùng Safetensors. |
+
+[Lock runtime](../security/pytorch-cpu-conda.candidate.json) · [Nguồn wheel](../security/diffusers-linux-cpu-rust.candidate.json)
+
+```sh
+/usr/bin/python3 -I -S -B scripts/cloud/restore_rc.py "$staging"
+/usr/bin/python3 -I -S -B scripts/cloud/restore_rc.py "$staging" --assemble "$new_prefix"
+```
+
+Lệnh thứ hai tạo thư mục mới, dùng env sạch và seccomp. Mỗi archive được băm trước khi giải nén. Decoder Zstandard 1.6.0 từ lock xử lý closure sau khi bootstrap hai archive decoder đã ghim. Trình link Rattler dùng cache đã xác minh, kiểm tra đầy đủ và tắt link scripts; fallback đến đường dẫn archive không tồn tại. Wheel layer chỉ chứa wheel phẳng có RECORD khớp, tách khỏi Conda và chạy với `-I -S`. glibc Debian được giải nén riêng, không sửa hệ thống. Giữ thư mục một lần dựng bị lỗi để đối chiếu và dùng đường dẫn đích mới khi chạy lại.
+
+Dùng `$new_prefix/conda`, `$new_prefix/debian/usr/lib/x86_64-linux-gnu`, `$new_prefix/wheels` và các đường dẫn model/config dưới staging trong lệnh hiện có. [Cách chạy và smoke](M6_CLOUD_RC.md)
+
+## Dựng lại wheel nội bộ
+
+| Đầu ra | Recipe và nguồn gốc |
+| --- | --- |
+| Pillow 13.0.0 Linux | Dùng sdist, hai wheel build và chín gói SDK .deb đã đối chiếu index Debian có chữ ký. `rebuild_rc_pillow.py` đối chiếu hash, giải nén SDK và tạo build-site offline trong thư mục mới. Dùng đúng CPython 3.12.14 và GCC đã ghi. Giữ JPEG/WebP/zlib, tắt các codec ngoài MVP theo manifest và dùng SOURCE_DATE_EPOCH cố định. [Hồ sơ build](../security/pillow-linux-source-build.json) |
+| Năm extension Rust | Giải nén sdist đã ghim, dùng Cargo.lock đã vá của repo và Debian Rust/Cargo 1.98.1 cùng dependency toolchain đã ghi. Vendor từng crate theo checksum trong Cargo.lock; dependency Git của kernels ghim commit và tree. Giữ môi trường offline, Cargo vendor, SOURCE_DATE_EPOCH `1796688000` và ABI CPython 3.12. [Hồ sơ Rust](../security/rust-remediation.json) |
+
+Dùng `cargo build --release --locked --offline --message-format=json` và `cargo metadata --locked --offline --format-version 1` với cùng manifest/features. Lưu compiler events và metadata để tạo SBOM từ đồ thị thực build. Dùng `PYO3_PYTHON` trỏ đến CPython đã xác minh. Thư mục source và target, tên log, ABI và ELF kỳ vọng nằm trong recipe đóng gói. Nếu hash ELF khác, giữ output ngoài runtime và đối chiếu path build, flags cùng toolchain trước khi chấp nhận.
+
+| Thành phần | Manifest Cargo trong sdist | Cấu hình chính |
+| --- | --- | --- |
+| safetensors | `bindings/python/Cargo.toml` | `pyo3/extension-module`, đầu ra `libsafetensors_rust.so`. |
+| tokenizers | `bindings/python/Cargo.toml` | `ext-module,abi3`, giữ Oniguruma đã audit. |
+| pydantic-core | `Cargo.toml` | `pyo3/extension-module`, `RUSTFLAGS=-C force-frame-pointers=yes`. |
+| hf-xet | `hf_xet/Cargo.toml` | Package `hf_xet` với `pyo3/extension-module`. Mặc định giữ `no-default-cache` và `elevated_information_level`. Graph dependency bật Python và rustls. |
+| kernels | `Cargo.toml` | Workspace package `kernels-python` với `pyo3/extension-module` và nguồn hf-hub pin dùng rustls. |
+
+`scripts/cloud/repack_rc_rust.py` đối chiếu ELF, tạo SBOM và đóng gói năm wheel. Các wheel upstream cũ trong freeze chỉ cung cấp METADATA và tệp Python/notice được liệt kê. Đặt LICENSE upstream của kernels vào thư mục build theo tên và SHA-256 trong freeze. Dùng runner Python ở dưới để import công cụ trong thư mục script mà vẫn khóa site startup.
+
+```sh
+run_build_tool() {
+  "$verified_python" -I -S -B \
+    -c 'import runpy,sys;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")' \
+    "$PWD/scripts/cloud" "$@"
+}
+run_build_tool scripts/cloud/rebuild_rc_pillow.py \
+  --source "$pillow_sdist" --native-debs "$verified_debs" --build-wheels "$verified_build_wheels" \
+  --output "$new_build"
+run_build_tool scripts/cloud/repack_rc_rust.py "$cargo_build_root" "$metadata_wheels" "$new_wheels"
+```
+
+## Bằng chứng lần chuẩn bị M7
+
+Đã lắp offline prefix và wheel layer mới từ bản export sạch của source RC cùng các archive local khớp pin. Pillow build lại từ sdist vào đường dẫn mới và đúng SHA-256. Cả năm extension Rust build offline với Cargo target trống, source và vendor cache đã ghim. Cả ELF và wheel tạo lại đều khớp SHA-256. Prefix tái lập cho 83 PASS và 1 SKIP dành riêng cho Windows. Ca mannequin áo khoác cho đúng SHA-256 của RC. Khả năng tải lại toàn bộ archive từ các nhà cung cấp khi staging rỗng vẫn chưa được kiểm tra. [Hồ sơ chuẩn bị M7](M7_PREPARATION.md)

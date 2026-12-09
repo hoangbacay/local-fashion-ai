@@ -2,6 +2,7 @@
 
 **V0.4.0 đang phát triển · M1A PASS · M1B CLOUD CPU PASS · M2–M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS · M6 CLOUD RC KỸ THUẬT**
 
+- **M7 PREPARATION trên Cloud.** Prefix RC lắp lại thành công và tái tạo SHA-256 của fixture casual. Tập Windows 49 wheel khớp SHA-256, xác nhận tĩnh 438 cubin `sm_75` trong đúng PyTorch CUDA. Các hold của Windows và kiểm thử worker/GPU còn mở. Dừng tại **LOCAL DEPLOYMENT APPROVAL GATE**. [Hồ sơ M7](M7_PREPARATION.md)
 - **M1B PASS trên Cloud CPU.** PyTorch 2.15.0 CPU generic nạp OpenBLAS 0.3.34 và trả `mkl.is_available() == False`. Diffusers chạy qua controller thật trên mannequin, bảo toàn pixel ngoài mask, kiểm tra ảnh đích và dọn job sau hủy hoặc timeout. Hồi quy ghi **83 PASS, 1 SKIP Windows-only**. [Hồ sơ PyTorch](M1B_PYTORCH_REMEDIATION.md)
 - **Cloud RC kỹ thuật.** Hồ sơ chạy, lock, chứng cứ và giới hạn triển khai đã lưu. Đặc tả ghi giấy phép MIT cho mã nguồn đang chờ chủ sở hữu xác nhận. [Hồ sơ Cloud RC](M6_CLOUD_RC.md)
 - **Khắc phục Rust.** Đã build và smoke offline năm extension, gồm safetensors, tokenizers, pydantic-core, hf-xet và kernels. Lock 48 wheel qua pip dry-run. M1B vẫn BLOCKED vì PyTorch 2.15.0+cpu nhúng oneMKL 2024.2 trong dải CVE-2025-31948. [Hồ sơ Rust](M1B_RUST_REMEDIATION.md)
@@ -15,7 +16,7 @@
 - **V4.0 có hiệu lực.** Chính sách tự chủ Cloud đã vào `main` tại `51aa1fd`. Trình kiểm tra Safetensors dùng thư viện chuẩn đã qua ca kiểm thử cấu trúc, hash và đường dẫn. Hồi quy Cloud cách ly ngày 2026-12-08 ghi **81 PASS, 0 FAIL, 1 SKIP** Windows-only. Ruff, hai smoke cấu hình và smoke CLI trên fixture tổng hợp đạt. Runtime thật, inference và số đo hiệu năng vẫn chờ M1B. Cloud RC chờ các bằng chứng này. [Security Policy](security/SECURITY_POLICY.md) · [Cách kiểm tra model](MODEL_VERIFICATION.md)
 - **Kiểm tra quyền mạng ở checkpoint trước.** Instance cũ dùng revision cấu hình cũ, HEAD Hugging Face bị proxy từ chối 403. Hai archive Conda Forge PyAV và FFmpeg 9.1 qua kiểm tra tĩnh. Phương án này chờ lock và audit toàn bộ dependency trước khi cài hoặc chạy. [Tuyến tải model](MODEL_VERIFICATION.md) · [Phương án runtime](COMFYUI_CONTRACT.md)
 - **GitHub V3.3.** Repository Public. Checkpoint M1A công bố dưới dạng commit mới từ main để giữ commit DRAFT cũ trong nhánh cục bộ. M2 độc lập chỉ bắt đầu sau khi xác minh M1A trên remote main.
-- Chủ sở hữu chọn ComfyUI làm engine chính, Diffusers giữ làm phương án dự phòng. Staging model đã sẵn sàng. Cổng xác minh tĩnh model độc lập với PyAV và đã qua xác minh Hub/CDN và kiểm tra tệp local ở revision mới. [Quyết định](DECISIONS.md) · [Preflight model](MODEL_VERIFICATION.md)
+- Ở checkpoint trước 2026-12-08, ComfyUI từng được chọn làm engine chính. Các bằng chứng Hub/CDN, kiểm tra tệp local và quyết định cũ vẫn nằm trong lịch sử dự án. [Quyết định](DECISIONS.md) · [Preflight model](MODEL_VERIFICATION.md)
 
 ## M2 Backend
 

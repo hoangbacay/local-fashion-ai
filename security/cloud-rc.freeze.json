@@ -157,5 +157,34 @@
   "local_build_inputs_manifests": [
     "security/pillow-linux-source-build.json",
     "security/rust-remediation.json"
-  ]
+  ],
+  "kernels_license": {
+    "filename": "kernels-upstream.LICENSE",
+    "url": "https://raw.githubusercontent.com/huggingface/kernels/v0.19.1/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "size": 11357
+  },
+  "m7_restore_validation": {
+    "input_scope": "Clean source export and new prefix with verified staged archives. A complete download to an empty staging has not been tested.",
+    "conda_packages": 64,
+    "wheels": 36,
+    "model_and_config_files": 13,
+    "linux_wheels_rebuilt_byte_identical": [
+      "pillow",
+      "safetensors",
+      "tokenizers",
+      "pydantic-core",
+      "hf-xet",
+      "kernels"
+    ],
+    "rust_build_scope": "Fresh Cargo targets with the pinned toolchain, staged source and vendor cache, and patched lockfiles.",
+    "tests_passed": 83,
+    "tests_skipped_windows_only": 1,
+    "controller_fixture": {
+      "seed": 31415,
+      "casual_png_sha256": "11e39ac016bd3e536dd783f53c4cbfc3f99cf68f48fefc1f04641da6d7c6b6b2",
+      "preset_count": 4,
+      "outside_mask_pixels_changed": 0
+    }
+  }
 }

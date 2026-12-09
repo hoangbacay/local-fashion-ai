@@ -69,7 +69,9 @@ def sbom(dist: str, version: str, package: str, lock: Path, meta: Path, log: Pat
     return json.dumps(body, indent=2, sort_keys=True) + "\n"
 
 
-def repack(package: str, build: Path, upstream: Path, output: Path, recipe: dict) -> None:
+def repack(
+    package: str, build: Path, upstream: Path, output: Path, recipe: dict, kernels_license: dict,
+) -> None:
     module, py, target, event_name, extension = PROFILE[package]
     source = build / "source" / recipe["source"]["filename"].removesuffix(".tar.gz")
     dist = source.name
@@ -77,8 +79,7 @@ def repack(package: str, build: Path, upstream: Path, output: Path, recipe: dict
     license_source = source / ("tokenizers/LICENSE" if package == "tokenizers" else "LICENSE")
     if package == "kernels":
         license_source = verified(
-            build / "kernels-upstream.LICENSE",
-            "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            build / kernels_license["filename"], kernels_license["sha256"], kernels_license["size"],
         )
     data = {
         p.relative_to(source / py).as_posix(): p.read_bytes()
@@ -148,7 +149,10 @@ def main() -> None:
             args.upstream_wheel_dir.resolve(strict=True) / pin["filename"],
             pin["sha256"], pin["size_bytes"],
         )
-        repack(package, args.build_root.resolve(strict=True), wheel, args.output, builds[package])
+        repack(
+            package, args.build_root.resolve(strict=True), wheel, args.output, builds[package],
+            freeze["kernels_license"],
+        )
 
 
 if __name__ == "__main__":

@@ -1,29 +1,38 @@
 # Kế hoạch triển khai an toàn trên Windows
 
-Tài liệu S0 dùng để chuẩn bị cho M7. Bắt đầu sau khi M6 đạt tiêu chí và chủ sở hữu duyệt. Xác minh mục tiêu Windows 11, GTX 1660 SUPER 6 GB và RAM từ 64 GB bằng PC thực tế ở M7.
+**LOCAL DEPLOYMENT APPROVAL GATE.** Diffusers là engine chính cho ảnh tĩnh. Cloud CPU đã đạt M1B và RC kỹ thuật. Cấu hình đích là Windows 11 x64, GTX 1660 SUPER Turing, compute capability 7.5, VRAM 6 GiB và RAM từ 64 GiB. Windows/GPU đích chưa chạy. [Hồ sơ chuẩn bị M7](M7_PREPARATION.md) · [Danh mục artifact](../security/windows-m7.candidate.json)
 
-1. Làm preflight chỉ đọc khi được cấp quyền. Kiểm tra phiên bản/edition Windows, Defender Real-time Protection và chữ ký, Firewall, GPU/VRAM/driver, Python, Git, dung lượng đĩa và phạm vi thư mục. Dùng công cụ sẵn có như `Get-MpComputerStatus`, `Get-NetFirewallProfile`, `nvidia-smi`, `python --version` và `git --version`. Nếu cơ chế bảo vệ quan trọng bị tắt hoặc chưa xác minh được, dừng ở BLOCKED.
-2. Trình duyệt danh sách tải gồm commit/tag, publisher, version, URL, size, SHA-256, chữ ký nếu có, license, phụ thuộc, đích cài, quyền, rủi ro và cách xác minh theo [kế hoạch artifact](security/ARTIFACT_VERIFICATION.md).
-3. Sau duyệt tải, lưu vào staging đã duyệt. Kiểm tra nguồn, hash/chữ ký, archive paths, nội dung script, CVE, quyền yêu cầu và quét bằng Defender. Staging chỉ là thư mục chuẩn bị. Có thể kiểm tra cô lập trong VM hoặc Windows Sandbox khi phù hợp, không dựa vào hỗ trợ CUDA tại đó.
-4. Xin duyệt riêng trước khi cài/chạy và trước khi chạy GPU test trên host. Dùng tài khoản thường, venv, artifact xác minh và loopback, không chỉnh bảo mật Windows hay driver. Sau khi chạy smoke test GPU, đo hiệu năng thực tế, kiểm thử offline và privacy trước khi nghiệm thu.
+## Trình tự triển khai sau khi giải quyết Security Gate
 
-## Danh mục chuẩn bị cho Windows 11 và GTX 1660 SUPER
+1. **Duyệt preflight chỉ đọc trên PC.** Chủ sở hữu chọn thư mục dự án mới trên ổ NTFS cục bộ và phiên bản checkout đã duyệt. Dùng tài khoản thường để đọc Windows edition/build, cấu hình hiện hành của Defender/Firewall, dung lượng, RAM và GPU. Đọc `nvidia-smi` để ghi model, VRAM và driver đang có. Ghi phiên bản/hash/trust của CPython, Tcl/Tk, VC/UCRT và driver đang dùng. Đường dẫn tệp hoặc thư mục reparse, UNC, tiến trình elevated hoặc tình trạng bảo vệ UNKNOWN giữ cổng đóng.
+2. **Chốt bản Windows đã vá.** Giải quyết các extension Rust và Pillow. Khóa nguồn/size/SHA-256/giấy phép/advisory cho mọi bản thay thế. Đối chiếu oneMKL và DLL thực tế của đúng wheel PyTorch, kiểm tra PE/delay-load trên host được phê duyệt và giữ model/config khớp pin. Dùng CPython đầy đủ đã được chấp nhận, ưu tiên profile tham chiếu 3.14.11 đã thẩm định tĩnh với Tcl/Tk. Nếu thiếu interpreter hoặc thành phần host đạt, ghi blocker để chủ sở hữu quyết định ngoài script dự án.
+3. **Duyệt chuyển artifact và cài thử.** Chuẩn bị wheelhouse offline lưu ngoài checkout, model/config đúng SHA-256 và manifest nghiệm thu riêng. Chuyển đúng tập được duyệt vào staging có quyền ghi hạn chế, quét bằng Defender đang hoạt động và chạy kiểm tra hash lần cuối trước khi cài. Dùng venv mới theo version dưới thư mục dự án. Tạo requirements chỉ gồm pin tên/version và SHA-256 đã qua cổng, dùng `--no-index --no-deps --require-hashes --only-binary=:all:` với wheelhouse local đã kiểm tra. Khởi động phiên `-I -S` và cấu hình site riêng. Đối chiếu bản cài và đường nạp DLL trước khi chọn nó làm runtime hoạt động.
+4. **Duyệt worker trên Windows.** Chạy smoke tổng hợp trên môi trường Windows được duyệt. App chỉ khởi động engine khi worker Windows thực sự qua kiểm tra ở bên dưới. Script Tkinter, backend, xử lý ảnh và mask giữ contract hiện tại. Dùng `scripts/windows/probe_job_object.py` để chuẩn bị kiểm thử timeout, hủy cây tiến trình và giới hạn bộ nhớ trên Windows. Chạy regression gồm tệp NTFS, original và no-clobber, kiểm soát đầu ra Safety Checker và tính chính xác mọi pixel ngoài mask.
+5. **Duyệt inference GPU trên PC.** Dùng dữ liệu tổng hợp, đo profile 512 × 512 trước. Kiểm chứng driver, device capability, kiến trúc trong wheel và DLL được nạp thực tế. Chỉ bật profile GPU đã qua benchmark, Safety Checker cho ảnh sinh và composite đều bắt buộc. Chọn CPU bằng thao tác chủ động trên một profile Windows đã duyệt nếu GPU gặp OOM. [Thiết kế và benchmark](M7_PREPARATION.md)
 
-Danh mục này phục vụ chuẩn bị RC và thẩm định metadata. Giữ runtime ứng dụng và runtime ComfyUI ở hai venv. Các pin Windows phụ thuộc vào M1B và kết quả preflight chỉ đọc trên máy mục tiêu sau khi chủ sở hữu cấp quyền. [Model và runtime](COMFYUI_CONTRACT.md#windows-cuda-và-6-gb-vram)
+Verifier staging chạy trên một thư mục chứa `wheels/`, `model/` và `diffusers/`. Khi khớp toàn bộ tập hiện hành, script in HOLD và trả mã 2. Hash sai hoặc tệp thiếu trả mã 1. Không dùng các lệnh cài đặt trong hồ sơ M5 cho candidate M7.
 
-| Thành phần | Ứng viên và điều kiện còn thiếu |
-| --- | --- |
-| Desktop | CPython 3.14.10 x64 có GIL, Tkinter và Pillow 13.0.0 Windows. Đã kiểm thử trên runner Windows Server 2025. Artifact CPython cho máy mục tiêu còn cần hồ sơ nguồn, hash và chữ ký. |
-| ComfyUI | Source v0.47.0 tại `4ff9e8438fef74e5953a852e9ce22b738f0c837a`, CPython 3.13 x64 là ứng viên. Cần khóa closure Windows x64, xác minh license và có PyAV đã vá theo đúng platform. |
-| `torch-2.14.1+cu130-cp313-cp313-win_amd64.whl` | 1.990.610.146 byte. SHA-256 kỳ vọng `f064c797bb497daf2b2b5e32b6d794abef087e3f24e758e6c6f8010bd2698319`. [Artifact chính thức](https://download-r2.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp313-cp313-win_amd64.whl) |
-| `torchvision-0.29.1+cu130-cp313-cp313-win_amd64.whl` | 6.566.281 byte. SHA-256 kỳ vọng `8c3f9aea88ab9d28be63d8bc09103d49dccfae26965d8a94c99522417b8c8db1`. [Artifact chính thức](https://download-r2.pytorch.org/whl/cu130/torchvision-0.29.1%2Bcu130-cp313-cp313-win_amd64.whl) |
-| Model | Ưu tiên SD 1.5 Base Comfy-Org safetensors đã ghim. Tuyến tải còn BLOCKED. Cần xác minh bytes, license, kiến trúc và workflow trước khi thêm vào bộ cài offline. [Hồ sơ model](MODEL_VERIFICATION.md) |
+```text
+<verified-python> -I -S -B scripts/windows/verify_m7_artifacts.py <local-staging>
+```
 
-Size của hai wheel CUDA được ghi từ HTTP HEAD và hash lấy từ index. Chưa tải để kiểm tra native libraries, giấy phép nhúng hoặc `sm_75` của đúng artifact. Sau duyệt M7, đối chiếu driver hiện hữu với runtime, xác nhận kiến trúc trong `torch.cuda.get_arch_list()`, thử 512 × 512 batch 1 và đo peak VRAM. Giữ Windows 11 và GPU mục tiêu **NOT VERIFIED** đến khi có bằng chứng thực tế.
+## Worker và egress trên Windows
 
-## M5 · Chuẩn bị offline
+Dự kiến dùng Job Object với kill-on-close, giới hạn committed memory theo tiến trình và theo job. Tạo worker ở trạng thái suspended, gắn đúng Job Object trước khi resume, giữ handle ở controller và bật deadline độc lập. Không cho worker breakaway hoặc thừa hưởng handle/credential. Đặt cache và thư mục job private dưới cây dự án. Cấu hình env offline, chỉ sử dụng file local đã ghim, yêu cầu verdict của Safety Checker cả trước và sau ghép ảnh.
 
-Các script trong `scripts/windows/` đã được kiểm thử trên Windows Server 2025 GitHub-hosted. Kết quả runner và phạm vi nghiệm thu nằm ở cuối trang. Windows 11 và GTX 1660 SUPER trên PC mục tiêu vẫn **NOT VERIFIED**. Cổng duyệt cài và chạy trên PC áp dụng riêng.
+Job Object quản lý tiến trình và tài nguyên. Chính sách mạng cần một boundary riêng của Windows đã được phê duyệt. Dùng cấu hình Windows Sandbox mặc định không nối mạng và không vGPU cho thử nghiệm CPU của boundary này. File template không tự chạy lệnh và không có thư mục chia sẻ. Nếu đã được duyệt dùng Sandbox, chỉ thêm mapping đọc vào bản sao cấu hình để đưa fixture tổng hợp và probe vào guest. Hồ sơ GPU yêu cầu boundary đã được cấp riêng trên host, ví dụ AppContainer được chuẩn bị sẵn với quyền dự án tối thiểu, không cấp network capabilities và đã chứng minh CUDA hoạt động, hoặc host đã cô lập egress từ trước. Từ chối khởi động khi không chứng minh được boundary thực tế. Không áp dụng seccomp hay watchdog GNU cho Windows. [Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) · [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file)
+
+Dùng canary nội bộ đã được duyệt. Chứng minh control có thể kết nối tới cùng canary ngay trước và sau phép thử. Xác nhận worker và tiến trình con bị từ chối egress IPv4/IPv6 trong boundary, ghi trạng thái và bằng chứng mà không đưa credential vào probe. Smoke phải xác nhận timeout/cancel dừng cả cây, allocation vượt hạn mức bị từ chối, và thư mục job không tồn tại sau khi dọn. Nếu môi trường đích không cho tạo hoặc gắn Job Object, giữ trạng thái BLOCKED.
+
+## Rollback và gỡ bỏ
+
+Trước cài thử, ghi version đang hoạt động và tạo prefix M7 ở đường dẫn mới. Giữ ảnh gốc, ảnh xuất, file của người dùng và runtime cũ ngoài thư mục prefix thử. Nếu lỗi, dừng job, xác nhận cây tiến trình đã thoát, ngừng chọn prefix mới và chuyển lại đúng prefix trước đó nếu vẫn qua Security Gate. Giữ log đã lược thông tin riêng tư ở phạm vi dự án để chẩn đoán. Chỉ đổi tên hoặc gỡ các thư mục runtime/cache/dev do dự án tạo sau khi đối chiếu đường dẫn tuyệt đối, loại reparse point và xác nhận không có dữ liệu người dùng. Khi chưa có bản trước đạt, giữ app ở trạng thái không chạy inference. Không sửa Registry, driver, Defender, SmartScreen, Firewall, startup task hoặc service.
+
+ComfyUI tiếp tục là phương án dự phòng với cổng artifact riêng. [Hồ sơ ComfyUI](COMFYUI_CONTRACT.md)
+
+## M5 · Hồ sơ kiểm thử desktop trước M7
+
+Các lệnh trong phần lịch sử này thuộc hồ sơ kiểm thử M5. Danh mục M7 và cổng triển khai nằm ở đầu trang. Các script M5 trong `scripts/windows/` đã được kiểm thử trên Windows Server 2025 GitHub-hosted. Kết quả runner và phạm vi nghiệm thu nằm ở cuối trang. Windows 11 và GTX 1660 SUPER trên PC mục tiêu vẫn **NOT VERIFIED**. Cổng duyệt cài và chạy trên PC áp dụng riêng.
 
 1. `security_check.ps1` đọc trạng thái bảo mật bằng quyền thường. Kết quả UNKNOWN hoặc FAIL cần được xử lý theo quy trình phê duyệt hiện có. Script không sửa thiết lập Windows.
 2. `doctor.ps1 -PythonPath <python.exe>` kiểm tra bản CPython 3.14 x64 có GIL, Tkinter/Tcl và metadata Pillow nếu đã có. Xác nhận riêng bản phân phối Python, Tcl/Tk thực tế và nguồn artifact. [Ma trận Python](PYTHON_COMPATIBILITY.md) · [Tcl/Tk](DESKTOP_DEPENDENCIES.md)
