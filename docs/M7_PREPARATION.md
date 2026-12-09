@@ -16,6 +16,8 @@
 
 Danh mục có **49 wheel khớp size/SHA-256**. Tổng wheel nén khoảng **2,03 GiB** và payload wheel giải nén khoảng **3,11 GiB**. Model/config khoảng **5,11 GiB**. Giữ đồng thời archive wheel, payload và một bản model cần khoảng **10,25 GiB** trước CPython, cache và dư địa rollback. Dự trù **20 GiB trống** để thẩm định trên PC; số thực đo khi có prefix Windows đạt. Tập tải tham chiếu ghi nguồn, phiên bản, hash, size, giấy phép và advisory theo từng mục. [Manifest Windows](../security/windows-m7.candidate.json)
 
+Hồ sơ khắc phục tiếp theo đã khóa source build để thay sáu wheel đang HOLD. Đồ thị Rust Windows được dự chiếu bằng Cargo. Kết quả build Windows và SBOM binary còn chờ môi trường được phê duyệt. [Source build và runner](M7_WINDOWS_SOURCE_BUILD.md)
+
 ## Ma trận benchmark ứng viên
 
 | Profile | Cách kiểm chứng |
@@ -25,6 +27,8 @@ Danh mục có **49 wheel khớp size/SHA-256**. Tổng wheel nén khoảng **2,
 | Offload hoặc slicing | So từng cách, cùng fixture/seed. Kiểm tra phụ thuộc bổ sung theo lock trước khi bật CPU offload. Chỉ thử slicing khi backend attention cho phép. Giữ Safety Checker ở mọi profile. |
 | Portrait | 512 × 768 batch 1 là cấu hình thử riêng sau baseline. Cloud controller đang ghim canvas 512 × 512. |
 | OOM, timeout, fallback | Ghi OOM có kiểm soát, dọn toàn bộ worker, thử lại với cấu hình ít VRAM đã đạt hoặc để người dùng chủ động chọn profile CPU đã thẩm định. Kiểm tra egress, cancel và output fail-closed sau mỗi lần. |
+
+Trước benchmark, đối chiếu `nvidia-smi` với driver và device thực. Trong process đã cô lập, xác nhận CUDA mở được context, `torch.cuda.get_device_capability()` trả `(7, 5)`, wheel là `2.15.0+cu132` và chạy một phép nhân tensor FP32/FP16. Ghi DLL đã nạp trước thử inference. Dùng cặp sample và seed cố định cho FP32/FP16, giữ checker FP32 khi cần kiểm tra độ ổn định verdict. CPU offload bằng API Diffusers cần Accelerate, hiện ngoài lock Windows. Giữ offload chưa bật cho đến khi dependency riêng đã xác minh. Ưu tiên PyTorch SDPA đang dùng, chỉ đo slicing nếu attention backend cho phép. Với OOM, dừng job, thu hồi process tree và tệp tạm rồi cho phép người dùng chọn profile đã đạt. [CUDA runtime](https://docs.pytorch.org/docs/main/cuda.html) · [Diffusers memory](https://huggingface.co/docs/diffusers/optimization/memory)
 
 ## Chất lượng MVP trên prefix Cloud tái lập
 

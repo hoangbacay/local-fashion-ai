@@ -1,0 +1,343 @@
+{
+  "as_of": "2026-12-09",
+  "base_commit": "0764dc753a245cda90f309b8999dd5db8c8a9ddb",
+  "deployable": false,
+  "official_release_check": {
+    "hf-xet": "1.8.2 official Windows wheel remains held. 1.8.0 source and the patched lock are the lower-change route.",
+    "kernels": "0.19.1 remains the latest official release and meets Transformers >=0.19.1,<0.20.",
+    "pillow": "13.0.0 is the latest official non-yanked CPython 3.14 GIL x64 wheel.",
+    "pydantic-core": "2.50.5 remains the latest version and the exact requirement of Pydantic 2.14.4.",
+    "safetensors": "0.9.0rc1 remains the newest compatible official Windows release by publication.",
+    "tokenizers": "0.23.3 is the latest stable pin accepted by Transformers >=0.23.1,<0.24.0. 1.0.0rc5 is outside the range."
+  },
+  "osv": {
+    "graphs": {
+      "hf-xet": {
+        "advisories": [
+          {
+            "advisories": [
+              "RUSTSEC-2026-0543"
+            ],
+            "name": "chrono",
+            "version": "0.4.44"
+          },
+          {
+            "advisories": [
+              "RUSTSEC-2026-0542"
+            ],
+            "name": "humantime",
+            "version": "2.3.0"
+          },
+          {
+            "advisories": [
+              "RUSTSEC-2026-0441"
+            ],
+            "name": "pin-utils",
+            "version": "0.1.0"
+          }
+        ],
+        "crate_count": 227,
+        "registry_crates_queried": 221
+      },
+      "kernels": {
+        "advisories": [
+          {
+            "advisories": [
+              "RUSTSEC-2026-0543"
+            ],
+            "name": "chrono",
+            "version": "0.4.44"
+          },
+          {
+            "advisories": [
+              "RUSTSEC-2026-0542"
+            ],
+            "name": "humantime",
+            "version": "2.3.0"
+          }
+        ],
+        "crate_count": 262,
+        "registry_crates_queried": 259
+      },
+      "pydantic-core": {
+        "advisories": [],
+        "crate_count": 88,
+        "registry_crates_queried": 87
+      },
+      "safetensors": {
+        "advisories": [],
+        "crate_count": 34,
+        "registry_crates_queried": 32
+      },
+      "tokenizers": {
+        "advisories": [
+          {
+            "advisories": [
+              "RUSTSEC-2024-0436"
+            ],
+            "name": "paste",
+            "version": "1.0.15"
+          }
+        ],
+        "crate_count": 127,
+        "registry_crates_queried": 125
+      }
+    },
+    "pypi": [],
+    "queries": 546
+  },
+  "pillow": {
+    "build_wheels": [
+      {
+        "filename": "pybind11-3.1.0-py3-none-any.whl",
+        "license": "BSD-3-Clause",
+        "record_members_verified": 77,
+        "registry_version_metadata": "https://pypi.org/pypi/pybind11/3.1.0/json",
+        "sha256": "b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0",
+        "size": 319402,
+        "url": "https://files.pythonhosted.org/packages/33/fd/8762f7ee3e4e4be6d1d846cffb4916dd9bb02b2f800d3603718a0efe494c/pybind11-3.1.0-py3-none-any.whl"
+      },
+      {
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "license": "MIT",
+        "record_members_verified": 348,
+        "registry_version_metadata": "https://pypi.org/pypi/setuptools/84.2.1/json",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "size": 876263,
+        "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl"
+      }
+    ],
+    "features": {
+      "disabled": [
+        "avif",
+        "freetype",
+        "imagequant",
+        "jpeg2000",
+        "lcms",
+        "raqm",
+        "tiff",
+        "xcb",
+        "platform-guessing"
+      ],
+      "required": [
+        "jpeg",
+        "webp",
+        "zlib"
+      ]
+    },
+    "fixed_scope": "Build plan omits FreeType and libpng from Pillow. Verify the actual link map and feature report before changing the Windows gate. Audit Tcl/Tk independently.",
+    "native_sources": [
+      {
+        "cmake_lists_sha256": "066ec13df2aa82442771b755f202dba5d2f826515ad801f6ed451d63672730a4",
+        "component": "libjpeg-turbo",
+        "filename": "libjpeg-turbo-3.2.1.tar.gz",
+        "license": "BSD-3-Clause AND IJG AND Zlib",
+        "provenance": "GitHub publisher release asset SHA-256; detached upstream signature is unverified.",
+        "sha256": "c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f",
+        "size": 2549854,
+        "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz?download=1"
+      },
+      {
+        "cmake_lists_sha256": "03d5331adeeacdfff75c21eb0511a9bfbbed8c7b6f72b1ac906705177690a96a",
+        "component": "libwebp",
+        "filename": "libwebp-1.6.0.tar.gz",
+        "license": "BSD-3-Clause",
+        "msvc_link_patch": {
+          "after_sha256": "9d21b7240437e3b3ef929d98cbaf68ea73a61866d903306f19d83f0517cd04f1",
+          "before_sha256": "029955602b9752ce92ccb61550d09121da0b4a040e1aaebad4da8bb0f8ed4585",
+          "path": "scripts/windows/patches/libwebp-1.6.0-msvc-link.patch",
+          "scope": "Reuses the exact upstream MSVC static SharpYUV link directive. No consumer API change.",
+          "sha256": "cb0a7b219c2fc9ecb9b18b7bb800e3ba00bd164b99550100596791e540e0cc3b",
+          "source_file": "src/enc/picture_csp_enc.c",
+          "upstream_recipe": "https://github.com/python-pillow/Pillow/blob/293218ad059d994baf1777d882911bed6a49704a/winbuild/build_prepare.py#L182"
+        },
+        "provenance": "Official Google WebP download, stored content size and checksum headers matched to local bytes; source tag commit 4fa21912338357f89e4fd51cf2368325b59e9bd9.",
+        "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+        "size": 4296070,
+        "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz"
+      },
+      {
+        "cmake_lists_sha256": "bc00d33aafa4fde0deb142df8419ddcf0e6f6daf0fe70eb99dab0bea94685b4b",
+        "component": "zlib",
+        "filename": "zlib-1.4.tar.gz",
+        "license": "Zlib",
+        "provenance": "Official zlib.net bytes matched independent SHA-256 in the publisher GitHub release metadata.",
+        "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+        "size": 1507140,
+        "url": "https://zlib.net/zlib-1.4.tar.gz"
+      }
+    ],
+    "source": {
+      "filename": "pillow-13.0.0.tar.gz",
+      "license": "MIT-CMU",
+      "license_sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+      "provenance_scope": "Official PyPI digest and publisher metadata; attestation signature not validated",
+      "pypi_publisher": "python-pillow/Pillow, release-pypi, wheels.yml",
+      "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+      "size": 47058631,
+      "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz"
+    },
+    "venv_startup_site_disabled": true
+  },
+  "remaining_runner_checks": [
+    "Require explicit scope for the new runner. Select official standard hosted runner and preflight its actual image, compiler, linker, MSVC/SDK and CPython before executing unapproved tooling.",
+    "Verify Rust sysroot, approved compiler builtin libraries, Python headers and import libraries and SDK signatures. Keep build under isolated job directories.",
+    "Record actual compiler events, package SBOM, SHA-256, DLL maps, delayed/loaded imports, runtime closure and advisories before moving any output into a runtime.",
+    "Prove independent network denial before model loading/inference. Standard Windows runners do not provide a verified no-egress boundary by default."
+  ],
+  "replace_before_runtime": [
+    "pillow",
+    "safetensors",
+    "tokenizers",
+    "pydantic-core",
+    "hf-xet",
+    "kernels"
+  ],
+  "runner_reference": {
+    "cmake": "3.31.6",
+    "image_repository_commit": "4871ef2c615ef0bd60d10f6cabfc7ad56f5d1b82",
+    "label": "windows-2025",
+    "ninja": "1.13.2",
+    "os_sdk": "Windows SDK 10.0.26100.0",
+    "pin_limit": "The standard runner label resolves dynamically. Reference documentation alone does not authenticate the actual compiler, SDK or exact CPython 3.14.11 interpreter.",
+    "reference_url": "https://github.com/actions/runner-images/blob/4871ef2c615ef0bd60d10f6cabfc7ad56f5d1b82/images/windows/Windows2025-Readme.md",
+    "tag": "win25/20261207.357",
+    "visual_studio": "17.14.37906.3"
+  },
+  "rust": {
+    "cargo_projection_scope": "Locked cargo tree normal/build edges for Windows target resolved on Linux. Build host dependencies and final linked graph must be checked on native Windows.",
+    "distributions": [
+      {
+        "filename": "rustc-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "name": "rustc",
+        "sha256": "cb5370843a9d15ce6e6cf6461b4c997722220d268d0d813c2b2b86f3ed59ac24",
+        "size": 71317968,
+        "url": "https://static.rust-lang.org/dist/2026-09-03/rustc-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "version": "1.98.1 (48a229cea 2026-09-01)"
+      },
+      {
+        "filename": "cargo-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "name": "cargo",
+        "sha256": "d6e8c738a0503b16b04db3838a38769620d553e436f632d2ebf667f793b2d44d",
+        "size": 10258624,
+        "url": "https://static.rust-lang.org/dist/2026-09-03/cargo-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "version": "0.99.0 (797e8a9bc 2026-08-05)"
+      },
+      {
+        "filename": "rust-std-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "name": "rust-std",
+        "sha256": "42727764a01a54db7423e43db08a9c818405679af6a9a677068e8cd4b8361242",
+        "size": 23032992,
+        "url": "https://static.rust-lang.org/dist/2026-09-03/rust-std-1.98.1-x86_64-pc-windows-msvc.tar.xz",
+        "version": "1.98.1 (48a229cea 2026-09-01)"
+      }
+    ],
+    "inspected_maturin_not_approved": {
+      "filename": "maturin-1.16.0-py3-none-win_amd64.whl",
+      "reason": "Tool wheel has no embedded artifact SBOM. Do not use without security review.",
+      "sha256": "9d43a2adf51a2794e907a8f7dbad06eb114d5edb0909c73c1fa9040f15e584e9",
+      "size": 10575645
+    },
+    "manifest_sha256": "a7c8774a5fd8441c997d94c029776cbc5eb111e9d72ab5d256fa69866644347e",
+    "manifest_signature_sha256": "a9fed69b47daaaf29a6207af9df13aedb66d502ab0acc4ea557602edf87fd1aa",
+    "manifest_url": "https://static.rust-lang.org/dist/channel-rust-1.98.1.toml",
+    "projected_sbom_components": 511,
+    "projected_sbom_path": "security/windows-m7.rust-projection.cdx.json",
+    "projected_sbom_sha256": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9",
+    "recipes": {
+      "hf-xet": {
+        "build_features": [
+          "pyo3/extension-module"
+        ],
+        "build_plan": "Preserve original sources and select only audited crate graph with the locked native toolchain.",
+        "cargo_lock": "security/rust-locks/hf_xet-1.8.0.Cargo.lock",
+        "cargo_lock_sha256": "da295138f3bef07e237d50ac4941e390f0ddb6968fb426ec101aebbf78abfc70",
+        "original_source_byte_check": "Matches verified sdist for all original non-lock files.",
+        "source": {
+          "filename": "hf_xet-1.8.0.tar.gz",
+          "sha256": "10ed23b51dacf7917d64f335c25048deb470efa755e9989b218fc0531386138e",
+          "size": 1013014,
+          "source_dir": "hf_xet-1.8.0",
+          "url": "https://files.pythonhosted.org/packages/2f/18/d91c20f815df6cc496a5d0ad8db6d274dad5c0cfcd59babfa2440a9aba44/hf_xet-1.8.0.tar.gz"
+        }
+      },
+      "kernels": {
+        "build_features": [
+          "pyo3/extension-module"
+        ],
+        "build_plan": "Preserve original sources and select only audited crate graph with the locked native toolchain.",
+        "cargo_lock": "security/rust-locks/kernels-0.19.1.Cargo.lock",
+        "cargo_lock_sha256": "db0df1f5b434288b1931a2a1fe3dfb10915d72d5ad16c50ae449ca978dbc3dbe",
+        "git_dependency": {
+          "commit": "fda205e21db9be05bc0de80c73f82eca75d620a2",
+          "git_fsck": "PASS",
+          "repository": "https://github.com/huggingface/hf-hub",
+          "tree": "2700b14e740662e24be7d13adf59b5a68bbe07e6"
+        },
+        "original_source_byte_check": "Matches verified sdist for all original non-lock files.",
+        "source": {
+          "filename": "kernels-0.19.1.tar.gz",
+          "sha256": "86950bdaead9890c68e9e87aed507167590f46e55994d08e9061db9150b2c173",
+          "size": 469005,
+          "source_dir": "kernels-0.19.1",
+          "url": "https://files.pythonhosted.org/packages/36/21/c0393537fcc3cb5ebaa95fb4bc2b0a2372d8b28ce0c76ee425eb99f92078/kernels-0.19.1.tar.gz"
+        }
+      },
+      "pydantic-core": {
+        "build_features": [
+          "pyo3/extension-module"
+        ],
+        "build_plan": "Preserve original sources and select only audited crate graph with the locked native toolchain.",
+        "cargo_lock": "security/rust-locks/pydantic_core-2.50.5.Cargo.lock",
+        "cargo_lock_sha256": "cc03efc977d298c64380fe9711398bd40384fb992d9be0969074828ec07b6b5f",
+        "original_source_byte_check": "Matches verified sdist for all original non-lock files.",
+        "source": {
+          "filename": "pydantic_core-2.50.5.tar.gz",
+          "sha256": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+          "size": 523285,
+          "source_dir": "pydantic_core-2.50.5",
+          "url": "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz"
+        }
+      },
+      "safetensors": {
+        "build_features": [
+          "pyo3/extension-module"
+        ],
+        "build_plan": "Preserve original sources and select only audited crate graph with the locked native toolchain.",
+        "cargo_lock": "security/rust-locks/safetensors-0.9.0rc1.Cargo.lock",
+        "cargo_lock_sha256": "fcfb172b6b4ed98a881a028f7079133aaae0aac8f1d45bca74cce9946053436b",
+        "original_source_byte_check": "Matches verified sdist for all original non-lock files.",
+        "source": {
+          "filename": "safetensors-0.9.0rc1.tar.gz",
+          "release_commit": "659534d9cbd0f40b8463b2e090aee6d979ee8351",
+          "sha256": "8a70d139a45d71557e116339f5115afe88af2d80b08701c31ce0478d5bfc8d93",
+          "size": 354903,
+          "url": "https://files.pythonhosted.org/packages/60/82/5c68745e51b3e7432c5932c7d4f87a9b134dfe4fb81026aa70558ffeb1c1/safetensors-0.9.0rc1.tar.gz"
+        }
+      },
+      "tokenizers": {
+        "build_features": [
+          "pyo3/extension-module",
+          "abi3"
+        ],
+        "build_plan": "Preserve original sources and select only audited crate graph with the locked native toolchain.",
+        "cargo_lock": "security/rust-locks/tokenizers-0.23.3.Cargo.lock",
+        "cargo_lock_sha256": "4860a716b81225036640d9b4bfdaf90701a5cfaee9f53a3ff67d29c8177f1e97",
+        "original_source_byte_check": "Matches verified sdist for all original non-lock files.",
+        "source": {
+          "filename": "tokenizers-0.23.3.tar.gz",
+          "sha256": "cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438",
+          "size": 385286,
+          "source_dir": "tokenizers-0.23.3",
+          "url": "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz"
+        }
+      }
+    },
+    "release_key_fingerprint": "108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE",
+    "release_key_source": "https://static.rust-lang.org/rust-key.gpg.ascii",
+    "upstream_wheel_tool": "Do not use the official Maturin 1.16.0 Windows tool wheel without audit evidence. The verified archive has no embedded artifact SBOM."
+  },
+  "status": "WINDOWS_BUILD_AND_RUNTIME_HOLD",
+  "target": "CPython 3.14.11 GIL x64 / x86_64-pc-windows-msvc",
+  "unchanged_windows_wheels_static_candidate": 43
+}

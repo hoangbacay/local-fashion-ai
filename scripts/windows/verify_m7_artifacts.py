@@ -8,6 +8,7 @@ import stat
 from pathlib import Path, PurePosixPath
 
 CATALOG = Path(__file__).resolve().parents[2] / "security/windows-m7.candidate.json"
+SOURCE_PLAN = CATALOG.with_name("windows-m7.source-plan.json")
 
 
 def check_path(path: Path, *, directory: bool) -> os.stat_result:
@@ -47,12 +48,34 @@ def check_artifact(staging: Path, name: str, size: int, sha256: str) -> None:
             raise ValueError(f"Artifact differs from catalog: {candidate.name}")
 
 
+def check_sources(staging: Path) -> None:
+    plan = json.loads(SOURCE_PLAN.read_bytes())
+    rust, pillow = plan["rust"], plan["pillow"]
+    inputs = [
+        *(recipe["source"] for recipe in rust["recipes"].values()),
+        *rust["distributions"],
+        pillow["source"],
+        *pillow["native_sources"],
+        *pillow["build_wheels"],
+    ]
+    for row in inputs:
+        check_artifact(staging, "sources/" + row["filename"], row["size"], row["sha256"])
+    print(f"Matched bytes for {len(inputs)} pinned Windows build inputs.")
+    print("HOLD — verify the Windows build host, boundary, and resulting binaries separately.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("staging", type=Path)
+    parser.add_argument(
+        "--sources", action="store_true", help="check staged sources and toolchain archives only",
+    )
     args = parser.parse_args()
     staging = args.staging.absolute()
     check_path(staging, directory=True)
+    if args.sources:
+        check_sources(staging)
+        return 2
     catalog = json.loads(CATALOG.read_bytes())
     for row in catalog["artifacts"]:
         check_artifact(staging, "wheels/" + row["filename"], row["size"], row["sha256"])

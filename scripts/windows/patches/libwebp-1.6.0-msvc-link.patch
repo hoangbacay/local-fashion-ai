@@ -1,0 +1,6 @@
+--- a/src/enc/picture_csp_enc.c
++++ b/src/enc/picture_csp_enc.c
+@@ -19,2 +19,3 @@
+ #include "sharpyuv/sharpyuv.h"
++#pragma comment(lib, "libsharpyuv.lib")
+ #include "sharpyuv/sharpyuv_csp.h"

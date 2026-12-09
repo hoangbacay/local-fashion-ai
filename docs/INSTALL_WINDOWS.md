@@ -16,6 +16,8 @@ Verifier staging chạy trên một thư mục chứa `wheels/`, `model/` và `d
 <verified-python> -I -S -B scripts/windows/verify_m7_artifacts.py <local-staging>
 ```
 
+Danh mục source riêng khóa đầu vào để thay sáu wheel đang HOLD. Xác minh source staging với `--sources`. Chỉ tạo requirements có hash cài đặt sau khi đủ bằng chứng cho sáu binary mới và mọi thành phần host. Lưu catalog nghiệm thu theo version, hash, đường dẫn prefix và source commit để so khi rollback. [Kế hoạch build Windows](M7_WINDOWS_SOURCE_BUILD.md)
+
 ## Worker và egress trên Windows
 
 Dự kiến dùng Job Object với kill-on-close, giới hạn committed memory theo tiến trình và theo job. Tạo worker ở trạng thái suspended, gắn đúng Job Object trước khi resume, giữ handle ở controller và bật deadline độc lập. Không cho worker breakaway hoặc thừa hưởng handle/credential. Đặt cache và thư mục job private dưới cây dự án. Cấu hình env offline, chỉ sử dụng file local đã ghim, yêu cầu verdict của Safety Checker cả trước và sau ghép ảnh.
