@@ -1,0 +1,161 @@
+{
+  "source_commit": "c44dd4ed3e829e076c98e4fd32faeb36e747478c",
+  "source_tree": "043cbeeeb53c028b482c39028e982b59725b14ed",
+  "runtime_lock": "security/pytorch-cpu-conda.candidate.json",
+  "freeze_scope": "Linux x86-64 CPU. Restore accepts only exact recorded bytes.",
+  "source": "https://github.com/hoangbacay/local-fashion-ai/tree/c44dd4ed3e829e076c98e4fd32faeb36e747478c",
+  "frozen_files_sha256": {
+    "security/artifact-manifest.json": "e0578f3ae330c25ec038cd387f4adbf1cdc0a9ddfdbe0ff03bb01e4f04c64cc3",
+    "security/pytorch-cpu-conda.candidate.json": "8e47447d19073201d823d2d8512fbacd1c4e2918d6fb89fda337c94129a34f04",
+    "security/diffusers-linux-cpu-rust.candidate.json": "8ed8fe9a71d265dc6052d7db7452c81994760fc7adb04145e844b298d1041db2",
+    "security/diffusers-linux-cpu-pil.candidate.json": "36d05877a014de417b2c8069c78d3a0bb716708a123c8ce8b678e65d7c4f31d8",
+    "security/rust-remediation.json": "6e95c5e9697ab3e9bd8014fe6cadd8241dd05a426b851440c2535272ca205e51",
+    "security/pillow-linux-source-build.json": "eb1e594383f283bf181737f205b6e1f02695e2d9ea3270beafb549d74cfb3d91",
+    "src/local_fashion_ai/engines/diffusers.py": "8d46adcf84a70ae5e31ad2d23ee0723d88e1700ca33d0e485315217b5600f726",
+    "src/local_fashion_ai/engines/_diffusers_worker.py": "89bc2d1356a915ef4732b445f1cd47104a996e18bd13c75dd5fdc0c3bc7a11ac",
+    "src/local_fashion_ai/backend.py": "64aa8c4f1933ec6074511eb4f07159f9c4d3ecea944613dd27e5b248a51d6e94",
+    "src/local_fashion_ai/pillow_imaging.py": "f3268487a557060b68643de24992bf493676c536f5cb499b1c2b2c06b9cf709e",
+    "src/local_fashion_ai/desktop.py": "b66fa59ccca6adf1a2ea5bd4025355d30ef6be3bc3bd452501c3fb232d237881",
+    "scripts/cloud/smoke_diffusers.py": "756290e0f42dd5ce3a040158e5cb7e57803aca86a1cd83f236bdc69e1eef45b2",
+    "scripts/cloud/start_diffusers.py": "cd725ee720f8e42c604a7108d20e24016dbe0c8ab1bbece794d104a194eb6bbd",
+    "security/rust-locks/hf_xet-1.8.0.Cargo.lock": "da295138f3bef07e237d50ac4941e390f0ddb6968fb426ec101aebbf78abfc70",
+    "security/rust-locks/kernels-0.19.1.Cargo.lock": "db0df1f5b434288b1931a2a1fe3dfb10915d72d5ad16c50ae449ca978dbc3dbe",
+    "security/rust-locks/pydantic_core-2.50.5.Cargo.lock": "cc03efc977d298c64380fe9711398bd40384fb992d9be0969074828ec07b6b5f",
+    "security/rust-locks/safetensors-0.9.0rc1.Cargo.lock": "fcfb172b6b4ed98a881a028f7079133aaae0aac8f1d45bca74cce9946053436b",
+    "security/rust-locks/tokenizers-0.23.3.Cargo.lock": "4860a716b81225036640d9b4bfdaf90701a5cfaee9f53a3ff67d29c8177f1e97"
+  },
+  "host_tools_sha256": {
+    "/usr/bin/python3": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+    "/usr/bin/zstd": "3eb7744cf8fd1ecd46d617098ee870b3e7911fe570ffaba662c1c5b7d6456020",
+    "/usr/bin/dpkg-deb": "5346e5fdfdc81d58bbc9d2a3de20ff3738dc479cdb04cc52b91503cbb13440eb",
+    "/usr/lib/x86_64-linux-gnu/libseccomp.so.2": "c851a2378b4ef3a42ada5f8ff1604ad38f6bbcafa2aeea3f6680160d628c2f27"
+  },
+  "glibc": {
+    "path": "tools/libc6_2.41-12+deb13u5_amd64.deb",
+    "sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+    "size": 2850108,
+    "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb"
+  },
+  "installer": {
+    "path": "tools/py_rattler-0.29.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "0125c99183549cea1889595b95aa40cece2bbb60e1b867fbbaba188e014c9535",
+    "size": 25920503,
+    "registry_version_metadata": "https://pypi.org/pypi/py-rattler/0.29.0/json"
+  },
+  "model_inputs": [
+    {
+      "path": "model/v1-5-pruned-emaonly.safetensors",
+      "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "size": 4265146304,
+      "url": "https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors"
+    },
+    {
+      "path": "diffusers/checker/model.safetensors",
+      "sha256": "9d6a233ff6fd5ccb9f76fd99618d73369c52dd3d8222376384d0e601911089e8",
+      "size": 1215981830,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/safety_checker/model.safetensors"
+    },
+    {
+      "path": "diffusers/checker/config.json",
+      "sha256": "a069f3ab23e39f3d608b220d9ae6067a94e43405557e575cf7f98d7e8d2a255c",
+      "size": 4556,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/safety_checker/config.json"
+    },
+    {
+      "path": "diffusers/feature_extractor/preprocessor_config.json",
+      "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+      "size": 342,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/feature_extractor/preprocessor_config.json"
+    },
+    {
+      "path": "diffusers/config/model_index.json",
+      "sha256": "e2f6f22e274374010aec30c79eb2d6e53fff4a36ac0225523a92cb2d41a83347",
+      "size": 541,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/model_index.json"
+    },
+    {
+      "path": "diffusers/config/scheduler/scheduler_config.json",
+      "sha256": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091",
+      "size": 308,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/scheduler/scheduler_config.json"
+    },
+    {
+      "path": "diffusers/config/text_encoder/config.json",
+      "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+      "size": 617,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/text_encoder/config.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/merges.txt",
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "size": 524619,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/merges.txt"
+    },
+    {
+      "path": "diffusers/config/tokenizer/special_tokens_map.json",
+      "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "size": 472,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/special_tokens_map.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/tokenizer_config.json",
+      "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "size": 806,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/tokenizer_config.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/vocab.json",
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "size": 1059962,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/vocab.json"
+    },
+    {
+      "path": "diffusers/config/unet/config.json",
+      "sha256": "78f474de6bab3d893868f37be97b636ae65c0df3073ed3256ca458ff599b5f96",
+      "size": 743,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/unet/config.json"
+    },
+    {
+      "path": "diffusers/config/vae/config.json",
+      "sha256": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de",
+      "size": 547,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/vae/config.json"
+    }
+  ],
+  "upstream_wheels_for_metadata_only": {
+    "hf-xet": {
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 4292483,
+      "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+      "url": "https://files.pythonhosted.org/packages/f8/1e/1e8ecc05ef034e9a95c18ed32d2ec07905a7cd2ca611a9d88e25ee1f4850/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "kernels": {
+      "filename": "kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 2672474,
+      "sha256": "e17104ea57199cac5fa61623c2dbc0a643a902e3c0acdefc574c332a57e0266c",
+      "url": "https://files.pythonhosted.org/packages/91/be/55a5ac9c9307bbeeb66cd864e33fad90799198677a063c677cdeece98413/kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "pydantic-core": {
+      "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 2264846,
+      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "url": "https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "tokenizers": {
+      "filename": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 3396193,
+      "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+      "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    "safetensors": {
+      "filename": "safetensors-0.9.0rc1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 594109,
+      "url": "https://files.pythonhosted.org/packages/a3/f7/93bacf08b48582f1a8837fb9af9a7a9096e0c26cc001c56d78373240259a/safetensors-0.9.0rc1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d5109939a6f11d502c1656c927e3b9413f8d48dba635204c2f21cdc465e5035a"
+    }
+  },
+  "local_build_inputs_manifests": [
+    "security/pillow-linux-source-build.json",
+    "security/rust-remediation.json"
+  ]
+}

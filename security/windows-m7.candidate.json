@@ -1,0 +1,2936 @@
+{
+  "scope": "M7 preparation on Linux Codex Cloud; Windows x64 static candidate, no runtime execution",
+  "as_of": "2026-12-09",
+  "source_commit": "c44dd4ed3e829e076c98e4fd32faeb36e747478c",
+  "deployment_status": "BLOCKED_LOCAL_DEPLOYMENT_APPROVAL_GATE",
+  "runtime_eligible": false,
+  "target": {
+    "os": "Windows 11 x64",
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+    "compute_capability": "7.5",
+    "vram_gib": 6,
+    "ram_gib_min": 64
+  },
+  "python_abi": "CPython 3.14 GIL, Windows AMD64; candidate 3.14.10",
+  "reference_interpreter": {
+    "filename": "python-3.14.10-amd64.exe",
+    "size": 33498520,
+    "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+    "license": "PSF-2.0 plus bundled component terms",
+    "sigstore_subject_digest_match": true,
+    "sigstore_and_authenticode_trust_verification": "Pending; installer reference only, excluded from the deployment lock.",
+    "bundled_from_spdx": {
+      "openssl": "3.5.9",
+      "tcl": "9.0.4.0",
+      "tk": "9.0.4.1"
+    },
+    "disposition": "HOLD: known OpenSSL 3.5.9 affected ranges; no script installation or registry changes"
+  },
+  "cuda": {
+    "python_distribution": "torch 2.15.0+cu132",
+    "torch_source_commit": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "torch_cuda_dll_sha256": "1656b43b3511f3992af0095ac1036e129a40b6034fe5ece757b31e26f246e27e",
+    "fatbin_sha256": "e966116bf601fd6943c0471d7737228435699536fa309f7fb0dcbff3522278a7",
+    "cubin_listing_sha256": "5d61d4a30cad63e531eb1f42a973007fc7d9c44833fe3938f8886c3db3dfb85e",
+    "cubin_count_by_sm": {
+      "75": 438,
+      "80": 438,
+      "86": 438,
+      "90": 438,
+      "100": 438,
+      "120": 438,
+      "90a": 3,
+      "100a": 2,
+      "103": 2,
+      "89": 1,
+      "120a": 1,
+      "121a": 1
+    },
+    "evidence": "NVIDIA cuobjdump 13.2.51 under Linux egress denial inspected the verified PE .nv_fatb section.",
+    "cuobjdump_archive_sha256": "f0fb475dfc5b08a0e77cdcd05e7ea15402756ad8418898f4e93ada8b19661271",
+    "cuobjdump_binary_sha256": "903c5e1324669c1222b13ede0fc7226f48f7db355669f2912f0236031c56e1bf",
+    "cudnn_file_version": "9.26.0.51",
+    "driver_minimum_note": "CUDA 13.x minor compatibility table starts at 580. CUDA 13.2 GA Windows toolkit-driver mapping is N/A; exact supported installed Windows driver and feature paths remain unverified.",
+    "driver_source": "https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html",
+    "license": "Bundled NVIDIA CUDA and cuDNN redistribution terms require component notice review",
+    "classification": "sm_75 static PASS; driver and runtime NOT RUN"
+  },
+  "external_static_imports": {
+    "windows_system_and_api_set": [
+      "advapi32.dll",
+      "api-ms-win-core-console-l1-1-0.dll",
+      "api-ms-win-core-datetime-l1-1-0.dll",
+      "api-ms-win-core-debug-l1-1-0.dll",
+      "api-ms-win-core-errorhandling-l1-1-0.dll",
+      "api-ms-win-core-file-l1-1-0.dll",
+      "api-ms-win-core-handle-l1-1-0.dll",
+      "api-ms-win-core-heap-l1-1-0.dll",
+      "api-ms-win-core-interlocked-l1-1-0.dll",
+      "api-ms-win-core-libraryloader-l1-2-0.dll",
+      "api-ms-win-core-localization-l1-2-0.dll",
+      "api-ms-win-core-processenvironment-l1-1-0.dll",
+      "api-ms-win-core-processthreads-l1-1-0.dll",
+      "api-ms-win-core-processthreads-l1-1-1.dll",
+      "api-ms-win-core-profile-l1-1-0.dll",
+      "api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "api-ms-win-core-string-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "api-ms-win-core-sysinfo-l1-1-0.dll",
+      "api-ms-win-core-util-l1-1-0.dll",
+      "api-ms-win-crt-conio-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-process-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "combase.dll",
+      "crypt32.dll",
+      "dbghelp.dll",
+      "gdi32.dll",
+      "imagehlp.dll",
+      "iphlpapi.dll",
+      "kernel32.dll",
+      "ntdll.dll",
+      "ole32.dll",
+      "oleaut32.dll",
+      "pdh.dll",
+      "powrprof.dll",
+      "psapi.dll",
+      "setupapi.dll",
+      "shell32.dll",
+      "user32.dll",
+      "userenv.dll",
+      "wintrust.dll",
+      "ws2_32.dll"
+    ],
+    "approved_cpython_provider_required": [
+      "python3.dll",
+      "python314.dll"
+    ],
+    "microsoft_vc_runtime_provider_required": [
+      "msvcp140.dll",
+      "msvcp140_atomic_wait.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "vcruntime140_threads.dll"
+    ],
+    "nvidia_driver_provider_required_at_runtime": [
+      "nvcuda.dll"
+    ],
+    "status": "The exact host system, MSVC/UCRT, Python/Tcl/Tk and dynamically resolved DLLs remain unverified. Static import names do not resolve runtime origins."
+  },
+  "security_findings": [
+    {
+      "component": "torch_cpu.dll",
+      "advisory": "CVE-2025-31948",
+      "status": "UNDER_INVESTIGATION",
+      "evidence": "Intel oneMKL strings are present inside the DLL. A version at or above the 2025.2 fix has not been demonstrated."
+    },
+    {
+      "component": "pillow 13.0.0 Windows",
+      "advisory": "CVE-2026-50811",
+      "status": "HOLD",
+      "evidence": "Wheel SBOM identifies FreeType 2.14.3. Native libpng is present in the FreeType extension. Exact backports and Windows codec closure require evidence."
+    },
+    {
+      "component": "CPython reference installer",
+      "advisory": "CVE-2026-95690 and related 3.5.10 fixes",
+      "status": "HOLD",
+      "evidence": "python.org SPDX lists bundled OpenSSL 3.5.9."
+    },
+    {
+      "component": "Five Rust wheels",
+      "advisory": "RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659",
+      "status": "HOLD",
+      "evidence": "The Windows SBOMs contain serde_json 1.0.149 or 1.0.151. Additional OSV matches are recorded per artifact. Linux rebuilds are target-specific."
+    }
+  ],
+  "windows_test_scope": {
+    "source_metadata_and_wheel_size_sha256": "49/49 verified; recursive PEP 508 closure evaluated with Windows CPython 3.14.10",
+    "native_inventory": "86 PE modules/DLLs/executable templates in the exact wheel set; native RECORD entries checked",
+    "window_system_execution": "NOT RUN",
+    "cuda_inference": "NOT RUN",
+    "worker_isolation": "NOT RUN",
+    "registry_changes_by_project": "Prohibited"
+  },
+  "capacity_bytes": {
+    "wheel_download": 2183593384,
+    "wheel_payload_uncompressed": 3339955271,
+    "models_and_configs": 5482721647,
+    "windows_interpreter_reference_excluded_from_capacity": 33498520,
+    "planned_free_space_gib": 20
+  },
+  "model_inputs": [
+    {
+      "path": "model/v1-5-pruned-emaonly.safetensors",
+      "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "size": 4265146304,
+      "url": "https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/c36740b77a55ec396ace7c8c26589cdf2b4bc3da/v1-5-pruned-emaonly.safetensors"
+    },
+    {
+      "path": "diffusers/checker/model.safetensors",
+      "sha256": "9d6a233ff6fd5ccb9f76fd99618d73369c52dd3d8222376384d0e601911089e8",
+      "size": 1215981830,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/safety_checker/model.safetensors"
+    },
+    {
+      "path": "diffusers/checker/config.json",
+      "sha256": "a069f3ab23e39f3d608b220d9ae6067a94e43405557e575cf7f98d7e8d2a255c",
+      "size": 4556,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/safety_checker/config.json"
+    },
+    {
+      "path": "diffusers/feature_extractor/preprocessor_config.json",
+      "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+      "size": 342,
+      "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4/resolve/249dd2d739844dea6a0bc7fc27b3c1d014720b28/feature_extractor/preprocessor_config.json"
+    },
+    {
+      "path": "diffusers/config/model_index.json",
+      "sha256": "e2f6f22e274374010aec30c79eb2d6e53fff4a36ac0225523a92cb2d41a83347",
+      "size": 541,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/model_index.json"
+    },
+    {
+      "path": "diffusers/config/scheduler/scheduler_config.json",
+      "sha256": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091",
+      "size": 308,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/scheduler/scheduler_config.json"
+    },
+    {
+      "path": "diffusers/config/text_encoder/config.json",
+      "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+      "size": 617,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/text_encoder/config.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/merges.txt",
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "size": 524619,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/merges.txt"
+    },
+    {
+      "path": "diffusers/config/tokenizer/special_tokens_map.json",
+      "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "size": 472,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/special_tokens_map.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/tokenizer_config.json",
+      "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "size": 806,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/tokenizer_config.json"
+    },
+    {
+      "path": "diffusers/config/tokenizer/vocab.json",
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "size": 1059962,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/tokenizer/vocab.json"
+    },
+    {
+      "path": "diffusers/config/unet/config.json",
+      "sha256": "78f474de6bab3d893868f37be97b636ae65c0df3073ed3256ca458ff599b5f96",
+      "size": 743,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/unet/config.json"
+    },
+    {
+      "path": "diffusers/config/vae/config.json",
+      "sha256": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de",
+      "size": 547,
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/f03de327dd89b501a01da37fc5240cf4fdba85a1/vae/config.json"
+    }
+  ],
+  "required_existing_host_providers": {
+    "microsoft": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+    "nvidia": "https://www.nvidia.com/en-us/drivers/",
+    "cpython": "https://www.python.org/downloads/release/python-31410/",
+    "policy": "Record actual versions, publisher signatures and SHA-256 after separate local preflight approval. Project makes no machine-wide installation."
+  },
+  "artifacts": [
+    {
+      "actual_archive_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "dependencies": [],
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "installed_bytes": 9448,
+      "license": "MIT",
+      "name": "annotated-doc",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "size": 5286,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+      "version": "0.0.7",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "dependencies": [],
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "installed_bytes": 36347,
+      "license": "MIT",
+      "name": "annotated-types",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "size": 13427,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+      "version": "0.8.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "dependencies": [
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\""
+      ],
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "installed_bytes": 553035,
+      "license": "MIT",
+      "name": "anyio",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "size": 134521,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+      "version": "4.16.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "dependencies": [],
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "installed_bytes": 232408,
+      "license": "MPL-2.0",
+      "name": "certifi",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "size": 127913,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "version": "2026.11.20",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4",
+      "dependencies": [],
+      "filename": "charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 588057,
+      "license": "MIT",
+      "name": "charset-normalizer",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4",
+      "size": 218705,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a0/4e/0d31216be12c3146dd282b043957805d4dda8806cd7b99c90273d251f0f2/charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "version": "3.5.3",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4",
+        "embedded_license_paths": [
+          "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "charset_normalizer/cd.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "8ce062b754e1353dec99501732dc1c8a035e1d2cd7b80d99018f5c642b71f959",
+            "size": 121856
+          },
+          {
+            "filename": "charset_normalizer/md.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c900c85bf56d94e801f4596e790eef8274530443848ba943aa9df93a0702f8a8",
+            "size": 216576
+          }
+        ],
+        "record_entries_verified": 21
+      }
+    },
+    {
+      "actual_archive_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "dependencies": [],
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "installed_bytes": 449840,
+      "license": "BSD-3-Clause",
+      "name": "click",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "size": 126163,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "version": "8.5.1",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "dependencies": [],
+      "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+      "installed_bytes": 77669,
+      "license": "BSD-3-Clause",
+      "name": "colorama",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "size": 25335,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+      "version": "0.4.6",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6",
+      "dependencies": [
+        "Pillow",
+        "filelock",
+        "huggingface-hub<3.0,>=1.32.0",
+        "importlib_metadata",
+        "numpy",
+        "regex!=2019.12.17",
+        "requests",
+        "safetensors>=0.8.0"
+      ],
+      "filename": "diffusers-0.43.0-py3-none-any.whl",
+      "installed_bytes": 28497317,
+      "license": "Apache 2.0 License",
+      "name": "diffusers",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6",
+      "size": 6518637,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl",
+      "version": "0.43.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+      "dependencies": [],
+      "filename": "filelock-4.3.3-py3-none-any.whl",
+      "installed_bytes": 1130138,
+      "license": "MIT",
+      "name": "filelock",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "filelock-4.3.3.dist-info/sboms/filelock.cdx.json"
+      ],
+      "sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3",
+      "size": 245561,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl",
+      "version": "4.3.3",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "dependencies": [],
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "installed_bytes": 810582,
+      "license": "BSD-3-Clause",
+      "name": "fsspec",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "size": 221738,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "version": "2026.9.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "dependencies": [],
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "installed_bytes": 103935,
+      "license": "MIT",
+      "name": "h11",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "size": 37515,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "version": "0.16.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+      "dependencies": [],
+      "filename": "hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+      "installed_bytes": 9822588,
+      "license": "Apache-2.0",
+      "name": "hf-xet",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "hf_xet-1.8.0.dist-info/sboms/hf_xet.cyclonedx.json"
+      ],
+      "sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+      "size": 3911559,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/97/4d/2c76a992b370ff77d0b5219275779f8c9a7dabb8ee649deb265dfed84d0f/hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+      "version": "1.8.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "HOLD_EMBEDDED_RUST_ADVISORY_SCOPE",
+      "rust_sbom_matches": [
+        {
+          "name": "chrono",
+          "version": "0.4.44",
+          "advisories": [
+            "RUSTSEC-2026-0543"
+          ]
+        },
+        {
+          "name": "humantime",
+          "version": "2.3.0",
+          "advisories": [
+            "RUSTSEC-2026-0542"
+          ]
+        },
+        {
+          "name": "pin-utils",
+          "version": "0.1.0",
+          "advisories": [
+            "RUSTSEC-2026-0441"
+          ]
+        },
+        {
+          "name": "quinn-udp",
+          "version": "0.5.14",
+          "advisories": [
+            "RUSTSEC-2026-0538"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.149",
+          "advisories": [
+            "RUSTSEC-2026-0649",
+            "RUSTSEC-2026-0650",
+            "RUSTSEC-2026-0659"
+          ]
+        },
+        {
+          "name": "url",
+          "version": "2.5.8",
+          "advisories": [
+            "RUSTSEC-2026-0592"
+          ]
+        }
+      ],
+      "pe": {
+        "archive_sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+        "embedded_license_paths": [
+          "hf_xet-1.8.0.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "hf_xet/hf_xet.pyd",
+            "imports": [
+              "advapi32.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "combase.dll",
+              "crypt32.dll",
+              "iphlpapi.dll",
+              "kernel32.dll",
+              "ntdll.dll",
+              "oleaut32.dll",
+              "pdh.dll",
+              "powrprof.dll",
+              "psapi.dll",
+              "python3.dll",
+              "shell32.dll",
+              "VCRUNTIME140.dll",
+              "ws2_32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "f4e963b3bc1cfc9fcbdaae1dec8f861a28e35fddd05d9c03753eb9ffae176949",
+            "size": 9512960
+          }
+        ],
+        "record_entries_verified": 7
+      }
+    },
+    {
+      "actual_archive_sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f",
+      "dependencies": [
+        "h11>=0.16",
+        "truststore>=0.10"
+      ],
+      "filename": "httpcore2-2.17.0-py3-none-any.whl",
+      "installed_bytes": 311070,
+      "license": "BSD-3-Clause",
+      "name": "httpcore2",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f",
+      "size": 86100,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/ec/0b/617a09b1d9c80717d1ab0c48184504504fa39ec784ee070b0f4aa2107f0a/httpcore2-2.17.0-py3-none-any.whl",
+      "version": "2.17.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+      "dependencies": [
+        "anyio>=4.10; sys_platform != \"emscripten\"",
+        "httpcore2==2.17.0; sys_platform != \"emscripten\"",
+        "idna>=3.18",
+        "truststore>=0.10; sys_platform != \"emscripten\""
+      ],
+      "filename": "httpx2-2.17.0-py3-none-any.whl",
+      "installed_bytes": 418969,
+      "license": "BSD-3-Clause",
+      "name": "httpx2",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+      "size": 100259,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl",
+      "version": "2.17.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "dependencies": [
+        "click<9.0.0,>=8.4.2",
+        "filelock>=3.10.0",
+        "fsspec>=2023.5.0",
+        "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+        "httpx2<3,>=2.0.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "tqdm>=4.42.1",
+        "typing-extensions>=4.1.0"
+      ],
+      "filename": "huggingface_hub-2.5.0-py3-none-any.whl",
+      "installed_bytes": 3349075,
+      "license": "Apache-2.0",
+      "name": "huggingface-hub",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "f8565260f2031f5a62301d01d8d80bf6f889390f3c3f1b1cfe6d7e10b5a02db8",
+      "size": 863578,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/2f/fa/918231dbefebfee731685a29f7677c7105bf59901532c416aa333a91959f/huggingface_hub-2.5.0-py3-none-any.whl",
+      "version": "2.5.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "dependencies": [],
+      "filename": "idna-3.20-py3-none-any.whl",
+      "installed_bytes": 342091,
+      "license": "BSD-3-Clause",
+      "name": "idna",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "size": 69583,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "version": "3.20",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "cf45ce66a929c64e994185a809c04840d0501db17e663810d993d0f4829265c7",
+      "dependencies": [
+        "zipp>=3.20"
+      ],
+      "filename": "importlib_metadata-10.1.0-py3-none-any.whl",
+      "installed_bytes": 90005,
+      "license": "Apache-2.0",
+      "name": "importlib-metadata",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "cf45ce66a929c64e994185a809c04840d0501db17e663810d993d0f4829265c7",
+      "size": 32221,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/65/b6/495438ad95e0102aff8f6786b5474202f38cd5d4700d03a72b77977dec10/importlib_metadata-10.1.0-py3-none-any.whl",
+      "version": "10.1.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "dependencies": [
+        "MarkupSafe>=2.0"
+      ],
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "installed_bytes": 496892,
+      "license": "BSD-3-Clause",
+      "name": "jinja2",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "size": 134899,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "version": "3.1.6",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "35e90d2dc1d78d67d2caf1e14aa6b3c41b6c3c6bcc3be8f5d1884785fc50bbd5",
+      "dependencies": [
+        "huggingface-hub>=1.32.0",
+        "packaging>=20.0",
+        "pyyaml>=6",
+        "tomlkit>=0.13.3"
+      ],
+      "filename": "kernels-0.19.1-cp310-abi3-win_amd64.whl",
+      "installed_bytes": 6787775,
+      "license": "Apache-2.0",
+      "name": "kernels",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "kernels-0.19.1.dist-info/sboms/kernels-python.cyclonedx.json"
+      ],
+      "sha256": "35e90d2dc1d78d67d2caf1e14aa6b3c41b6c3c6bcc3be8f5d1884785fc50bbd5",
+      "size": 2605090,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/86/ae/b63f31465e28b881bdf3f71e9a5d65145ff08eefd0720c23d43d72bc6ed2/kernels-0.19.1-cp310-abi3-win_amd64.whl",
+      "version": "0.19.1",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "HOLD_EMBEDDED_RUST_ADVISORY_SCOPE",
+      "rust_sbom_matches": [
+        {
+          "name": "block-buffer",
+          "version": "0.12.0",
+          "advisories": [
+            "GHSA-qwgh-2vcv-g2f7"
+          ]
+        },
+        {
+          "name": "chrono",
+          "version": "0.4.44",
+          "advisories": [
+            "RUSTSEC-2026-0543"
+          ]
+        },
+        {
+          "name": "h2",
+          "version": "0.4.13",
+          "advisories": [
+            "RUSTSEC-2026-0258"
+          ]
+        },
+        {
+          "name": "humantime",
+          "version": "2.3.0",
+          "advisories": [
+            "RUSTSEC-2026-0542"
+          ]
+        },
+        {
+          "name": "quinn-proto",
+          "version": "0.11.14",
+          "advisories": [
+            "GHSA-4w2j-m93h-cj5j",
+            "RUSTSEC-2026-0185",
+            "RUSTSEC-2026-0338",
+            "RUSTSEC-2026-0339",
+            "RUSTSEC-2026-0340",
+            "RUSTSEC-2026-0342",
+            "RUSTSEC-2026-0523",
+            "RUSTSEC-2026-0524"
+          ]
+        },
+        {
+          "name": "quinn-udp",
+          "version": "0.5.14",
+          "advisories": [
+            "RUSTSEC-2026-0538"
+          ]
+        },
+        {
+          "name": "rustls",
+          "version": "0.23.40",
+          "advisories": [
+            "GHSA-2mjx-qc3c-rqvc",
+            "GHSA-c8m5-c952-6cm4",
+            "GHSA-h2v8-394m-p7vv",
+            "GHSA-w44r-93j7-qv28",
+            "RUSTSEC-2026-0285",
+            "RUSTSEC-2026-0346",
+            "RUSTSEC-2026-0348",
+            "RUSTSEC-2026-0349"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.149",
+          "advisories": [
+            "RUSTSEC-2026-0649",
+            "RUSTSEC-2026-0650",
+            "RUSTSEC-2026-0659"
+          ]
+        },
+        {
+          "name": "tokio",
+          "version": "1.52.1",
+          "advisories": [
+            "RUSTSEC-2026-0386"
+          ]
+        },
+        {
+          "name": "url",
+          "version": "2.5.8",
+          "advisories": [
+            "RUSTSEC-2026-0592"
+          ]
+        }
+      ],
+      "pe": {
+        "archive_sha256": "35e90d2dc1d78d67d2caf1e14aa6b3c41b6c3c6bcc3be8f5d1884785fc50bbd5",
+        "embedded_license_paths": [],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "kernels/_rust.pyd",
+            "imports": [
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "kernel32.dll",
+              "KERNEL32.dll",
+              "ntdll.dll",
+              "python3.dll",
+              "USERENV.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "ac666a5a2e380af59e26f42849f7ce89ff7f739edda13d2497ff28fd12db4bf5",
+            "size": 6053376
+          }
+        ],
+        "record_entries_verified": 56
+      }
+    },
+    {
+      "actual_archive_sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "dependencies": [
+        "mdurl~=0.1"
+      ],
+      "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "installed_bytes": 258772,
+      "license": "MIT",
+      "name": "markdown-it-py",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "size": 96951,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+      "version": "4.3.0",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+      "dependencies": [],
+      "filename": "markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 35603,
+      "license": "BSD-3-Clause",
+      "name": "markupsafe",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+      "size": 14501,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/80/f0/5792ff768a410f93ee3f84fc19345295ffc352d2c936b424cb37e514714c/markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+      "version": "3.0.4",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+        "embedded_license_paths": [
+          "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "markupsafe/_speedups.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "9acd51b1f7e9a91afb41cf8a357061fe1ffc7ff23c3bc0b9498544eb7a02772d",
+            "size": 11776
+          }
+        ],
+        "record_entries_verified": 11
+      }
+    },
+    {
+      "actual_archive_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "dependencies": [],
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "installed_bytes": 23308,
+      "license": "MIT",
+      "name": "mdurl",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "version": "0.1.2",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "dependencies": [],
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "installed_bytes": 1950197,
+      "license": "BSD",
+      "name": "mpmath",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "size": 536198,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "version": "1.3.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "dependencies": [],
+      "filename": "networkx-3.7-py3-none-any.whl",
+      "installed_bytes": 7298220,
+      "license": "BSD-3-Clause",
+      "name": "networkx",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "size": 2142205,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "version": "3.7",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "dependencies": [],
+      "filename": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 42007678,
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "size": 12710543,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "version": "2.5.5",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+        "embedded_license_paths": [
+          "numpy/ma/LICENSE",
+          "numpy/random/LICENSE.md",
+          "numpy/_core/include/numpy/random/LICENSE.txt",
+          "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+            "imports": [
+              "api-ms-win-crt-conio-l1-1-0.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-private-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+            "size": 20589568
+          },
+          {
+            "filename": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+            "size": 575056
+          },
+          {
+            "filename": "numpy/_core/_multiarray_tests.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "980d123aac29bae022933cb6121569d19f5b934a58641e018cdc0c6d2da8a755",
+            "size": 66048
+          },
+          {
+            "filename": "numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+              "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+            "size": 3865600
+          },
+          {
+            "filename": "numpy/_core/_operand_flag_tests.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "a0ffd1efb7ddc01c4d037805b6cbc333f58cdc6f43bc1f7b257af7e39048490e",
+            "size": 12288
+          },
+          {
+            "filename": "numpy/_core/_rational_tests.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "2fcee4a4432c670064723fc0d80a1a5573ea1d221c84d55548e2e0f23a973f5d",
+            "size": 43520
+          },
+          {
+            "filename": "numpy/_core/_simd.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "ff84212d9062047ece23cebbf28fdfca08866896517f1f2e8d49edf9ef3538c6",
+            "size": 831488
+          },
+          {
+            "filename": "numpy/_core/_struct_ufunc_tests.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "618f4c2f188883bd9f0548a28625091fae9a38491cadad5314411cbed1ace0e5",
+            "size": 14336
+          },
+          {
+            "filename": "numpy/_core/_umath_tests.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "33d77d60d4e18aa0f90c2ba4646ee54dc11439ff2f3747a6c6e17a64efce5650",
+            "size": 34304
+          },
+          {
+            "filename": "numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+            "size": 276480
+          },
+          {
+            "filename": "numpy/linalg/_umath_linalg.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "KERNEL32.dll",
+              "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "67415292ec9f9b94c4ed04f229d27191c32ed69befd2d59fa9621bcd7240bc9f",
+            "size": 113152
+          },
+          {
+            "filename": "numpy/linalg/lapack_lite.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "4e311eb72eb7428c2dbb29e74e8b4e97f8c83b4c2b729163cc453c9b2a3246d3",
+            "size": 18944
+          },
+          {
+            "filename": "numpy/random/_bounded_integers.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "ebfc564e7894926148556327cdd29b54898888028bb6b06ce605046ef2a6d11e",
+            "size": 215552
+          },
+          {
+            "filename": "numpy/random/_common.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "22a8c7dd82b30f2d6641903dd91954c7cf2838db464a5581e69555fbbcbb60c6",
+            "size": 182272
+          },
+          {
+            "filename": "numpy/random/_generator.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "240427da5374cc1d7a22b6a03f6ccdf6aa09ffabcb12b16f6baa0c8649bc58a4",
+            "size": 636928
+          },
+          {
+            "filename": "numpy/random/_mt19937.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "74a472dd332c6be785caab08008c6deffd75ec6abbd83e05cf9be0b6d3b021a7",
+            "size": 93696
+          },
+          {
+            "filename": "numpy/random/_pcg64.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "a0dfae06110b27a3390ee0e69c72dd028c295409164f14c494ef06b690b91fc4",
+            "size": 105472
+          },
+          {
+            "filename": "numpy/random/_philox.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "d127960babc709d50bbfa182ba28190fec21a71c47dd46ef5f37ae268328e128",
+            "size": 93696
+          },
+          {
+            "filename": "numpy/random/_sfc64.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "0c5992e8e108e92d05abccc26391bdf6907b223167f735cf71bcce25d2b305f7",
+            "size": 62976
+          },
+          {
+            "filename": "numpy/random/bit_generator.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "2030deea9289e4210314f609e579047d585cd2a3fcd91bcaa8326972f06933c1",
+            "size": 175616
+          },
+          {
+            "filename": "numpy/random/mtrand.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "b36455e0ab6a4812237f3c33060161f8a5509092d7f191f87571b6f2d6ab985d",
+            "size": 530944
+          }
+        ],
+        "record_entries_verified": 945
+      }
+    },
+    {
+      "actual_archive_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "dependencies": [],
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "installed_bytes": 533676,
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "name": "packaging",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "size": 140049,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "version": "26.4",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+      "dependencies": [],
+      "filename": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 14866857,
+      "license": "MIT-CMU",
+      "name": "pillow",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "pillow-13.0.0.dist-info/sboms/pillow-13.0.0.cdx.json"
+      ],
+      "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+      "size": 7281830,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+      "version": "13.0.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "HOLD_NATIVE_CODEC_PATCH_AUDIT",
+      "pe": {
+        "archive_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+        "embedded_license_paths": [
+          "pillow-13.0.0.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "PIL/_avif.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "5a11e1e5a381572355e3ecbcf65ff5a9f4a9876f65c7264a530a3b4d08fbe9e6",
+            "size": 7890432
+          },
+          {
+            "filename": "PIL/_imaging.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "GDI32.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "USER32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "9ca27b1a45178437d9b57e0d3024ed535226f5150ff16fd2363d90171856f0d8",
+            "size": 2654208
+          },
+          {
+            "filename": "PIL/_imagingcms.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "GDI32.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "USER32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "358c2378268f96e283c590e45a4c8864df0f5400814f1b84e555336a15484ee3",
+            "size": 272384
+          },
+          {
+            "filename": "PIL/_imagingft.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c999b975a2504bd79543167d9bf3b777041983296c49ab2b8b69328c2a002fe9",
+            "size": 2247168
+          },
+          {
+            "filename": "PIL/_imagingmath.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "6741c4567501c127f78b41814e4bb9f748f4883c9bba4e1d536bae91df239746",
+            "size": 21504
+          },
+          {
+            "filename": "PIL/_imagingmorph.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "8a37f56a4eac2d1f8b34b6a62935b4701b7165b9a4237bc63a1cc01b802c224c",
+            "size": 12288
+          },
+          {
+            "filename": "PIL/_imagingtk.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "PSAPI.DLL",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "b4e95439db8008cdede934b11ae8984b48ebf658140cb243d48fe5751dd7b96e",
+            "size": 14336
+          },
+          {
+            "filename": "PIL/_webp.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "0a52c832b08413721f0bb09b7bdd496ef7b10e5e22a27e64a756f7daa184b425",
+            "size": 415744
+          }
+        ],
+        "record_entries_verified": 120
+      }
+    },
+    {
+      "actual_archive_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "dependencies": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4"
+      ],
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "installed_bytes": 1990898,
+      "license": "MIT",
+      "name": "pydantic",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "size": 494865,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+      "version": "2.14.4",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+      "dependencies": [
+        "typing-extensions>=4.16.0"
+      ],
+      "filename": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 6186555,
+      "license": "MIT",
+      "name": "pydantic-core",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "pydantic_core-2.50.5.dist-info/sboms/pydantic-core.cyclonedx.json"
+      ],
+      "sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+      "size": 2278977,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/bd/da/feb489c6252364355d1f314a284a542cd6788cebe83f9507d4af81c95f4a/pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+      "version": "2.50.5",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "HOLD_EMBEDDED_RUST_ADVISORY_SCOPE",
+      "rust_sbom_matches": [
+        {
+          "name": "serde_json",
+          "version": "1.0.151",
+          "advisories": [
+            "RUSTSEC-2026-0649",
+            "RUSTSEC-2026-0650",
+            "RUSTSEC-2026-0659"
+          ]
+        },
+        {
+          "name": "url",
+          "version": "2.5.8",
+          "advisories": [
+            "RUSTSEC-2026-0592"
+          ]
+        }
+      ],
+      "pe": {
+        "archive_sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+        "embedded_license_paths": [
+          "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "pydantic_core/_pydantic_core.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "KERNEL32.dll",
+              "ntdll.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "81e657e56178d1ed431978dac47377f69eaf6e84ca47c56d3089dcacef555ee2",
+            "size": 5816832
+          }
+        ],
+        "record_entries_verified": 11
+      }
+    },
+    {
+      "actual_archive_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "dependencies": [],
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "installed_bytes": 4621166,
+      "license": "BSD-2-Clause",
+      "name": "pygments",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "size": 1250147,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "version": "2.21.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+      "dependencies": [],
+      "filename": "pyyaml-6.0.4-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 482621,
+      "license": "MIT",
+      "name": "pyyaml",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+      "size": 157525,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/b4/b5/e5cf6ca786f8a5b9bd91e01fe8f2113300bc5628fcfdd3ca02d271970824/pyyaml-6.0.4-cp314-cp314-win_amd64.whl",
+      "version": "6.0.4",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+        "embedded_license_paths": [
+          "pyyaml-6.0.4.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "yaml/_yaml.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "99b3b2abfd14276e3fb1262a4bb7f050bad432d0cc1bd127ea0fbf8503599415",
+            "size": 258048
+          }
+        ],
+        "record_entries_verified": 24
+      }
+    },
+    {
+      "actual_archive_sha256": "f08fe1c37b2cec921fa9801420d807a878eced635dccec663f037f979dd8c3d5",
+      "dependencies": [],
+      "filename": "regex-2026.11.30-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 1220863,
+      "license": "Apache-2.0 AND CNRI-Python",
+      "name": "regex",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "f08fe1c37b2cec921fa9801420d807a878eced635dccec663f037f979dd8c3d5",
+      "size": 286341,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/dc/c2/44e9d348a071cbb2da2045ebb09fd208a554c4594cb09c62e0674c8238c9/regex-2026.11.30-cp314-cp314-win_amd64.whl",
+      "version": "2026.11.30",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "f08fe1c37b2cec921fa9801420d807a878eced635dccec663f037f979dd8c3d5",
+        "embedded_license_paths": [
+          "regex-2026.11.30.dist-info/licenses/LICENSE.txt"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "regex/_regex.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "KERNEL32.dll",
+              "python314.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "3088b54307fdbacde6af5b750c7bcd09c0c359da33cc71a633fcb5648a3e4585",
+            "size": 737792
+          }
+        ],
+        "record_entries_verified": 10
+      }
+    },
+    {
+      "actual_archive_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "dependencies": [
+        "certifi>=2023.5.7",
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26"
+      ],
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "installed_bytes": 234397,
+      "license": "Apache-2.0",
+      "name": "requests",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "size": 73075,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "version": "2.34.2",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "dependencies": [
+        "markdown-it-py>=2.2.0",
+        "pygments<3.0.0,>=2.13.0"
+      ],
+      "filename": "rich-15.0.0-py3-none-any.whl",
+      "installed_bytes": 1245816,
+      "license": "MIT",
+      "name": "rich",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "size": 310654,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+      "version": "15.0.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "1db952dcc409025717c7ffab88b02cc68ca4e2cb0b5558baff844bb7ee430fa0",
+      "dependencies": [],
+      "filename": "safetensors-0.9.0rc1-cp310-abi3-win_amd64.whl",
+      "installed_bytes": 916453,
+      "license": "Apache-2.0",
+      "name": "safetensors",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "safetensors-0.9.0rc1.dist-info/sboms/safetensors-python.cyclonedx.json"
+      ],
+      "sha256": "1db952dcc409025717c7ffab88b02cc68ca4e2cb0b5558baff844bb7ee430fa0",
+      "size": 375972,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/cc/91/aabb087e9aa31a1aea58218f7360f0765b214ed17c02715942787c513922/safetensors-0.9.0rc1-cp310-abi3-win_amd64.whl",
+      "version": "0.9.0rc1",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "HOLD_EMBEDDED_RUST_ADVISORY_SCOPE",
+      "rust_sbom_matches": [
+        {
+          "name": "serde_json",
+          "version": "1.0.151",
+          "advisories": [
+            "RUSTSEC-2026-0649",
+            "RUSTSEC-2026-0650",
+            "RUSTSEC-2026-0659"
+          ]
+        }
+      ],
+      "pe": {
+        "archive_sha256": "1db952dcc409025717c7ffab88b02cc68ca4e2cb0b5558baff844bb7ee430fa0",
+        "embedded_license_paths": [
+          "safetensors-0.9.0rc1.dist-info/licenses/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "safetensors/_safetensors_rust.pyd",
+            "imports": [
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "kernel32.dll",
+              "KERNEL32.dll",
+              "ntdll.dll",
+              "python3.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c59d2cb5d24cfdf76b597479223c5513ffa43e806975b249e35a7d9699f73f79",
+            "size": 797184
+          }
+        ],
+        "record_entries_verified": 15
+      }
+    },
+    {
+      "actual_archive_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "dependencies": [],
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "installed_bytes": 3002768,
+      "license": "MIT",
+      "name": "setuptools",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "size": 876263,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+      "version": "84.2.1",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE",
+      "pe": {
+        "archive_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "embedded_license_paths": [
+          "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/packaging/licenses/__init__.py",
+          "setuptools/_vendor/packaging/licenses/_spdx.py",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "setuptools/config/NOTICE",
+          "setuptools/config/_validate_pyproject/NOTICE",
+          "setuptools-84.2.1.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+        ],
+        "has_pth": true,
+        "native_files": [
+          {
+            "filename": "setuptools/cli-32.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-i386",
+            "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+            "size": 11776
+          },
+          {
+            "filename": "setuptools/cli-64.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "bbb3de5707629e6a60a0c238cd477b28f07f0066982fda953fa6fcec39073a4a",
+            "size": 14336
+          },
+          {
+            "filename": "setuptools/cli-arm64.exe",
+            "imports": [],
+            "pe_format": "PE ARM64 setuptools launcher template",
+            "sha256": "b9a7d08da880dfac8bcf548eba4b06fb59b6f09b17d33148a0f6618328926c61",
+            "size": 13824
+          },
+          {
+            "filename": "setuptools/cli.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-i386",
+            "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+            "size": 11776
+          },
+          {
+            "filename": "setuptools/gui-32.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-i386",
+            "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c",
+            "size": 11776
+          },
+          {
+            "filename": "setuptools/gui-64.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "3471b6140eadc6412277dbbefe3fef8c345a0f1a59776086b80a3618c3a83e3b",
+            "size": 14336
+          },
+          {
+            "filename": "setuptools/gui-arm64.exe",
+            "imports": [],
+            "pe_format": "PE ARM64 setuptools launcher template",
+            "sha256": "e694f4743405c8b5926ff457db6fe7f1a12dec7c16a9c3864784d3f4e07ae097",
+            "size": 13824
+          },
+          {
+            "filename": "setuptools/gui.exe",
+            "imports": [
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-i386",
+            "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c",
+            "size": 11776
+          }
+        ],
+        "record_entries_verified": 348
+      }
+    },
+    {
+      "actual_archive_sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "dependencies": [],
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "installed_bytes": 18479,
+      "license": "ISC License",
+      "name": "shellingham",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "size": 9755,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+      "version": "1.5.4",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "dependencies": [
+        "mpmath<1.4,>=1.1.0"
+      ],
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "installed_bytes": 26841861,
+      "license": "BSD",
+      "name": "sympy",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "size": 6299353,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "version": "1.14.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "1f0823bb00c5fdc98e487354d54dd55a03848d61a1a0bf29a68c77f24f3b26c3",
+      "dependencies": [
+        "huggingface-hub<3.0,>=0.16.4"
+      ],
+      "filename": "tokenizers-0.23.3-cp310-abi3-win_amd64.whl",
+      "installed_bytes": 8241663,
+      "license": "Apache-2.0",
+      "name": "tokenizers",
+      "pypi_advisories": [],
+      "sbom_files": [
+        "tokenizers-0.23.3.dist-info/sboms/tokenizers-python.cyclonedx.json"
+      ],
+      "sha256": "1f0823bb00c5fdc98e487354d54dd55a03848d61a1a0bf29a68c77f24f3b26c3",
+      "size": 2872101,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/d1/6c/24f074c9a0efb98e61b20aafe6b2641922d5db24e447d5d6daffd9e17555/tokenizers-0.23.3-cp310-abi3-win_amd64.whl",
+      "version": "0.23.3",
+      "license_evidence": "Upstream project declaration; full embedded notices review pending",
+      "disposition": "HOLD_EMBEDDED_RUST_ADVISORY_SCOPE",
+      "rust_sbom_matches": [
+        {
+          "name": "paste",
+          "version": "1.0.15",
+          "advisories": [
+            "RUSTSEC-2024-0436"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.151",
+          "advisories": [
+            "RUSTSEC-2026-0649",
+            "RUSTSEC-2026-0650",
+            "RUSTSEC-2026-0659"
+          ]
+        },
+        {
+          "name": "tokio",
+          "version": "1.53.1",
+          "advisories": [
+            "RUSTSEC-2026-0386"
+          ]
+        }
+      ],
+      "pe": {
+        "archive_sha256": "1f0823bb00c5fdc98e487354d54dd55a03848d61a1a0bf29a68c77f24f3b26c3",
+        "embedded_license_paths": [],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "tokenizers/tokenizers.pyd",
+            "imports": [
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "kernel32.dll",
+              "KERNEL32.dll",
+              "ntdll.dll",
+              "python3.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "cef9accc734aed0f2095ba7c073a48f90cb2f6dfd50e02b22f9f7d75727aadd9",
+            "size": 7860736
+          }
+        ],
+        "record_entries_verified": 31
+      }
+    },
+    {
+      "actual_archive_sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+      "dependencies": [],
+      "filename": "tomlkit-0.15.3-py3-none-any.whl",
+      "installed_bytes": 226493,
+      "license": "MIT",
+      "name": "tomlkit",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+      "size": 55467,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",
+      "version": "0.15.3",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "f070bea62298fa4964c365b0d8788754a2f50610ea5885f7a3d1d103bb8de64b",
+      "dependencies": [
+        "filelock",
+        "fsspec>=0.8.5",
+        "jinja2",
+        "networkx>=2.5.1",
+        "setuptools>=77.0.3",
+        "sympy>=1.13.3",
+        "typing-extensions>=4.13.0"
+      ],
+      "filename": "torch-2.15.0+cu132-cp314-cp314-win_amd64.whl",
+      "installed_bytes": 3107486319,
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "name": "torch",
+      "sbom_files": [],
+      "sha256": "f070bea62298fa4964c365b0d8788754a2f50610ea5885f7a3d1d103bb8de64b",
+      "size": 2115653661,
+      "source": "official PyTorch cu132 index",
+      "url": "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp314-cp314-win_amd64.whl",
+      "version": "2.15.0+cu132",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "HOLD_EMBEDDED_ONEMKL_PATCH_LEVEL_UNPROVEN",
+      "pe": {
+        "archive_sha256": "f070bea62298fa4964c365b0d8788754a2f50610ea5885f7a3d1d103bb8de64b",
+        "embedded_license_paths": [
+          "torch/_vendor/packaging/LICENSE",
+          "torch/_vendor/packaging/LICENSE.APACHE",
+          "torch/_vendor/packaging/LICENSE.BSD",
+          "torch/_vendor/quack/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/aiter/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/composable_kernel/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cpp-httplib/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cpuinfo/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cudnn_frontend/LICENSE-MIT.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cudnn_frontend/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cutlass/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flatbuffers/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fmt/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/FP16/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/FXdiv/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/gloo/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/ideep/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/kineto/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/llvm-openmp/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/mimalloc/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/miniz-3.0.2/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/mslk/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/nlohmann/LICENSE.MIT",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/NNPACK/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/NVTX/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/onnx/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/perfetto/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/protobuf/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/psimd/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/pthreadpool/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/pybind11/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/sleef/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/tensorpipe/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/VulkanMemoryAllocator/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/XNNPACK/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/tensorpipe/third_party/libnop/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE-extra",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/mslk/mslk/attention/flash_attn/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/mslk/external/composable_kernel/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/mslk/external/cutlass/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/ideep/mkl-dnn/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/gloo/gloo/transport/uv/LICENSE.uvw",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/gemmlowp/gemmlowp/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/third_party/aiter/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/flash_attn/cute/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/csrc/composable_kernel/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/flash-attention/csrc/cutlass/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/composable_kernel/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/cpuinfo/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/cutlass/LICENSE.txt",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/cpuinfo/deps/clog/LICENSE",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+          "torch-2.15.0+cu132.dist-info/licenses/third_party/aiter/3rdparty/composable_kernel/LICENSE"
+        ],
+        "has_pth": false,
+        "native_files": [
+          {
+            "filename": "torch/_C.cp314-win_amd64.pyd",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "torch_python.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "5b470957ebf424a1c03febc23d2a1aba84a02c026f87a24114e79000d9f997d7",
+            "size": 9728
+          },
+          {
+            "filename": "torch/bin/protoc.exe",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "ddbdd97b5a3d414a81b3300ef094980a3c5ea18ae90712dde130ec4ba13b8f81",
+            "size": 2809856
+          },
+          {
+            "filename": "torch/lib/c10.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "dbghelp.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "b117abd6befc5bc005aa863b8b63246535d891c1a1e2831854d7e78f14b8494a",
+            "size": 1135104
+          },
+          {
+            "filename": "torch/lib/c10_cuda.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "c10.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "11a604ab64ff71ea39971cd2ea8aeb4da64cf535947011f63bf96ea50f977a61",
+            "size": 631296
+          },
+          {
+            "filename": "torch/lib/caffe2_nvrtc.dll",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "nvrtc64_130_0.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c596443059e94357b554df3fd330edd89916e7b6d863fcf9f2483042d589270e",
+            "size": 75264
+          },
+          {
+            "filename": "torch/lib/cublas64_13.dll",
+            "imports": [
+              "cublasLt64_13.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "91200c2ff57b8477e94254a4501030d75e1bb35a2de3a476e7ab66df897cb046",
+            "size": 51572848
+          },
+          {
+            "filename": "torch/lib/cublasLt64_13.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "8f54d7b3e5173bf2659f45bad6ae789ffef8218ab6254f10c0cc0cc5e3ec874c",
+            "size": 455685232
+          },
+          {
+            "filename": "torch/lib/cudart64_13.dll",
+            "imports": [
+              "api-ms-win-core-console-l1-1-0.dll",
+              "api-ms-win-core-datetime-l1-1-0.dll",
+              "api-ms-win-core-debug-l1-1-0.dll",
+              "api-ms-win-core-errorhandling-l1-1-0.dll",
+              "api-ms-win-core-file-l1-1-0.dll",
+              "api-ms-win-core-handle-l1-1-0.dll",
+              "api-ms-win-core-heap-l1-1-0.dll",
+              "api-ms-win-core-interlocked-l1-1-0.dll",
+              "api-ms-win-core-libraryloader-l1-2-0.dll",
+              "api-ms-win-core-localization-l1-2-0.dll",
+              "api-ms-win-core-processenvironment-l1-1-0.dll",
+              "api-ms-win-core-processthreads-l1-1-0.dll",
+              "api-ms-win-core-processthreads-l1-1-1.dll",
+              "api-ms-win-core-profile-l1-1-0.dll",
+              "api-ms-win-core-rtlsupport-l1-1-0.dll",
+              "api-ms-win-core-string-l1-1-0.dll",
+              "api-ms-win-core-synch-l1-1-0.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-core-sysinfo-l1-1-0.dll",
+              "api-ms-win-core-util-l1-1-0.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c",
+            "size": 555120
+          },
+          {
+            "filename": "torch/lib/cudnn64_9.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "1a0728a6bd5c704bcdd1347cc6127fb6085fce773aaf9f1824281e9846c7b090",
+            "size": 270448
+          },
+          {
+            "filename": "torch/lib/cudnn_adv64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "cudnn_ops64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "235134b2f410569d3517da2df3cccc5bc8b3ed8466bb49c2503702598d2bf12a",
+            "size": 105227888
+          },
+          {
+            "filename": "torch/lib/cudnn_cnn64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "cudnn_ops64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "f479a762f5e8b10ae737a8a279cef630e41ce4d4b32618f1fd9f943f61ff18d5",
+            "size": 1533040
+          },
+          {
+            "filename": "torch/lib/cudnn_engines_precompiled64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c289ff5cab82e2be6a2ad116f966f4c655c94e11731e146bc3963d809eb46fc8",
+            "size": 224516720
+          },
+          {
+            "filename": "torch/lib/cudnn_engines_runtime_compiled64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "30a222f73ea8b89c216cc5384080addff3632a77ae6eed0d1eaa87fb57d9b184",
+            "size": 32993904
+          },
+          {
+            "filename": "torch/lib/cudnn_engines_tensor_ir64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "b97ef392f51923ee8dc616dca596fbc6f979281b135eb76991e8cadd43c6294f",
+            "size": 156272
+          },
+          {
+            "filename": "torch/lib/cudnn_ext64_9.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "ba3a74ab3996caee8ca893825db87b27e97f00ab14a13f7e985fd2ebc7683ea0",
+            "size": 130160
+          },
+          {
+            "filename": "torch/lib/cudnn_graph64_9.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "KERNEL32.dll",
+              "ntdll.dll",
+              "ole32.dll",
+              "SHELL32.dll",
+              "USER32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "8f98ea372de52da536559b538f84739b0f1c50ae7f32a07e7fd111f4938fb641",
+            "size": 116192880
+          },
+          {
+            "filename": "torch/lib/cudnn_heuristic64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "7ff562ba7530ff390575abd62794338565d397cd5627760bb94028e6d256012d",
+            "size": 73166960
+          },
+          {
+            "filename": "torch/lib/cudnn_ops64_9.dll",
+            "imports": [
+              "cudnn_graph64_9.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "bf813ebb0a8c1e09dd95499ac701b5e45e3d066d5624b2716a289ed5a2ca1c28",
+            "size": 37461616
+          },
+          {
+            "filename": "torch/lib/cufft64_12.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "57a6d34c6e63dcf5e6b9929acd607ec4ba66632b8f0c7f3e460c6bc038de5933",
+            "size": 290169456
+          },
+          {
+            "filename": "torch/lib/cufftw64_12.dll",
+            "imports": [
+              "cufft64_12.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "88d089792ac4946fe7c0766d587ca12fa1c68b5e3ed8cfd11e2637c427eb6074",
+            "size": 201328
+          },
+          {
+            "filename": "torch/lib/cupti64_2026.1.2.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "bcrypt.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "USER32.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "1f82aab84add537795a0d92da79b93c56c630988d389172cc5bb2eda67814769",
+            "size": 2951792
+          },
+          {
+            "filename": "torch/lib/curand64_10.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "dcbf088500cdd791153b43a883c7494d48230c292c846f42199530f5b9506e19",
+            "size": 59196016
+          },
+          {
+            "filename": "torch/lib/cusolver64_12.dll",
+            "imports": [
+              "cublas64_13.dll",
+              "cublasLt64_13.dll",
+              "cusparse64_12.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "65093eea22c870d1d1d7bfe6803ec1be88b8240d15c297c2564046b6f52e2ef9",
+            "size": 144745072
+          },
+          {
+            "filename": "torch/lib/cusolverMg64_12.dll",
+            "imports": [
+              "cublas64_13.dll",
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "57d0771468a7e93524872d83d4748464b16361e618b9cf36f798d09aa1c2a17b",
+            "size": 111848560
+          },
+          {
+            "filename": "torch/lib/cusparse64_12.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "1065d73bd9d604101886b99c9f34aec28e828e7d88c38ea69eaaddf08a9e0e7b",
+            "size": 163263600
+          },
+          {
+            "filename": "torch/lib/libiomp5md.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "imagehlp.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "WINTRUST.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "b0d2c2beac01b5c2d0f74912cb3e5bc50ab0b060d9d5ceb62b76fdfa690ceec5",
+            "size": 1633408
+          },
+          {
+            "filename": "torch/lib/libiompstubs5md.dll",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "28dfb02012ddfa8a9549c53209820f7d6fac56c10e94e5920851b3640f69b4ff",
+            "size": 44160
+          },
+          {
+            "filename": "torch/lib/nvJitLink_130_0.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "KERNEL32.dll",
+              "ole32.dll",
+              "SHELL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "c0bcb78bb540a4dab10fcadbceebab4ef2dca80dd8ae71e3f02a00caa48992ae",
+            "size": 88482416
+          },
+          {
+            "filename": "torch/lib/nvToolsExt64_1.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "0fe54f1b80ad3e44da2a3d9f0956e7c3903029d6319689ce1c4068f7a20932f3",
+            "size": 48128
+          },
+          {
+            "filename": "torch/lib/nvperf_host.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "GDI32.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "SETUPAPI.dll",
+              "USER32.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "d83b5df183c6ac0fefb59991247365b590a7ebe4a7f8c2b8a915b338cd1564e6",
+            "size": 28580976
+          },
+          {
+            "filename": "torch/lib/nvrtc-builtins64_132.dll",
+            "imports": [
+              "KERNEL32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "dad405d84c454335a52e15b4adad8ce6dbb50ec8a767d551eed5bb5f6604d02a",
+            "size": 4535408
+          },
+          {
+            "filename": "torch/lib/nvrtc64_130_0.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "KERNEL32.dll",
+              "ole32.dll",
+              "SHELL32.dll",
+              "USER32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "811de6ca8c45be6436174fd6e7446b6d76dab27490a6aec6b0dd8374b8d329ca",
+            "size": 94862448
+          },
+          {
+            "filename": "torch/lib/shm.dll",
+            "imports": [
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "c10.dll",
+              "KERNEL32.dll",
+              "torch_cpu.dll",
+              "torch_cuda.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "7e8fbd1d3a1430ace10589d180d1049a6182bf0705c2c8b0633ade83853b2b8a",
+            "size": 15360
+          },
+          {
+            "filename": "torch/lib/torch.dll",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "torch_cuda.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "e1e729746ded1087b3d0d8d0cf46b1c0c42f2aac2b707feecf3b1420e1231261",
+            "size": 9728
+          },
+          {
+            "filename": "torch/lib/torch_cpu.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-process-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "c10.dll",
+              "cupti64_2026.1.2.dll",
+              "KERNEL32.dll",
+              "libiomp5md.dll",
+              "MSVCP140.dll",
+              "uv.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll",
+              "VCRUNTIME140_THREADS.dll",
+              "WS2_32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "683dd29b415d16deba7bc4951a30cadd2b19c96a5d1d5a49f9109e0ebd780ca5",
+            "size": 309626368
+          },
+          {
+            "filename": "torch/lib/torch_cuda.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "c10.dll",
+              "c10_cuda.dll",
+              "cublas64_13.dll",
+              "cublasLt64_13.dll",
+              "cudnn64_9.dll",
+              "cufft64_12.dll",
+              "cusolver64_12.dll",
+              "cusparse64_12.dll",
+              "KERNEL32.dll",
+              "libiomp5md.dll",
+              "MSVCP140.dll",
+              "nvrtc64_130_0.dll",
+              "torch_cpu.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "1656b43b3511f3992af0095ac1036e129a40b6034fe5ece757b31e26f246e27e",
+            "size": 531497472
+          },
+          {
+            "filename": "torch/lib/torch_global_deps.dll",
+            "imports": [
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "1bd2bd63628d5e6886d9d6ed7b8c786453cac9590d8a27a8a0f1915bfb046274",
+            "size": 9728
+          },
+          {
+            "filename": "torch/lib/torch_python.dll",
+            "imports": [
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-time-l1-1-0.dll",
+              "c10.dll",
+              "c10_cuda.dll",
+              "cudnn64_9.dll",
+              "KERNEL32.dll",
+              "MSVCP140.dll",
+              "MSVCP140_ATOMIC_WAIT.dll",
+              "python314.dll",
+              "shm.dll",
+              "torch_cpu.dll",
+              "torch_cuda.dll",
+              "VCRUNTIME140.dll",
+              "VCRUNTIME140_1.dll",
+              "WS2_32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "3d188d6599b0d7738b9e0d8c648e3d89531b4b46a5f79d8ae07e9d07ba75d9be",
+            "size": 20954624
+          },
+          {
+            "filename": "torch/lib/uv.dll",
+            "imports": [
+              "ADVAPI32.dll",
+              "api-ms-win-crt-convert-l1-1-0.dll",
+              "api-ms-win-crt-environment-l1-1-0.dll",
+              "api-ms-win-crt-filesystem-l1-1-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "api-ms-win-crt-string-l1-1-0.dll",
+              "api-ms-win-crt-utility-l1-1-0.dll",
+              "IPHLPAPI.DLL",
+              "KERNEL32.dll",
+              "PSAPI.DLL",
+              "USER32.dll",
+              "USERENV.dll",
+              "VCRUNTIME140.dll",
+              "WS2_32.dll"
+            ],
+            "pe_format": "pei-x86-64",
+            "sha256": "fa569e682fc5fb7a8eb94c6829af9f30a569748dbbc6bce39735d48bc960bcf8",
+            "size": 195072
+          }
+        ],
+        "record_entries_verified": 12389
+      }
+    },
+    {
+      "actual_archive_sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "dependencies": [
+        "colorama; platform_system == \"Windows\""
+      ],
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "installed_bytes": 233479,
+      "license": "MPL-2.0 AND MIT",
+      "name": "tqdm",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "size": 80199,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "version": "4.70.1",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52",
+      "dependencies": [
+        "huggingface-hub<3.0,>=2.4.0",
+        "kernels<0.20,>=0.19.1",
+        "numpy>=1.17",
+        "packaging>=20.0",
+        "pyyaml>=5.1",
+        "regex>=2025.10.22",
+        "safetensors>=0.8.0",
+        "tokenizers<0.24.0,>=0.23.1",
+        "tqdm>=4.60",
+        "typer"
+      ],
+      "filename": "transformers-5.25.0-py3-none-any.whl",
+      "installed_bytes": 54676599,
+      "license": "Apache 2.0 License",
+      "name": "transformers",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52",
+      "size": 13761841,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl",
+      "version": "5.25.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "dependencies": [],
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "installed_bytes": 63033,
+      "license": "MIT",
+      "name": "truststore",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "size": 19017,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "version": "0.10.5",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c",
+      "dependencies": [
+        "annotated-doc>=0.0.2",
+        "colorama; platform_system == \"Windows\"",
+        "pydantic>=2.5.3",
+        "rich>=13.8.0",
+        "shellingham>=1.3.0"
+      ],
+      "filename": "typer-0.29.3-py3-none-any.whl",
+      "installed_bytes": 471365,
+      "license": "MIT",
+      "name": "typer",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c",
+      "size": 121082,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/d9/43/a3e7ce867dc4fa852f4223ada99d29bc9ba5faf32496b63ec587cd10a0d7/typer-0.29.3-py3-none-any.whl",
+      "version": "0.29.3",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "dependencies": [],
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "installed_bytes": 182767,
+      "license": "PSF-2.0",
+      "name": "typing-extensions",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "version": "4.16.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "dependencies": [
+        "typing-extensions>=4.15.0"
+      ],
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "installed_bytes": 55266,
+      "license": "MIT",
+      "name": "typing-inspection",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "size": 14874,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+      "version": "0.4.5",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "dependencies": [],
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "installed_bytes": 450461,
+      "license": "MIT",
+      "name": "urllib3",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "size": 135717,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+      "version": "2.8.0",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    },
+    {
+      "actual_archive_sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+      "dependencies": [],
+      "filename": "zipp-4.1.2-py3-none-any.whl",
+      "installed_bytes": 24397,
+      "license": "MIT",
+      "name": "zipp",
+      "pypi_advisories": [],
+      "sbom_files": [],
+      "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+      "size": 10581,
+      "source": "PyPI version record",
+      "url": "https://files.pythonhosted.org/packages/b8/44/7bd2007260da11cccca29ba2d4c345f1287aa663db38ee7cefeabf6386a5/zipp-4.1.2-py3-none-any.whl",
+      "version": "4.1.2",
+      "license_evidence": "Exact wheel METADATA or PyPI release metadata",
+      "disposition": "STAGED_CANDIDATE"
+    }
+  ]
+}
