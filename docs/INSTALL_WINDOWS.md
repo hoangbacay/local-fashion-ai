@@ -30,6 +30,8 @@ Dùng canary nội bộ đã được duyệt. Chứng minh control có thể k�
 
 Trước cài thử, ghi version đang hoạt động và tạo prefix M7 ở đường dẫn mới. Giữ ảnh gốc, ảnh xuất, file của người dùng và runtime cũ ngoài thư mục prefix thử. Nếu lỗi, dừng job, xác nhận cây tiến trình đã thoát, ngừng chọn prefix mới và chuyển lại đúng prefix trước đó nếu vẫn qua Security Gate. Giữ log đã lược thông tin riêng tư ở phạm vi dự án để chẩn đoán. Chỉ đổi tên hoặc gỡ các thư mục runtime/cache/dev do dự án tạo sau khi đối chiếu đường dẫn tuyệt đối, loại reparse point và xác nhận không có dữ liệu người dùng. Khi chưa có bản trước đạt, giữ app ở trạng thái không chạy inference. Không sửa Registry, driver, Defender, SmartScreen, Firewall, startup task hoặc service.
 
+Trước khi kích hoạt lại prefix cũ, đối chiếu source commit, hash manifest, phiên bản Python, hash của wheel và model với hồ sơ nghiệm thu của prefix đó. Chạy lại smoke offline với mannequin và kiểm tra verdict, timeout, hủy và dọn job. Nếu một kiểm tra không đạt, giữ trạng thái HOLD và ghi kết quả cạnh manifest triển khai. Hồ sơ M7 hiện chưa có prefix Windows đạt điều kiện chuyển đổi. [Manifest triển khai offline](../security/windows-m7.offline-deployment.json)
+
 ComfyUI tiếp tục là phương án dự phòng với cổng artifact riêng. [Hồ sơ ComfyUI](COMFYUI_CONTRACT.md)
 
 ## M5 · Hồ sơ kiểm thử desktop trước M7

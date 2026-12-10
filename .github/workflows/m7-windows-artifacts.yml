@@ -9,10 +9,8 @@ permissions:
 
 jobs:
   windows-artifact-build:
-    if: >-
-      ${{ github.repository == 'hoangbacay/local-fashion-ai' &&
-          github.event.before == '0000000000000000000000000000000000000000' &&
-          github.run_attempt == 1 }}
+    # The single artifact-build attempt is recorded in the M7 offline manifest.
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 45
     defaults:

@@ -14,7 +14,8 @@
   "pins": {
     "security/windows-m7.candidate.json": "a5ea7562964312d13bac911aec237cfedbddfc5255101671b6378d39b2cdc549",
     "security/windows-m7.source-plan.json": "5d8b5fdff005bc65aee5bba9bfe3e118805461a037a3f498741c2eee3e23af8e",
-    "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9"
+    "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9",
+    "security/windows-m7.build-tools.json": "461867588f84dcce0b0b48bf3012270b44544ff50429fbe35fcb8f2e8c6fd895"
   },
   "verified_inputs": {
     "source_and_toolchain_archives": 14,
@@ -37,7 +38,29 @@
     "previous_run_scope": "One successful manually approved M5 Windows CPU run. Permission consumed.",
     "m7_run_approved": true,
     "m7_max_standard_runs": 2,
-    "m7_runs_observed": 0
+    "m7_runs_observed": 1,
+    "artifact_build_attempt": {
+      "run_id": 48504154468,
+      "attempt": 1,
+      "head_sha": "9d301915b6a5ea25062f4345b6e0e26c0539fe7b",
+      "runner_label": "windows-2025",
+      "expected_image": "20261207.357.1",
+      "observed_image": "20261129.326.1",
+      "result": "FAILED_RUNNER_IMAGE_PREFLIGHT",
+      "source_staging_in_run": "SKIPPED",
+      "build_and_static_checks_in_run": "SKIPPED",
+      "replacement_wheels_produced": 0
+    },
+    "observed_image_metadata": {
+      "tag": "win25-vs2026/20261129.326",
+      "source_commit": "6ebce85017283f674c073a1bf9835ec52147767c",
+      "readme_sha256": "a6358e26753d490d286c3bef8754e4cc832cb4e40dc16c7feecae8922c27ca5e",
+      "visual_studio": "18.12.12412.261",
+      "windows_sdk": "10.0.26100.0",
+      "cached_python": "3.14.10",
+      "status": "Official image inventory verified. Actual compiler, linker and SDK binary evidence pending."
+    },
+    "integration_attempt": "HOLD_UNTIL_BINARY_SECURITY_GATE_AND_INDEPENDENT_ISOLATION"
   },
   "required_before_deployment": [
     "Verify the exact Windows runner, MSVC, SDK, CPython, toolchain publishers and signatures.",
@@ -46,5 +69,6 @@
     "Verify the Windows worker network and Job Object boundary with control tests.",
     "Pass Windows CPU load, Safety Checker, synthetic inpainting and regression tests.",
     "Obtain separate approval for target PC preflight, offline installation and GPU benchmarking."
-  ]
+  ],
+  "rollback_runbook": "docs/INSTALL_WINDOWS.md#rollback-và-gỡ-bỏ"
 }

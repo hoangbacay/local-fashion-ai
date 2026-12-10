@@ -18,6 +18,8 @@ bash scripts/cloud/run_rc_v2.sh benchmark --output /workspace/scratch/lfa-m7-ben
 
 Từ terminal của desktop Cloud, dùng `bash scripts/cloud/run_rc_v2.sh desktop`. Launcher Cloud v2 đặt deadline worker 300 giây để có dư địa cho CPU giới hạn. Vẫn có thể chạy lại một preset cụ thể với `benchmark --preset SPORT --output <thư-mục-mới>`. Setup băm lại archive trong staging nếu có. Một workspace sạch tải artifact công bố và dựng năm wheel Rust từ cache nội dung đã khóa. Đường dẫn tuyệt đối `/workspace/scratch/lfa-rc-bootstrap` dành cho bản build v2 và cần trống khi dựng từ đầu. Nếu đã có build cũ, giữ nó ở thư mục khác trước khi thử lại. Prefix được đánh dấu sau khi lắp thành công. Các lần khởi động worker dùng bộ lọc socket và Safety Checker trong source đã ghim.
 
+Các đường dẫn mặc định nằm dưới `/workspace/scratch`. `lfa-rc-review-stage` chứa archive, model và cấu hình đã ghim. `lfa-rc-review-prefix` chứa runtime đã lắp. `local-fashion-ai-rc-v2/download-cache` là cache đầu vào dựng Rust. `local-fashion-ai-dev` chứa Ruff, Pillow và font X11. Setup tái sử dụng archive sau khi kiểm tra hash. Đã kiểm tra cài từ cache và lắp prefix trống từ staging đã xác minh. Việc tải toàn bộ dữ liệu và chạy setup một lần trên máy Cloud hoàn toàn trống chưa được kiểm chứng đầu-cuối.
+
 ## Staging và lắp lại prefix
 
 Chuẩn bị staging ngoài Git trên Debian Cloud x86-64 với các công cụ khớp hash trong freeze. Tách tải và dựng offline. Sau khi đối chiếu nguồn, tải đúng pin còn thiếu, kiểm tra kích thước, hash và chữ ký áp dụng, dùng cấu trúc sau.
