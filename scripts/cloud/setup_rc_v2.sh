@@ -2,13 +2,7 @@
 # Prepare the verified Cloud CPU profile after the development install.
 set -euo pipefail
 umask 077
-cd /workspace/local-fashion-ai
-
-dev=/workspace/scratch/local-fashion-ai-dev
-state=/workspace/scratch/local-fashion-ai-rc-v2
-stage=/workspace/scratch/lfa-rc-review-stage
-prefix=/workspace/scratch/lfa-rc-review-prefix
-build=/workspace/scratch/lfa-rc-bootstrap
+source "$(dirname -- "${BASH_SOURCE[0]}")/rc_v2_paths.sh"
 cache="$state/download-cache"
 manifest=security/cloud-rc.rebuild-v2.json
 mkdir -p "$state"
@@ -33,7 +27,11 @@ if [[ "$stage_status" == 2 ]]; then
     stage_status=0
     run_tool /usr/bin/python3 scripts/cloud/stage_rc.py "$stage" --rebuild-v2 || stage_status=$?
     if [[ "$stage_status" == 2 ]]; then
-        run_tool python3 scripts/cloud/rebuild_rc_rust.py "$build" "$cache" --rebuild-v2
+        if [[ -n "${LFA_CLOUD_ROOT:-}" ]]; then
+            bash scripts/cloud/build_rc_v2_rust.sh
+        else
+            run_tool python3 scripts/cloud/rebuild_rc_rust.py "$build" "$cache" --rebuild-v2
+        fi
         output=$(mktemp -d "$state/repack.XXXXXX")
         run_tool python3 scripts/cloud/repack_rc_rust.py "$build" "$cache" "$output/wheels" \
             --rebuild-v2
