@@ -14,7 +14,9 @@
   "pins": {
     "security/windows-m7.candidate.json": "a5ea7562964312d13bac911aec237cfedbddfc5255101671b6378d39b2cdc549",
     "security/windows-m7.source-plan.json": "5d8b5fdff005bc65aee5bba9bfe3e118805461a037a3f498741c2eee3e23af8e",
-    "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9"
+    "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9",
+    "security/windows-m7.build-tools.json": "461867588f84dcce0b0b48bf3012270b44544ff50429fbe35fcb8f2e8c6fd895",
+    "security/windows-m7.runner-review.json": "f7e3cd08fd8afff0468e264ddc3f58e735b771c35241d984477ba1b991bace95"
   },
   "verified_inputs": {
     "source_and_toolchain_archives": 14,
@@ -36,8 +38,40 @@
     "previous_run": 47246343237,
     "previous_run_scope": "One successful manually approved M5 Windows CPU run. Permission consumed.",
     "m7_run_approved": true,
-    "m7_max_standard_runs": 2,
-    "m7_runs_observed": 0
+    "m7_runs_observed": 1,
+    "m7_remaining_authorization": {
+      "replacement_artifact_build_runs": 1,
+      "conditional_cpu_integration_runs": 1,
+      "runner_label": "windows-2025",
+      "free_standard_hosted_only": true
+    },
+    "artifact_build_attempt": {
+      "run_id": 48504154468,
+      "attempt": 1,
+      "head_sha": "9d301915b6a5ea25062f4345b6e0e26c0539fe7b",
+      "runner_label": "windows-2025",
+      "expected_image": "20261207.357.1",
+      "observed_image": "20261129.326.1",
+      "result": "FAILED_RUNNER_IMAGE_PREFLIGHT",
+      "source_staging_in_run": "SKIPPED",
+      "build_and_static_checks_in_run": "SKIPPED",
+      "replacement_wheels_produced": 0
+    },
+    "observed_image_metadata": {
+      "tag": "win25-vs2026/20261129.326",
+      "source_commit": "6ebce85017283f674c073a1bf9835ec52147767c",
+      "readme_sha256": "a6358e26753d490d286c3bef8754e4cc832cb4e40dc16c7feecae8922c27ca5e",
+      "visual_studio": "18.12.12412.261",
+      "windows_sdk": "10.0.26100.0",
+      "cached_python": "3.14.10",
+      "status": "Official image inventory verified. Actual compiler, linker and SDK binary evidence pending."
+    },
+    "replacement_build_attempt": {
+      "status": "AUTHORIZED_NOT_STARTED",
+      "blocker": "The reviewed published Windows Server 2025 images have Windows and Visual Studio builds that precede the relevant Microsoft security updates. No patched standard runner profile is approved.",
+      "replacement_wheels_produced": 0
+    },
+    "integration_attempt": "HOLD_UNTIL_BINARY_SECURITY_GATE_SECURE_RECONSTRUCTION_AND_INDEPENDENT_ISOLATION"
   },
   "required_before_deployment": [
     "Verify the exact Windows runner, MSVC, SDK, CPython, toolchain publishers and signatures.",
@@ -46,5 +80,7 @@
     "Verify the Windows worker network and Job Object boundary with control tests.",
     "Pass Windows CPU load, Safety Checker, synthetic inpainting and regression tests.",
     "Obtain separate approval for target PC preflight, offline installation and GPU benchmarking."
-  ]
+  ],
+  "gpu_benchmark_plan": "docs/M7_PREPARATION.md#ma-trận-benchmark-ứng-viên",
+  "rollback_runbook": "docs/INSTALL_WINDOWS.md#rollback-và-gỡ-bỏ"
 }

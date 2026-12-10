@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "reviewed_utc_date": "2026-12-10",
+  "runner_label": "windows-2025",
+  "build_admission": "HOLD_SECURITY_UPDATES",
+  "profiles": [
+    {
+      "image_version": "20261129.326.1",
+      "status": "HOLD",
+      "release": "win25-vs2026/20261129.326",
+      "source_commit": "6ebce85017283f674c073a1bf9835ec52147767c",
+      "readme_sha256": "a6358e26753d490d286c3bef8754e4cc832cb4e40dc16c7feecae8922c27ca5e",
+      "toolset_json_sha256": "7e530361afe6aa8a4a122a336b0357da9d2050fd1bafe824c8d4f251016f6bc3",
+      "windows_build": "10.0.26100.33828",
+      "visual_studio_edition": "Enterprise 2026",
+      "visual_studio_release": "18.12.1",
+      "visual_studio_installation_version": "18.12.12412.261",
+      "sdk": "10.0.26100.0",
+      "published_msvc_component": "Microsoft.VisualStudio.Component.VC.14.44.17.14.x86.x64",
+      "cached_python": "3.14.10",
+      "evidence_scope": "Official image inventory and separate Microsoft release history. Exact installed compiler, linker and UCRT bytes and Authenticode were not observed."
+    },
+    {
+      "image_version": "20261207.335.1",
+      "status": "HOLD",
+      "release": "win25-vs2026/20261207.335",
+      "source_commit": "d7269aebcabad5f421566ae9484af8a22566dc81",
+      "readme_sha256": "adbac48c486fa9e4356fd2ba3884baaeb551a17989673696dafec7781b86341a",
+      "windows_build": "10.0.26100.33828",
+      "visual_studio_edition": "Enterprise 2026",
+      "visual_studio_release": "18.12.1",
+      "visual_studio_installation_version": "18.12.12412.261",
+      "sdk": "10.0.26100.0",
+      "published_msvc_component": "Microsoft.VisualStudio.Component.VC.14.44.17.14.x86.x64"
+    },
+    {
+      "image_version": "20261207.357.1",
+      "status": "HOLD",
+      "release": "win25/20261207.357",
+      "source_commit": "4871ef2c615ef0bd60d10f6cabfc7ad56f5d1b82",
+      "windows_build": "10.0.26100.33828",
+      "visual_studio_edition": "Enterprise 2022",
+      "visual_studio_release": "17.14.45",
+      "visual_studio_installation_version": "17.14.37906.3",
+      "sdk": "10.0.26100.0"
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CVE-2026-122215",
+      "product": "Windows Server 2025 Cryptographic Services",
+      "cvss": 8.2,
+      "fixed_builds": ["10.0.26100.34029 (KB5134635)", "10.0.26100.33919 (KB5143439)"]
+    },
+    {
+      "id": "CVE-2026-139925",
+      "product": "Visual Studio",
+      "cvss": 8.8,
+      "fixed_versions": ["17.14.46", "18.12.2"]
+    },
+    {
+      "id": "CVE-2026-144362",
+      "product": "Visual Studio",
+      "cvss": 8.1,
+      "fixed_versions": ["17.14.46", "18.12.2"]
+    }
+  ],
+  "sources": {
+    "msrc": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec",
+    "msrc_sha256": "8cda952a2bb7fe17c6d0f63affaac9a0565a9ef4eac1e65ddb5ae7fc1e282aba",
+    "msvc_versions": "https://learn.microsoft.com/en-us/cpp/overview/compiler-versions",
+    "vs2026_release_history": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-history",
+    "vs2022_release_history": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/release-history"
+  }
+}
