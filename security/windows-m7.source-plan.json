@@ -202,7 +202,9 @@
     "pin_limit": "The standard runner label resolves dynamically. Reference documentation alone does not authenticate the actual compiler, SDK or exact CPython 3.14.11 interpreter.",
     "reference_url": "https://github.com/actions/runner-images/blob/4871ef2c615ef0bd60d10f6cabfc7ad56f5d1b82/images/windows/Windows2025-Readme.md",
     "tag": "win25/20261207.357",
-    "visual_studio": "17.14.37906.3"
+    "visual_studio": "17.14.37906.3",
+    "image_version": "20261207.357.1",
+    "python_cache": "The pinned image lists 3.14.10. Use the hash-pinned 3.14.11 installer in the ephemeral runner after Authenticode verification."
   },
   "rust": {
     "cargo_projection_scope": "Locked cargo tree normal/build edges for Windows target resolved on Linux. Build host dependencies and final linked graph must be checked on native Windows.",

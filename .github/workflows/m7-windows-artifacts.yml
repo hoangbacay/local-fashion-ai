@@ -1,14 +1,18 @@
-name: M7 Windows artifact build (disabled while under preparation)
+name: M7 Windows artifact build and static review
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [m7/windows-build-run-1]
 
 permissions:
   contents: read
 
 jobs:
   windows-artifact-build:
-    if: ${{ false }}
+    if: >-
+      ${{ github.repository == 'hoangbacay/local-fashion-ai' &&
+          github.event.before == '0000000000000000000000000000000000000000' &&
+          github.run_attempt == 1 }}
     runs-on: windows-2025
     timeout-minutes: 45
     defaults:
@@ -22,3 +26,12 @@ jobs:
           persist-credentials: false
       - name: Verify the hosted Windows build environment
         run: ./scripts/windows/preflight_m7_runner.ps1
+      - name: Acquire and verify locked source inputs
+        run: |
+          & $env:LFA_M7_PYTHON -I -S -B scripts/windows/stage_m7_sources.py $env:LFA_M7_STAGE --vendor
+          if ($LASTEXITCODE -ne 0) { throw 'M7 source verification failed.' }
+      - name: Build and statically inspect candidate wheels
+        run: |
+          $runner = 'import runpy,sys; sys.path.insert(0,"scripts/windows"); runpy.run_path("scripts/windows/build_m7_artifacts.py",run_name="__main__")'
+          & $env:LFA_M7_PYTHON -I -S -B -c $runner $env:LFA_M7_STAGE
+          if ($LASTEXITCODE -ne 0) { throw 'M7 native artifact build or static review failed.' }

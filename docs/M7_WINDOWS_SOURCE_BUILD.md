@@ -4,6 +4,10 @@
 
 Ngày 2026-12-10, kiểm tra lại staging Cloud khớp đủ 14 archive trong khóa đầu vào. GitHub ghi nhận một lượt Windows CPU thủ công đã chạy cho M5 tại `a1172e8f`. Workflow hiện còn điều kiện `if: false`. Quyền một lượt M5 đã dùng hết. Manifest offline ghi riêng trạng thái này với sáu wheel cần thay và các tiêu chí nghiệm thu native Windows. [Lượt M5](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237) · [Manifest triển khai offline](../security/windows-m7.offline-deployment.json)
 
+Chủ sở hữu cấp tối đa hai lượt M7 trên runner chuẩn `windows-2025` trong yêu cầu khôi phục. Lượt đầu chỉ dựng và kiểm tra tĩnh. Workflow dành riêng cho việc tạo nhánh chạy một lần `m7/windows-build-run-1`, yêu cầu attempt 1 và quyền `contents: read`. Báo cáo job gồm hash, ABI, SBOM và import PE. Wheel và binary vẫn ở staging tạm của runner. Lượt thứ hai cần đầu ra đã vượt Security Gate và bằng chứng cách ly độc lập trước khi nạp runtime. [Workflow build](../.github/workflows/m7-windows-artifacts.yml)
+
+Đã kiểm tra lại trên Cloud 14 archive nguồn, năm wheel chỉ lấy metadata, 719 crate và cây hf-hub đã ghim. Gói CMake khớp bảng SHA-256 ký bởi khóa Kitware công bố, và Ninja khớp digest asset của nhà phát hành. Image tham chiếu `20261207.357.1` có Python 3.14.10. Preflight dùng bộ cài CPython 3.14.11 đã ghim trong runner khi cache thiếu và yêu cầu chữ ký Authenticode hợp lệ trước khi chạy. [Khóa công cụ build](../security/windows-m7.build-tools.json)
+
 ## Chọn phương án
 
 - Hai bản pydantic phải khớp theo pin `pydantic-core==2.50.5`. Transformers 5.25.0 yêu cầu `tokenizers>=0.23.1,<0.24.0` và `kernels>=0.19.1,<0.20`. HF Hub 2.5.0 yêu cầu hf-xet trên AMD64 ngay cả khi app tắt chức năng tải. Giữ phiên bản hiện tại và áp dụng các Cargo.lock đã vá. Wheel Rust Windows upstream vẫn HOLD. [Các bản PyPI](https://pypi.org/project/tokenizers/#history) · [Đồ thị Rust Windows dự kiến](../security/windows-m7.rust-projection.cdx.json)

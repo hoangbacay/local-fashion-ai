@@ -13,7 +13,7 @@
   },
   "pins": {
     "security/windows-m7.candidate.json": "a5ea7562964312d13bac911aec237cfedbddfc5255101671b6378d39b2cdc549",
-    "security/windows-m7.source-plan.json": "025fe9c25345047abe30c8d15a6f7efa8fbce71ab9dd910cf9591abbf52c3daf",
+    "security/windows-m7.source-plan.json": "5d8b5fdff005bc65aee5bba9bfe3e118805461a037a3f498741c2eee3e23af8e",
     "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9"
   },
   "verified_inputs": {
@@ -35,7 +35,9 @@
     "job_allowed_to_run": false,
     "previous_run": 47246343237,
     "previous_run_scope": "One successful manually approved M5 Windows CPU run. Permission consumed.",
-    "m7_run_approved": false
+    "m7_run_approved": true,
+    "m7_max_standard_runs": 2,
+    "m7_runs_observed": 0
   },
   "required_before_deployment": [
     "Verify the exact Windows runner, MSVC, SDK, CPython, toolchain publishers and signatures.",
