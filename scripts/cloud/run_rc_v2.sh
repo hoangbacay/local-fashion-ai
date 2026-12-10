@@ -2,11 +2,8 @@
 # Run the verified profile on the Cloud desktop or with a synthetic fixture.
 set -euo pipefail
 umask 077
-cd /workspace/local-fashion-ai
-
-dev=/workspace/scratch/local-fashion-ai-dev
-runtime=/workspace/scratch/lfa-rc-review-prefix
-stage=/workspace/scratch/lfa-rc-review-stage
+source "$(dirname -- "${BASH_SOURCE[0]}")/rc_v2_paths.sh"
+runtime="$prefix"
 manifest_pin=$(sha256sum security/cloud-rc.rebuild-v2.json)
 if [[ ! -f "$runtime/.lfa-profile" ]] ||
     [[ "$(<"$runtime/.lfa-profile")" != "$manifest_pin" ]]; then
@@ -41,7 +38,7 @@ case "$mode" in
         ;;
 esac
 
-private=/workspace/scratch/local-fashion-ai-rc-v2/test-home
+private="$state/test-home"
 mkdir -p "$private"
 exec env -i PATH=/usr/bin:/bin HOME="$private" TMPDIR="$private" LC_ALL=C.UTF-8 \
     OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 \

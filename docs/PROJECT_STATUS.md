@@ -2,6 +2,7 @@
 
 **V0.4.0 đang phát triển · M1A PASS · M1B CLOUD CPU PASS · M2–M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS · M6 CLOUD RC KỸ THUẬT**
 
+- **Cloud RC v2 dựng lại từ cache dự án trống.** Dựng riêng trên Codex Cloud, tái tạo đúng hash của năm ELF Rust và sáu wheel nội bộ gồm Pillow. Prefix mới nạp đủ các extension và đạt 83 PASS, 1 SKIP Windows-only. Inference mannequin đi qua Safety Checker, giữ nguyên mọi pixel ngoài mask và khớp hash PNG của RC v2. [Quy trình và kết quả](M6_CLOUD_RC_RESTORE.md)
 - **Cloud RC v2.** Đã lắp lại prefix Diffusers CPU từ năm wheel Rust dựng offline, glibc Debian đã vá DSA-6693-1, và các archive/model đã khóa. Smoke mannequin khớp digest RC, bảo toàn pixel ngoài mask và qua Safety Checker, hủy, timeout, cleanup. Font GNU Unifont đã sửa glyph tiếng Việt trên Tk 9 X11. [Manifest Cloud v2](../security/cloud-rc.rebuild-v2.json) · [Font desktop](DESKTOP_DEPENDENCIES.md)
 - **M7 native Windows HOLD tại checkpoint `a5962bba`.** Đã đối chiếu lại 14 đầu vào build nguồn. Lịch sử CI có một lượt M5 thủ công đã thành công, và job vẫn bị khóa. Sáu wheel Windows cần thay và xác minh trên runner Windows được duyệt. [Manifest triển khai offline](../security/windows-m7.offline-deployment.json)
 - **M7 PREPARATION trên Cloud.** Prefix RC lắp lại thành công và tái tạo SHA-256 của fixture casual. Tập Windows 49 wheel khớp SHA-256, xác nhận tĩnh 438 cubin `sm_75` trong đúng PyTorch CUDA. Các hold của Windows và kiểm thử worker/GPU còn mở. Dừng tại **LOCAL DEPLOYMENT APPROVAL GATE**. [Hồ sơ M7](M7_PREPARATION.md)

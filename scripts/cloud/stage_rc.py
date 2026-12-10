@@ -43,7 +43,10 @@ def registry_url(url: str, filename: str, sha256: str, size: int) -> str:
     return matches[0]
 
 
-def acquire(stage: Path, name: str, sha256: str, size: int | None, url: str | None) -> str:
+def acquire(
+    stage: Path, name: str, sha256: str, size: int | None, url: str | None,
+    *, origins: set[str] = _ORIGINS,
+) -> str:
     rel = PurePosixPath(name)
     if rel.is_absolute() or ".." in rel.parts or not rel.parts or "\\" in name:
         raise ValueError(f"Unsafe staging path: {name}")
@@ -57,7 +60,7 @@ def acquire(stage: Path, name: str, sha256: str, size: int | None, url: str | No
     if url is None:
         return "local build required"
     parsed = urlsplit(url)
-    if parsed.scheme != "https" or parsed.netloc not in _ORIGINS:
+    if parsed.scheme != "https" or parsed.netloc not in origins:
         raise ValueError(f"Unexpected artifact origin: {name}")
     with tempfile.TemporaryDirectory(prefix=".download-", dir=path.parent) as work:
         candidate = Path(work) / rel.name

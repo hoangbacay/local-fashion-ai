@@ -67,7 +67,8 @@ def _vendor_git(build: Path, pin: dict) -> None:
     _vendor_checksum(destination, None)
 
 
-def _prepare(build: Path, cache: Path, recipe: dict, freeze: dict, packages: list[str]) -> None:
+def _prepare(build: Path, cache: Path, recipe: dict, freeze: dict, packages: list[str],
+             compiler_path: Path) -> None:
     source_tree = build / "source"
     vendor = build / "vendor"
     tools = build / "toolchain"
@@ -120,10 +121,13 @@ def _prepare(build: Path, cache: Path, recipe: dict, freeze: dict, packages: lis
         pinned_source(freeze["upstream_wheels_for_metadata_only"][package])
     config = (
         "[source.crates-io]\nreplace-with = 'vendored'\n"
-        f"[source.vendored]\ndirectory = {json.dumps(str(vendor))}\n"
+        f"[source.vendored]\ndirectory = {json.dumps(str(compiler_path / 'vendor'))}\n"
     )
     if "kernels" in packages:
-        license_file = pinned_source(freeze["kernels_license"])
+        license_pin = freeze["kernels_license"]
+        acquire(cache, license_pin["filename"], license_pin["sha256"], license_pin["size"],
+                license_pin["url"], origins={"raw.githubusercontent.com"})
+        license_file = cache / license_pin["filename"]
         shutil.copyfile(license_file, build / license_file.name)
         git_pin = native["kernels"]["git_dependency"]
         _vendor_git(build, git_pin)
@@ -131,7 +135,7 @@ def _prepare(build: Path, cache: Path, recipe: dict, freeze: dict, packages: lis
             f"[source.hf-hub-git]\ngit = {json.dumps(git_pin['repository'])}\n"
             f"rev = {json.dumps(git_pin['commit'])}\n"
             "replace-with = 'git-vendored'\n"
-            f"[source.git-vendored]\ndirectory = {json.dumps(str(build / 'git-vendor'))}\n"
+            f"[source.git-vendored]\ndirectory = {json.dumps(str(compiler_path / 'git-vendor'))}\n"
         )
     (home / "config.toml").write_text(config, encoding="utf-8")
 
@@ -175,7 +179,8 @@ def _build_one(build: Path, package: str, pin: dict, python: str) -> bool:
     binary = build / target / "release" / pin["elf"]["filename"]
     actual = digest(binary)
     matches = actual == pin["elf"]["sha256"] and binary.stat().st_size == pin["elf"]["size_bytes"]
-    print(f"{package}: {actual} ({'recorded pin matches' if matches else 'quarantined mismatch'})")
+    print(f"{package}: {actual} ({'recorded pin matches' if matches else 'quarantined mismatch'})",
+          flush=True)
     return matches
 
 
@@ -185,6 +190,9 @@ def main() -> int:
     parser.add_argument("cache", type=Path)
     parser.add_argument("packages", nargs="*")
     parser.add_argument("--rebuild-v2", action="store_true")
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--prepare-only", action="store_true")
+    phase.add_argument("--compile-only", action="store_true")
     args = parser.parse_args()
     packages = args.packages or list(_MANIFESTS)
     if len(set(packages)) != len(packages) or set(packages) - _MANIFESTS.keys():
@@ -197,7 +205,8 @@ def main() -> int:
         raise ValueError("Use separate directories for the build and the download cache.")
     os.umask(0o077)
     freeze, _, rebuild = profile(args.rebuild_v2)
-    if rebuild and build != Path(rebuild["build_path"]):
+    compiler_path = Path(rebuild["build_path"]) if rebuild else build
+    if not args.prepare_only and build != compiler_path:
         raise ValueError("Use the recorded absolute build path for the rebuilt profile.")
     manifests = ("security/rust-remediation.json", "security/pillow-linux-source-build.json")
     for name in manifests:
@@ -212,9 +221,12 @@ def main() -> int:
     if rebuild:
         for package in packages:
             recipe["native_builds"][package]["elf"] = rebuild["rust"][package]["elf"]
-    build.mkdir()
-    cache.mkdir(parents=True, exist_ok=True)
-    _prepare(build, cache, recipe, freeze, packages)
+    if not args.compile_only:
+        build.mkdir()
+        cache.mkdir(parents=True, exist_ok=True)
+        _prepare(build, cache, recipe, freeze, packages, compiler_path)
+    if args.prepare_only:
+        return 0
     offline(_SECCOMP)
     outcome = [_build_one(build, p, recipe["native_builds"][p], sys.executable) for p in packages]
     return 0 if all(outcome) else 2
