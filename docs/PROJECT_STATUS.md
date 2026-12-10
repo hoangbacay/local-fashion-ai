@@ -2,6 +2,8 @@
 
 **V0.4.0 đang phát triển · M1A PASS · M1B CLOUD CPU PASS · M2–M4 CLOUD IMPLEMENTATION PASS · M5 WINDOWS CI PASS · M6 CLOUD RC KỸ THUẬT**
 
+- **Cloud RC v2.** Đã lắp lại prefix Diffusers CPU từ năm wheel Rust dựng offline, glibc Debian đã vá DSA-6693-1, và các archive/model đã khóa. Smoke mannequin khớp digest RC, bảo toàn pixel ngoài mask và qua Safety Checker, hủy, timeout, cleanup. Font GNU Unifont đã sửa glyph tiếng Việt trên Tk 9 X11. [Manifest Cloud v2](../security/cloud-rc.rebuild-v2.json) · [Font desktop](DESKTOP_DEPENDENCIES.md)
+- **M7 native Windows HOLD tại checkpoint `a5962bba`.** Đã đối chiếu lại 14 đầu vào build nguồn. Lịch sử CI có một lượt M5 thủ công đã thành công, và job vẫn bị khóa. Sáu wheel Windows cần thay và xác minh trên runner Windows được duyệt. [Manifest triển khai offline](../security/windows-m7.offline-deployment.json)
 - **M7 PREPARATION trên Cloud.** Prefix RC lắp lại thành công và tái tạo SHA-256 của fixture casual. Tập Windows 49 wheel khớp SHA-256, xác nhận tĩnh 438 cubin `sm_75` trong đúng PyTorch CUDA. Các hold của Windows và kiểm thử worker/GPU còn mở. Dừng tại **LOCAL DEPLOYMENT APPROVAL GATE**. [Hồ sơ M7](M7_PREPARATION.md)
 - **M1B PASS trên Cloud CPU.** PyTorch 2.15.0 CPU generic nạp OpenBLAS 0.3.34 và trả `mkl.is_available() == False`. Diffusers chạy qua controller thật trên mannequin, bảo toàn pixel ngoài mask, kiểm tra ảnh đích và dọn job sau hủy hoặc timeout. Hồi quy ghi **83 PASS, 1 SKIP Windows-only**. [Hồ sơ PyTorch](M1B_PYTORCH_REMEDIATION.md)
 - **Cloud RC kỹ thuật.** Hồ sơ chạy, lock, chứng cứ và giới hạn triển khai đã lưu. Đặc tả ghi giấy phép MIT cho mã nguồn đang chờ chủ sở hữu xác nhận. [Hồ sơ Cloud RC](M6_CLOUD_RC.md)

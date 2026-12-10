@@ -1,0 +1,22 @@
+{
+  "package": "xfonts-unifont",
+  "version": "1:15.1.01-1",
+  "publisher": "Debian",
+  "license": "GPL-2.0-or-later",
+  "url": "https://deb.debian.org/debian/pool/main/u/unifont/xfonts-unifont_15.1.01-1_all.deb",
+  "size": 2703812,
+  "sha256": "a29319a86fbe606401bb00474ea099963c570be393dfa5b9e6a748927c8a2184",
+  "debian_trixie_inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "debian_trixie_amd64_packages_xz_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "verification": "sqv against the Debian archive keyring, SHA-256 of Packages.xz in signed InRelease, package size and SHA-256 from Packages.xz, gzip integrity, PCF header and X11 ISO 10646 XLFD",
+  "osv": "2026-12-10: no results for Debian:13 unifont 1:15.1.01-1",
+  "font": {
+    "name": "unifont.pcf.gz",
+    "size": 1357408,
+    "sha256": "f20814c7a5f5930c1ddaa1a5fd772ac64377e646896d0631a02306215d0deb35",
+    "xlfd": "-gnu-unifont-medium-r-normal-sans-16-160-75-75-c-80-iso10646-1",
+    "index_sha256": "a6cc55e1a60e00272d008bef4bf635c7502741f942b7cc207970757d56caad71",
+    "copyright_sha256": "0986c8df2fc58c2103248700e14dca643db03aa64bb2b84638d4c99780f37f77"
+  },
+  "xset_sha256": "ea7858d668ea05a211a00c244824292ad74f2c41fba7dd964b714c1382f1f822"
+}

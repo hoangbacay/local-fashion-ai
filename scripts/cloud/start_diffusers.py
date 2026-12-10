@@ -13,10 +13,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("prefix", "glibc", "wheel-site", "artifacts", "model"):
         parser.add_argument(f"--{key}", required=True, type=Path)
+    parser.add_argument("--timeout-seconds", type=int, default=180)
     args = parser.parse_args()
     try:
         runtime = DiffusersRuntime(
-            args.prefix, args.glibc, args.wheel_site, args.artifacts, args.model
+            args.prefix, args.glibc, args.wheel_site, args.artifacts, args.model,
+            timeout_seconds=args.timeout_seconds,
         )
     except ValueError:
         print("Invalid Cloud runtime configuration.")

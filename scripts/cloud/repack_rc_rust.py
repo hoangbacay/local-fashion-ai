@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from restore_rc import FREEZE, ROOT, digest, verified
+from restore_rc import ROOT, digest, profile, verified
 
 PROFILE = {
     "safetensors": ("safetensors", "py_src", "target", "build", "_safetensors_rust.abi3"),
@@ -130,8 +130,8 @@ def repack(
             entry.external_attr = 0o100644 << 16
             wheel.writestr(entry, contents, compress_type=ZIP_DEFLATED)
     if digest(dest) != pin["sha256"] or dest.stat().st_size != pin["size_bytes"]:
-        raise ValueError(f"Wheel differs from frozen digest: {dest.name}")
-    print(f"{dest.name} matches the frozen digest.")
+        raise ValueError(f"Wheel differs from recorded digest: {dest.name}")
+    print(f"{dest.name} matches the recorded digest.")
 
 
 def main() -> None:
@@ -139,9 +139,12 @@ def main() -> None:
     parser.add_argument("build_root", type=Path)
     parser.add_argument("upstream_wheel_dir", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--rebuild-v2", action="store_true")
     args = parser.parse_args()
+    freeze, _, rebuild = profile(args.rebuild_v2)
+    manifest = ROOT / "security/rust-remediation.json"
+    verified(manifest, freeze["frozen_files_sha256"]["security/rust-remediation.json"])
     builds = json.loads((ROOT / "security/rust-remediation.json").read_bytes())["native_builds"]
-    freeze = json.loads(FREEZE.read_bytes())
     args.output.mkdir()
     for package in PROFILE:
         pin = freeze["upstream_wheels_for_metadata_only"][package]
@@ -149,8 +152,12 @@ def main() -> None:
             args.upstream_wheel_dir.resolve(strict=True) / pin["filename"],
             pin["sha256"], pin["size_bytes"],
         )
+        recipe = builds[package]
+        if rebuild:
+            reviewed = rebuild["rust"][package]
+            recipe = recipe | {"elf": reviewed["elf"], "wheel": reviewed["wheel"]}
         repack(
-            package, args.build_root.resolve(strict=True), wheel, args.output, builds[package],
+            package, args.build_root.resolve(strict=True), wheel, args.output, recipe,
             freeze["kernels_license"],
         )
 

@@ -22,6 +22,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 FREEZE = ROOT / "security/cloud-rc.freeze.json"
+REBUILD = ROOT / "security/cloud-rc.rebuild-v2.json"
 TOOL_DIR = Path("/usr/bin")
 
 
@@ -36,6 +37,26 @@ def verified(path: Path, expected: str, size: int | None = None) -> Path:
     if (size is not None and path.stat().st_size != size) or digest(path) != expected:
         raise ValueError(f"Input differs from the recorded pin: {path.name}")
     return path
+
+
+def profile(use_rebuild: bool = False) -> tuple[dict, dict, dict]:
+    freeze = json.loads(FREEZE.read_bytes())
+    lock = json.loads((ROOT / freeze["runtime_lock"]).read_bytes())
+    if not use_rebuild:
+        return freeze, lock, {}
+    rebuild = json.loads(REBUILD.read_bytes())
+    if rebuild["status"] != "verified_cloud_cpu" or rebuild["baseline_freeze_sha256"] != digest(
+        FREEZE
+    ):
+        raise ValueError("The rebuilt profile has not passed the Cloud CPU gate.")
+    freeze["frozen_files_sha256"].update(rebuild["source_overrides"])
+    freeze["glibc"] = rebuild["glibc"]
+    lock["glibc_runtime"].update(rebuild["glibc_runtime"])
+    wheels = {row["filename"]: row for row in lock["wheel_layer"]["packages"]}
+    for package in rebuild["rust"].values():
+        wheel = package["wheel"]
+        wheels[wheel["filename"]].update(wheel)
+    return freeze, lock, rebuild
 
 
 def offline(seccomp: Path) -> None:
@@ -259,12 +280,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", type=Path)
     parser.add_argument("--assemble", type=Path, metavar="NEW_DIRECTORY")
+    parser.add_argument("--rebuild-v2", action="store_true")
     args = parser.parse_args()
     stage = args.stage.resolve(strict=True)
-    freeze = json.loads(FREEZE.read_bytes())
+    freeze, lock, _ = profile(args.rebuild_v2)
     for name, sha in freeze["frozen_files_sha256"].items():
         verified(ROOT / name, sha)
-    lock = json.loads((ROOT / freeze["runtime_lock"]).read_bytes())
     for row in lock["packages"]:
         verified(stage / "conda" / row["filename"], row["sha256"], row["size"])
     for row in lock["wheel_layer"]["packages"]:

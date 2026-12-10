@@ -2,6 +2,8 @@
 
 **WINDOWS BUILD AND RUNTIME HOLD.** Kế hoạch giữ 43 wheel trong danh mục ứng viên và yêu cầu thay sáu wheel trước khi cài. Các gói thay thế vẫn cần metadata, hash, license, SBOM và bằng chứng Windows riêng. [Danh mục Windows](../security/windows-m7.candidate.json) · [Khóa đầu vào](../security/windows-m7.source-plan.json)
 
+Ngày 2026-12-10, kiểm tra lại staging Cloud khớp đủ 14 archive trong khóa đầu vào. GitHub ghi nhận một lượt Windows CPU thủ công đã chạy cho M5 tại `a1172e8f`. Workflow hiện còn điều kiện `if: false`. Quyền một lượt M5 đã dùng hết. Manifest offline ghi riêng trạng thái này với sáu wheel cần thay và các tiêu chí nghiệm thu native Windows. [Lượt M5](https://github.com/hoangbacay/local-fashion-ai/actions/runs/47246343237) · [Manifest triển khai offline](../security/windows-m7.offline-deployment.json)
+
 ## Chọn phương án
 
 - Hai bản pydantic phải khớp theo pin `pydantic-core==2.50.5`. Transformers 5.25.0 yêu cầu `tokenizers>=0.23.1,<0.24.0` và `kernels>=0.19.1,<0.20`. HF Hub 2.5.0 yêu cầu hf-xet trên AMD64 ngay cả khi app tắt chức năng tải. Giữ phiên bản hiện tại và áp dụng các Cargo.lock đã vá. Wheel Rust Windows upstream vẫn HOLD. [Các bản PyPI](https://pypi.org/project/tokenizers/#history) · [Đồ thị Rust Windows dự kiến](../security/windows-m7.rust-projection.cdx.json)

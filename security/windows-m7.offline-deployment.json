@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "checkpoint": "a5962bba06c686c922cda56217cf6f5ccb5e09f3",
+  "status": "BLOCKED_LOCAL_DEPLOYMENT_APPROVAL_GATE",
+  "runtime_eligible": false,
+  "target": {
+    "os": "Windows 11 x64",
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+    "compute_capability": "7.5",
+    "vram_gib": 6,
+    "ram_gib_min": 64
+  },
+  "pins": {
+    "security/windows-m7.candidate.json": "a5ea7562964312d13bac911aec237cfedbddfc5255101671b6378d39b2cdc549",
+    "security/windows-m7.source-plan.json": "025fe9c25345047abe30c8d15a6f7efa8fbce71ab9dd910cf9591abbf52c3daf",
+    "security/windows-m7.rust-projection.cdx.json": "2541713b121f23003eeae4feafd2400d72e8ef159cad67416496d69efe208fb9"
+  },
+  "verified_inputs": {
+    "source_and_toolchain_archives": 14,
+    "verification": "Exact length and SHA-256 passed on Cloud; the Windows verifier returned the documented source-only HOLD status 2.",
+    "model_and_config_files": 13,
+    "candidate_wheels_retained_for_future_review": 43,
+    "wheels_to_replace": [
+      "pillow",
+      "safetensors",
+      "tokenizers",
+      "pydantic-core",
+      "hf-xet",
+      "kernels"
+    ]
+  },
+  "windows_ci": {
+    "workflow": ".github/workflows/m5-windows-cpu.yml",
+    "job_allowed_to_run": false,
+    "previous_run": 47246343237,
+    "previous_run_scope": "One successful manually approved M5 Windows CPU run. Permission consumed.",
+    "m7_run_approved": false
+  },
+  "required_before_deployment": [
+    "Verify the exact Windows runner, MSVC, SDK, CPython, toolchain publishers and signatures.",
+    "Build and audit six replacement wheels, comparing their PE AMD64, link maps, delay imports, license files, SBOMs, Windows RECORDs and SHA-256.",
+    "Resolve runtime advisories against the exact loaded DLLs, including Tcl/Tk, CUDA, and the GPU driver.",
+    "Verify the Windows worker network and Job Object boundary with control tests.",
+    "Pass Windows CPU load, Safety Checker, synthetic inpainting and regression tests.",
+    "Obtain separate approval for target PC preflight, offline installation and GPU benchmarking."
+  ]
+}

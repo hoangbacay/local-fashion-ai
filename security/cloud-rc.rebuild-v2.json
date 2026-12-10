@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "profile": "cloud-rc-rebuild-v2",
+  "status": "verified_cloud_cpu",
+  "as_of": "2026-12-10",
+  "baseline_freeze_sha256": "b52ef89de327cba68d664eee53972394a08103d79f55848117c78eb7b3234d20",
+  "source_overrides": {
+    "src/local_fashion_ai/desktop.py": "e93c1df0ad4b9ef075f14085d44a388677b79950535a42726699c983ead61e19",
+    "scripts/cloud/start_diffusers.py": "34a61a3425b13a97a53a6a54dc59ec19ac8e3ba5fb9eaba83149007ee7c82942"
+  },
+  "build_path": "/workspace/scratch/lfa-rc-bootstrap",
+  "build": {
+    "cargo_rustc": "1.98.1 from the signed Debian package inputs pinned in rust-remediation.json",
+    "compiler": "Debian GCC 14.2.0-19",
+    "python": "Codex CPython 3.12.14",
+    "mode": "release, locked, offline, vendored with verified archives, C.UTF-8, verified host binaries",
+    "source_date_epoch": 1796688000,
+    "python_zip_timestamp": [
+      2026,
+      12,
+      8,
+      0,
+      0,
+      0
+    ],
+    "python_zip_file_mode": "0100644",
+    "pydantic_rustflags": "-C force-frame-pointers=yes",
+    "path_evidence": {
+      "same_path_same_elf": [
+        "safetensors",
+        "tokenizers",
+        "pydantic-core",
+        "hf-xet",
+        "kernels"
+      ],
+      "safetensors_alternate_root_sha256": "fb7438387f5869dd9894bf68794b23f281f4e67210dd137538aaec72481b09c0",
+      "scope": "Absolute source and vendor paths are embedded in ELF. The alternate directory test changed ELF bytes before the ZIP stage; the original historical absolute paths were not recorded."
+    }
+  },
+  "pre_runtime_audit": {
+    "compiled_and_pypi_versions_queried": 521,
+    "cargo_maintenance_advisories": [
+      "RUSTSEC-2026-0543",
+      "RUSTSEC-2026-0542",
+      "RUSTSEC-2024-0436",
+      "RUSTSEC-2026-0441"
+    ],
+    "elf_checks": "x86-64 ET_DYN, expected DT_NEEDED, Python module exports, NX stack and no RPATH/RUNPATH",
+    "wheel_checks": "deterministic repeated packaging, fixed ZIP metadata, original PyPI metadata and matching RECORD; upstream wheel binaries excluded",
+    "licenses": "Cargo license expressions inventoried. Safetensors and Tokenizers roots use the pinned source LICENSE; Tokenizers wheel includes Oniguruma COPYING. Existing lock and attribution apply to the unchanged components."
+  },
+  "glibc": {
+    "path": "tools/libc6_2.41-12+deb13u6_amd64.deb",
+    "sha256": "e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e",
+    "size": 2852508,
+    "url": "https://deb.debian.org/debian-security/pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_amd64.deb"
+  },
+  "glibc_runtime": {
+    "loader_sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+    "libc_sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+  },
+  "glibc_security": {
+    "debian_release": "trixie-security",
+    "inrelease_sha256": "65c0a154c839b3ff87b7018df9d50e49a306f8b25b10e42d5cde7125bbea8c85",
+    "packages_xz_sha256": "8b98bb8cb3d3de0e54a0f526c1e273cd250aa119370354fce17d7d4544cb6c2a",
+    "version": "2.41-12+deb13u6",
+    "advisory_fixed": "DSA-6693-1",
+    "scope": "Reviewed remaining Debian matches in the unprivileged C.UTF-8 offline worker. The profile does not accept user-provided locale names, user-provided regular expressions or shared libraries."
+  },
+  "rust": {
+    "safetensors": {
+      "elf": {
+        "sha256": "c7c2aa09891f4f9499ba7d9aba974006e65f3050847a8dd8d7c86ffa35166589",
+        "size_bytes": 1461872,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "filename": "libsafetensors_rust.so",
+        "exports": [
+          "PyInit__safetensors_rust"
+        ]
+      },
+      "frozen_elf": "01f5bf9fb56c71101997f78aca4c3b85696fd25753a15d0ca4cfdbc7bafcae18",
+      "sbom": {
+        "components": 35,
+        "sha256": "c34c5096e502dbc7502012289d14cc6b6fd53af71fa75f40f14d339bd9b941b7"
+      },
+      "wheel": {
+        "filename": "safetensors-0.9.0rc1-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 576500,
+        "sha256": "89f26031b3e5d7bf934598760d991fe782ac4ddc8fddb296b1ba5a14a6e4cf28"
+      }
+    },
+    "tokenizers": {
+      "elf": {
+        "sha256": "4d9e6977605c5d4db1bd2d090f256f09609bdd12a6f3da2f4c62b2f23dea9ba0",
+        "size_bytes": 11020648,
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "filename": "libtokenizers.so",
+        "exports": [
+          "PyInit_decoders",
+          "PyInit_models",
+          "PyInit_normalizers",
+          "PyInit_pre_tokenizers",
+          "PyInit_processors",
+          "PyInit_pyo3_async_runtimes",
+          "PyInit_tokenizers",
+          "PyInit_trainers"
+        ]
+      },
+      "frozen_elf": "9b7d50333201168c1464e13bb8f6eb039ec1fd140141e6542f0a6fbcfbb7ab2a",
+      "sbom": {
+        "components": 124,
+        "sha256": "87ab09a10d6b2d18f157abfa15482e7c2c014b22ce1ad6d5fa8b0bdc9fab153f"
+      },
+      "wheel": {
+        "filename": "tokenizers-0.23.3-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 3494129,
+        "sha256": "86dc9816988a4b9eecec0eed92ced74c4b8835254b37403073f9a941fd1b77d4"
+      }
+    },
+    "pydantic-core": {
+      "elf": {
+        "sha256": "80161cf9ef918c757b5e08022e24abe9c89c44c752c7c0a9d983bfc12ea41974",
+        "size_bytes": 5412944,
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "filename": "lib_pydantic_core.so",
+        "exports": [
+          "PyInit__pydantic_core"
+        ]
+      },
+      "frozen_elf": "bd63320cbd6130ecd5d1e3c389b43a05a179611fc4c51a6e7bfb2e641ec846b5",
+      "sbom": {
+        "components": 88,
+        "sha256": "649456e7e3a59be3de947bf408db0a38f037ab49ba0eeba9ae287a5aacf9b2c9"
+      },
+      "wheel": {
+        "filename": "pydantic_core-2.50.5-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 2183058,
+        "sha256": "510ab2ac754fb0fd9589b9ca6967d253980a6461ccac1bb8ac99c5807c3452de"
+      }
+    },
+    "hf-xet": {
+      "elf": {
+        "sha256": "d4a4fe018818dbad7ae3dc51a0d16a49f3ebff09edbacea018c3c8012cd1cdcb",
+        "size_bytes": 16738208,
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "filename": "libhf_xet.so",
+        "exports": [
+          "PyInit_hf_xet"
+        ]
+      },
+      "frozen_elf": "e2b458e4f04e525a04d504d1656f27a3084074137ef10e8cb828d58e793f7746",
+      "sbom": {
+        "components": 221,
+        "sha256": "8311868791e0cc1e0bd5b02964eeefe14c2ac421e7786440b7a9dfe10fae3aa0"
+      },
+      "wheel": {
+        "filename": "hf_xet-1.8.0-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 6041646,
+        "sha256": "cfb762ee8ffc27ac146a60dc2fc6ba75e4f47c4dbeadb05de41ee1dca589995a"
+      }
+    },
+    "kernels": {
+      "elf": {
+        "sha256": "09bef9a6f582ce75c1e79118250f3c0437d2bf14ab27aa482d513ae131bf1f32",
+        "size_bytes": 6626048,
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "filename": "lib_rust.so",
+        "exports": [
+          "PyInit__rust"
+        ]
+      },
+      "frozen_elf": "da244ec1f46e7415436a2f63693b7832afa34af84e0542aef2374682c55cc678",
+      "sbom": {
+        "components": 249,
+        "sha256": "b86f11554732b402568c23171b750d09c598fbac9be9151ea698dffe67d0dd78"
+      },
+      "wheel": {
+        "filename": "kernels-0.19.1-cp312-cp312-linux_x86_64.whl",
+        "size_bytes": 2227992,
+        "sha256": "8c5604a3ddd08f879ea0119835cb4d7535441a220227743f715906624c0cf896"
+      }
+    }
+  },
+  "cloud_cpu_smoke": {
+    "conda_packages": 64,
+    "wheels": 36,
+    "model_and_config_files": 13,
+    "fixture": "synthetic mannequin, casual jacket blue, seed 31415",
+    "output_sha256": "11e39ac016bd3e536dd783f53c4cbfc3f99cf68f48fefc1f04641da6d7c6b6b2",
+    "outside_mask_pixels_changed": 0,
+    "inference_seconds": 166.86,
+    "final_checker_seconds": 20.99,
+    "peak_child_rss_kib": 8749084,
+    "timing_scope": "Setup smoke, overlapped with part of a Rust compilation; use the serial M7 report for comparisons.",
+    "verification": "Checked image, mask contract, production Safety Checker, cancellation, deadline and cleanup passed.",
+    "clean_prefix_check": "A second prefix assembled with the public v2 CLI and passed imports of all five Rust extensions and 83 Linux regression tests with one Windows-only skip."
+  }
+}

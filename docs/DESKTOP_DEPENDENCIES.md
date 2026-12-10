@@ -24,3 +24,9 @@ Hồ sơ Gradio được lưu để tra cứu, gồm hai license chưa xác minh
 ## Phạm vi bảo mật
 
 Dùng Pillow đã duyệt và lớp giới hạn format, kích thước từ M2 để giải mã ảnh nhập. Truyền ảnh xem trước đã xử lý sang Tk. Không chuyển nội dung nhập thành mã Tcl. Giữ ComfyUI trên loopback và không tạo HTTP listener cho giao diện desktop. Đối chiếu advisory GitHub theo tên Tcl/Tk và đọc kết quả liên quan không phát hiện dải phiên bản đã công bố khớp Tcl 9.0.4. Việc rà soát binary, runtime Windows và các nguồn advisory khác vẫn **NOT VERIFIED**. [Tcl upstream](https://github.com/tcltk/tcl/security/advisories) · [Tk upstream](https://github.com/tcltk/tk/security/advisories)
+
+## Font tiếng Việt trên Codex Cloud
+
+Các chuỗi tiếng Việt đã ở dạng UTF-8 NFC. Trên bản Tk 9.0.4 của máy Cloud, các font X11 mặc định trả độ rộng 0 cho các glyph như `ả` và `ệ`. Python hệ thống dùng Tk 8.6.16 với Xft hiển thị đúng cùng chuỗi. Font GNU Unifont ISO 10646 của Debian cung cấp các glyph thiếu cho Tk 9 hiện có. Đã đối chiếu archive, PCF và font index theo hồ sơ, rồi xác minh các nhãn và chuyển đổi VI/EN trên cửa sổ thật. [Manifest font](../security/cloud-x11-font.json)
+
+Dùng `run_build_tool` trong [hướng dẫn Cloud RC](M6_CLOUD_RC_RESTORE.md) với Python hệ thống hoặc Python Cloud đã xác minh. Từ thư mục repo, chạy `run_build_tool scripts/cloud/stage_x11_font.py /workspace/scratch/local-fashion-ai-dev` để chuẩn bị font. Trong terminal thuộc phiên desktop Cloud, chạy lại với `--register` trước khi mở ứng dụng. Bước đăng ký thêm thư mục font đã xác minh cho display hiện tại. Với Tk có font mặc định đủ glyph, ứng dụng sử dụng font do Tk chọn.

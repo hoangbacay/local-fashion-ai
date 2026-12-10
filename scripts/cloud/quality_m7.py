@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import runpy
-from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
 from time import monotonic
@@ -40,7 +39,11 @@ def evaluate(runtime: DiffusersRuntime, output: Path, preset: Preset, color: Col
     try:
         status = smoke["wait_job"](controller, job, runtime.timeout_seconds + 4)
         if status is not JobStatus.SUCCEEDED:
-            return report | {"status": status.name, "exported": False}
+            return report | {
+                "status": status.name,
+                "exported": False,
+                "wall_seconds": round(monotonic() - start, 2),
+            }
         data = controller.result(job)
     finally:
         controller.cleanup(job)
@@ -75,30 +78,30 @@ def evaluate(runtime: DiffusersRuntime, output: Path, preset: Preset, color: Col
         "inside_mask_changed": inside,
         "outside_mask_changed": outside,
         "rgb_mean_delta_in_mask": [round(value / selected_count, 3) for value in rgb],
-        "wall_seconds_parallel_smoke_only": round(monotonic() - start, 2),
+        "wall_seconds": round(monotonic() - start, 2),
     }
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("prefix", "glibc", "wheel-site", "artifacts", "model", "output"):
         parser.add_argument(f"--{option}", type=Path, required=True)
+    parser.add_argument("--preset", choices=[preset.name for preset, _ in CASES])
     args = parser.parse_args()
     runtime = DiffusersRuntime(
         args.prefix, args.glibc, args.wheel_site, args.artifacts, args.model, timeout_seconds=240,
     )
     args.output.mkdir()
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        submissions = [
-            pool.submit(evaluate, runtime, args.output, preset, color) for preset, color in CASES
-        ]
-        rows = []
-        for future in submissions:
-            row = future.result()
-            rows.append(row)
-            print(json.dumps(row), flush=True)
+    rows = []
+    for preset, color in CASES:
+        if args.preset is not None and preset.name != args.preset:
+            continue
+        row = evaluate(runtime, args.output, preset, color)
+        rows.append(row)
+        print(json.dumps(row), flush=True)
     (args.output / "report.json").write_text(json.dumps(rows, indent=2) + "\n")
+    return 0 if all(row["status"] == "PASS" for row in rows) else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

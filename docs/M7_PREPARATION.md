@@ -32,6 +32,12 @@ Trước benchmark, đối chiếu `nvidia-smi` với driver và device thực. 
 
 ## Chất lượng MVP trên prefix Cloud tái lập
 
+Trên Cloud RC v2, chạy tuần tự với cùng mannequin tổng hợp, mask và seed 31415. Casual, Office và Evening qua lượt đầu trong 148,86 giây, 137,75 giây và 228,77 giây. Sport dừng ở giới hạn worker 240 giây khi có tác vụ nền. Chạy riêng Sport đạt trong 240,97 giây tính cả kiểm tra ảnh ghép. Cả bốn kết quả đạt có 0 pixel thay đổi ngoài mask, và digest Casual khớp bản RC. Các số đo là wall time trên máy Cloud này. [Chương trình benchmark](../scripts/cloud/quality_m7.py)
+
+Thử riêng Sport Green với guidance 7, giữ seed, mask, DDIM và strength như baseline. Hai verdict đạt và 0 pixel thay đổi ngoài mask. Chỉ số chênh lệch xanh `ΔG − (ΔR + ΔB)/2` đổi từ −1,268 sang −1,240 trên thang 255. So ảnh cùng kích thước chưa thấy màu xanh hay kiểu áo rõ hơn. Giữ guidance 5 cho cấu hình đã nghiệm thu.
+
+Thử riêng strength 0,80 với guidance 5. Hai verdict đạt, 0 pixel ngoài mask thay đổi và thời gian gồm checker là 258,06 giây. Chỉ số xanh đạt −0,958, vẫn dưới 0. Ảnh sáng hơn nhẹ trong mask và vẫn thiếu màu xanh mong muốn. Giữ strength 0,55 cho cấu hình đã nghiệm thu. Cả hai thử nghiệm dùng bản sao source trong staging và cùng model đã xác minh.
+
 Chạy thực tế bốn preset hiện có bằng mannequin vẽ tổng hợp và mask áo, seed 31415. Cả bốn tạo PNG hợp lệ và qua verdict ảnh sinh cùng ảnh ghép. Mỗi ảnh có 19.990 pixel thay đổi trong mask và **0 pixel thay đổi ngoài mask**. Ca casual tái tạo đúng SHA-256 của RC. Không thấy biến dạng silhouette ở fixture vẽ. Chênh lệch trung bình từng kênh trong mask khoảng 1,52–4,12 trên thang 255. Đánh giá trực quan thấy màu và kiểu trang phục giữa các preset chưa phân biệt rõ; fixture này xác minh bảo toàn ảnh và regression, chưa đủ cho nghiệm thu chất lượng trang phục. Preset đồ bơi vẫn vô hiệu hóa theo phạm vi hiện hành. [Chương trình kiểm thử](../scripts/cloud/quality_m7.py)
 
 Ca nghiệm thu sau phê duyệt dùng thêm nhiều góc chụp mannequin hoặc nhân vật trưởng thành hư cấu, mask khác nhau và nhiều seed. Chấm màu/kiểu theo yêu cầu, lỗi hình thể và texture trong mask, mặt/tóc/tư thế ngoài mask, safety, PNG no-clobber và lặp lại trên cùng cấu hình. Chỉ thử đồ bơi khi cơ chế giới hạn preset đã đủ điều kiện riêng. Fixture Cloud và báo cáo GPU phải tiếp tục tách biệt.

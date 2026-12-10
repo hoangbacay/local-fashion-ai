@@ -2,6 +2,22 @@
 
 Bản freeze ghim source tại `c44dd4ed3e829e076c98e4fd32faeb36e747478c` và tree `043cbeeeb53c028b482c39028e982b59725b14ed`. SHA-256 của mã engine, đồng hồ kiểm thử, các manifest và Cargo.lock được lưu riêng. Các digest trong hồ sơ nghiệm thu cũ giữ nguyên. [Freeze](../security/cloud-rc.freeze.json) · [Commit GitHub](https://github.com/hoangbacay/local-fashion-ai/commit/c44dd4ed3e829e076c98e4fd32faeb36e747478c)
 
+## Cloud RC dựng lại ngày 2026-12-10
+
+Bản v2 giữ 64 gói Conda, các pin model/checker và toàn bộ wheel upstream của bản freeze. Năm ELF Rust được dựng lại từ sdist và Cargo.lock đã ghim với Rust/Cargo 1.98.1. Bản v2 dùng glibc Debian `2.41-12+deb13u6` theo DSA-6693-1. Các digest bản cũ vẫn dùng để kiểm tra staging bản cũ. [Manifest v2 và kết quả smoke](../security/cloud-rc.rebuild-v2.json)
+
+Bản dựng của cả năm extension khác digest ELF cũ trước khi đóng gói. Hai lần build tại cùng đường dẫn đã tái tạo byte của cả năm ELF, kể cả Kernels. Build thử Safetensors ở đường dẫn khác giữ toolchain, feature, flags và epoch, nhưng tạo digest khác và chứa đường dẫn mới trong ELF. Thiếu bản ELF và đường dẫn đầy đủ của lần đóng băng cũ nên chưa thể xác định toàn bộ nguồn chênh lệch lịch sử. Hai lần đóng gói từng ELF v2 cho wheel byte-identical, dùng ZIP timestamp và mode cố định. Hồ sơ ghi riêng digest ELF và wheel, thư viện DT_NEEDED, SBOM, advisory và output thực tế.
+
+Sau khi chạy install script phát triển để chuẩn bị Pillow, Ruff và font Cloud, chạy từ thư mục repo:
+
+```sh
+bash scripts/cloud/setup_rc_v2.sh
+bash scripts/cloud/run_rc_v2.sh smoke
+bash scripts/cloud/run_rc_v2.sh benchmark --output /workspace/scratch/lfa-m7-benchmark
+```
+
+Từ terminal của desktop Cloud, dùng `bash scripts/cloud/run_rc_v2.sh desktop`. Launcher Cloud v2 đặt deadline worker 300 giây để có dư địa cho CPU giới hạn. Vẫn có thể chạy lại một preset cụ thể với `benchmark --preset SPORT --output <thư-mục-mới>`. Setup băm lại archive trong staging nếu có. Một workspace sạch tải artifact công bố và dựng năm wheel Rust từ cache nội dung đã khóa. Đường dẫn tuyệt đối `/workspace/scratch/lfa-rc-bootstrap` dành cho bản build v2 và cần trống khi dựng từ đầu. Nếu đã có build cũ, giữ nó ở thư mục khác trước khi thử lại. Prefix được đánh dấu sau khi lắp thành công. Các lần khởi động worker dùng bộ lọc socket và Safety Checker trong source đã ghim.
+
 ## Staging và lắp lại prefix
 
 Chuẩn bị staging ngoài Git trên Debian Cloud x86-64 với các công cụ khớp hash trong freeze. Tách tải và dựng offline. Sau khi đối chiếu nguồn, tải đúng pin còn thiếu, kiểm tra kích thước, hash và chữ ký áp dụng, dùng cấu trúc sau.
@@ -14,6 +30,8 @@ Chuẩn bị staging ngoài Git trên Debian Cloud x86-64 với các công cụ 
 | `model/`, `diffusers/config/`, `diffusers/checker/`, `diffusers/feature_extractor/` | URL Hugging Face ghim revision và SHA-256 của 13 tệp model/config trong freeze. Model nguồn dùng Safetensors. |
 
 [Lock runtime](../security/pytorch-cpu-conda.candidate.json) · [Nguồn wheel](../security/diffusers-linux-cpu-rust.candidate.json)
+
+`stage_rc.py` tải các tệp công bố còn thiếu và băm lại cache ở mỗi lần chạy. Với wheel PyPI, nó tra URL theo tên tệp, phiên bản, size và SHA-256 đã ghim để xử lý URL CDN cũ. Mã 2 báo staging còn thiếu wheel phải tự build. Mã 0 xác nhận đủ tệp cho bước xác minh tiếp theo. Nếu staging có tệp sai pin, công cụ dừng để giữ bằng chứng.
 
 ```sh
 /usr/bin/python3 -I -S -B scripts/cloud/restore_rc.py "$staging"
@@ -54,6 +72,9 @@ run_build_tool scripts/cloud/rebuild_rc_pillow.py \
   --output "$new_build"
 run_build_tool scripts/cloud/repack_rc_rust.py "$cargo_build_root" "$metadata_wheels" "$new_wheels"
 ```
+
+`run_build_tool scripts/cloud/stage_rc.py "$staging"` chuẩn bị archive có URL công bố.
+`run_build_tool scripts/cloud/rebuild_rc_rust.py "$cargo_build_root" "$download_cache"` tải hoặc băm lại sdist, crate, gói Debian và đầu vào đóng gói. Công cụ kiểm tra commit/tree hf-hub, dựng offline vào thư mục chưa tồn tại và giữ compiler events cùng Cargo metadata. Các wheel upstream dùng làm metadata nằm trong `$download_cache`. Mã 2 của công cụ dựng Rust giữ ELF lệch pin trong thư mục build để phân tích. Chỉ chuyển wheel đã khớp pin vào staging runtime.
 
 ## Bằng chứng lần chuẩn bị M7
 

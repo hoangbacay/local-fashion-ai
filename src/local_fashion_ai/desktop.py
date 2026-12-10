@@ -4,7 +4,7 @@ import tkinter as tk
 from base64 import b64encode
 from math import ceil
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, font, messagebox, ttk
 
 from local_fashion_ai.backend import BackendError, Color, FashionOptions, Preset
 from local_fashion_ai.desktop_session import DesktopSession, Preview, Stroke
@@ -23,6 +23,7 @@ _ACTIVE = {JobStatus.PENDING, JobStatus.RUNNING}
 _MAX_STROKES = 64
 _MAX_POINTS = 256
 _MAX_MASK_POINTS = 4096
+_VIETNAMESE_GLYPHS = "Ảậểộỵ"
 
 _COPY = {
     "language": ("English", "Tiếng Việt"),
@@ -125,13 +126,14 @@ class DesktopApp:
     def _configure_theme(self) -> None:
         style = ttk.Style(self._root)
         style.theme_use("clam")
+        heading_family = self._configure_vietnamese_fonts()
         style.configure("TFrame", background=_BACKGROUND)
         style.configure("Card.TFrame", background=_CARD)
         style.configure("TLabel", background=_BACKGROUND, foreground=_TEXT)
-        style.configure("Title.TLabel", font=("Segoe UI", 22, "bold"))
+        style.configure("Title.TLabel", font=(heading_family, 22, "bold"))
         style.configure("Card.TLabel", background=_CARD, foreground=_TEXT)
         style.configure("Heading.TLabel", background=_CARD, foreground=_TEXT,
-                        font=("Segoe UI", 14, "bold"))
+                        font=(heading_family, 14, "bold"))
         style.configure("Status.TLabel", foreground=_MUTED)
         style.configure("TButton", background=_FIELD, foreground=_TEXT, padding=(10, 7))
         style.map("TButton", background=[("active", "#3a4d60")],
@@ -148,6 +150,26 @@ class DesktopApp:
         style.configure("TEntry", fieldbackground=_FIELD, foreground=_TEXT,
                         insertcolor=_TEXT, padding=4)
         style.configure("Horizontal.TScale", background=_FIELD, troughcolor=_CANVAS)
+
+    def _configure_vietnamese_fonts(self) -> str:
+        """Use the installed Unicode bitmap font when core X11 fonts lack Vietnamese."""
+        if self._root.tk.call("tk", "windowingsystem") != "x11":
+            return "Segoe UI"
+        default = font.nametofont("TkDefaultFont", root=self._root)
+        if all(default.measure(char) > 0 for char in _VIETNAMESE_GLYPHS):
+            return default.actual("family")
+        families = {family.casefold(): family for family in font.families(self._root)}
+        if "unifont" not in families:
+            return default.actual("family")
+        family = families["unifont"]
+        probe = font.Font(root=self._root, family=family, size=12)
+        if all(probe.measure(char) > 0 for char in _VIETNAMESE_GLYPHS):
+            for name in ("TkDefaultFont", "TkTextFont", "TkMenuFont", "TkHeadingFont",
+                         "TkCaptionFont", "TkSmallCaptionFont"):
+                font.nametofont(name, root=self._root).configure(family=family)
+            self._root.option_add("*TCombobox*Listbox.font", "TkTextFont")
+            return family
+        return default.actual("family")
 
     def _label(self, parent: ttk.Frame, key: str, *, style: str = "Card.TLabel") -> ttk.Label:
         label = ttk.Label(parent, style=style)
