@@ -2,6 +2,8 @@
 
 **LOCAL DEPLOYMENT APPROVAL GATE.** Diffusers là engine chính cho ảnh tĩnh. Cloud CPU đã đạt M1B và RC kỹ thuật. Cấu hình đích là Windows 11 x64, GTX 1660 SUPER Turing, compute capability 7.5, VRAM 6 GiB và RAM từ 64 GiB. Windows/GPU đích chưa chạy. [Hồ sơ chuẩn bị M7](M7_PREPARATION.md) · [Danh mục artifact](../security/windows-m7.candidate.json)
 
+Build Windows M7 vẫn HOLD. Trước khi chuẩn bị cài trên PC, cần xác minh runner, dựng và kiểm tra sáu wheel thay thế, rồi chạy tích hợp CPU khi đã có cách cung cấp artifact an toàn và chứng minh cách ly. Quyền chạy CI và phê duyệt thao tác trên PC là hai bước riêng. [Hồ sơ Security Gate](M7_WINDOWS_SOURCE_BUILD.md)
+
 ## Trình tự triển khai sau khi giải quyết Security Gate
 
 1. **Duyệt preflight chỉ đọc trên PC.** Chủ sở hữu chọn thư mục dự án mới trên ổ NTFS cục bộ và phiên bản checkout đã duyệt. Dùng tài khoản thường để đọc Windows edition/build, cấu hình hiện hành của Defender/Firewall, dung lượng, RAM và GPU. Đọc `nvidia-smi` để ghi model, VRAM và driver đang có. Ghi phiên bản/hash/trust của CPython, Tcl/Tk, VC/UCRT và driver đang dùng. Đường dẫn tệp hoặc thư mục reparse, UNC, tiến trình elevated hoặc tình trạng bảo vệ UNKNOWN giữ cổng đóng.

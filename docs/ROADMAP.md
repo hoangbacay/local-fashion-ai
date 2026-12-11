@@ -10,8 +10,8 @@
 | M3 | V0.4.0 | Tkinter/ttk dark mode, ảnh local, mask, settings, before/after và export. Kiểm thử headless cho logic; GUI Windows xác minh riêng. |
 | M4 | V0.5.0 | Safety/privacy controls, giới hạn tài nguyên, regression, dependency audit, static analysis và secret scan có báo cáo. |
 | M5 | V0.6.0 | Windows CI GitHub-hosted và script quyền thường. Test đường dẫn, startup, profile và phục hồi lỗi. |
-| M6 | V0.9.0-rc.1 | Cloud RC kỹ thuật với Diffusers, lock và quy trình tái lập. Duyệt giấy phép mã nguồn theo đặc tả. |
-| M7 · Chuẩn bị | V0.9.x | Danh mục bản Windows, isolation, benchmark, runbook offline và rollback. Dừng tại LOCAL DEPLOYMENT APPROVAL GATE. |
+| M6 | V0.9.0-rc.1 | Cloud RC v2 với Diffusers. Đã kiểm chứng dựng lại từ cache dự án trống trên image Codex Cloud phù hợp. Giấy phép mã nguồn chờ chủ sở hữu xác nhận. |
+| M7 · Chuẩn bị | V0.9.x | Danh mục bản Windows, isolation, benchmark, runbook offline và rollback. Build và tích hợp Windows chờ runner đạt Security Gate. Triển khai dừng tại LOCAL DEPLOYMENT APPROVAL GATE. |
 | M7 · Triển khai | V0.9.x | Sau phê duyệt local, kiểm tra artifact Windows đã đạt, worker/egress, inference và peak VRAM trên GTX 1660 SUPER, chất lượng và regression. |
 | M8 | V1.0.0 | Đạt tiêu chí cloud và local, hoàn tất rà soát bảo mật/giấy phép, chuẩn bị release để chủ sở hữu duyệt. |
 

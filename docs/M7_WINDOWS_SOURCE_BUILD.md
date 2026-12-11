@@ -12,6 +12,8 @@ Hai image Windows Server 2025 mới nhất được công bố ngày 2026-12-08,
 
 Đã kiểm tra lại trên Cloud 14 archive nguồn, năm wheel chỉ lấy metadata, 719 crate và cây hf-hub đã ghim. Gói CMake khớp bảng SHA-256 ký bởi khóa Kitware công bố, và Ninja khớp digest asset của nhà phát hành. Image tham chiếu `20261207.357.1` có Python 3.14.10. Preflight dùng bộ cài CPython 3.14.11 đã ghim trong runner khi cache thiếu và yêu cầu chữ ký Authenticode hợp lệ trước khi chạy. [Khóa công cụ build](../security/windows-m7.build-tools.json)
 
+Ngày 2026-12-11, GitHub chưa công bố image Windows x64 mới hơn. Bản tin MSRC cập nhật lúc 01:26:56 giữ nguyên bản vá cho CVE-2026-122215, CVE-2026-139925 và CVE-2026-144362. Bản tin bổ sung CVE-2026-105519 (IIS) và CVE-2026-145712 (DFS) có mục dành cho Windows Server 2025 và 2022. Khi xét image mới, đối chiếu bản vá và mức độ áp dụng với vai trò, thành phần thực tế trên runner. Security Gate vẫn HOLD và cả hai lượt CI còn nguyên. [Image GitHub](https://github.com/actions/runner-images/releases) · [MSRC tháng 12](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec)
+
 ## Chọn phương án
 
 - Hai bản pydantic phải khớp theo pin `pydantic-core==2.50.5`. Transformers 5.25.0 yêu cầu `tokenizers>=0.23.1,<0.24.0` và `kernels>=0.19.1,<0.20`. HF Hub 2.5.0 yêu cầu hf-xet trên AMD64 ngay cả khi app tắt chức năng tải. Giữ phiên bản hiện tại và áp dụng các Cargo.lock đã vá. Wheel Rust Windows upstream vẫn HOLD. [Các bản PyPI](https://pypi.org/project/tokenizers/#history) · [Đồ thị Rust Windows dự kiến](../security/windows-m7.rust-projection.cdx.json)

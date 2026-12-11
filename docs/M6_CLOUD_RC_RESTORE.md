@@ -16,7 +16,7 @@ bash scripts/cloud/check_rc_v2.sh
 bash scripts/cloud/run_rc_v2.sh smoke
 ```
 
-Từ terminal của desktop Cloud, dùng `bash scripts/cloud/run_rc_v2.sh desktop`. Launcher Cloud v2 đặt deadline worker 300 giây để có dư địa cho CPU giới hạn. Vẫn có thể chạy lại một preset cụ thể với `benchmark --preset SPORT --output <thư-mục-mới>`. Setup băm lại archive trong staging nếu có. Một workspace sạch tải artifact công bố và dựng năm wheel Rust từ cache nội dung đã khóa. Đường dẫn tuyệt đối `/workspace/scratch/lfa-rc-bootstrap` dành cho bản build v2 và cần trống khi dựng từ đầu. Nếu đã có build cũ, giữ nó ở thư mục khác trước khi thử lại. Prefix được đánh dấu sau khi lắp thành công. Các lần khởi động worker dùng bộ lọc socket và Safety Checker trong source đã ghim.
+Từ terminal của desktop Cloud, dùng `bash scripts/cloud/run_rc_v2.sh desktop`. Launcher Cloud v2 đặt deadline worker 300 giây để có dư địa cho CPU giới hạn. Vẫn có thể chạy lại một preset cụ thể với `benchmark --preset SPORT --output <thư-mục-mới>`. Setup băm lại archive trong staging nếu có và đánh dấu prefix sau khi lắp thành công. Khi cần dựng Rust bên cạnh bản build cũ, dùng vùng riêng ở phần dưới để giữ nguyên đường dẫn mặc định. Các lần khởi động worker dùng bộ lọc socket và Safety Checker trong source đã ghim.
 
 Các đường dẫn mặc định nằm dưới `/workspace/scratch`. `lfa-rc-review-stage` chứa archive, model và cấu hình đã ghim. `lfa-rc-review-prefix` chứa runtime đã lắp. `local-fashion-ai-rc-v2/download-cache` là cache đầu vào dựng Rust. `local-fashion-ai-dev` chứa Ruff, Pillow và font X11. Install script tái sử dụng wheel Pillow và cache tải của môi trường phát triển sau khi băm lại. Pip chỉ lấy wheel theo lock cục bộ trong tiến trình chặn mạng.
 
@@ -102,4 +102,4 @@ run_build_tool scripts/cloud/repack_rc_rust.py "$cargo_build_root" "$metadata_wh
 
 ## Bằng chứng lần chuẩn bị M7
 
-Đã lắp offline prefix và wheel layer mới từ bản export sạch của source RC cùng các archive local khớp pin. Pillow build lại từ sdist vào đường dẫn mới và đúng SHA-256. Cả năm extension Rust build offline với Cargo target trống, source và vendor cache đã ghim. Cả ELF và wheel tạo lại đều khớp SHA-256. Prefix tái lập cho 83 PASS và 1 SKIP dành riêng cho Windows. Ca mannequin áo khoác cho đúng SHA-256 của RC. Khả năng tải lại toàn bộ archive từ các nhà cung cấp khi staging rỗng vẫn chưa được kiểm tra. [Hồ sơ chuẩn bị M7](M7_PREPARATION.md)
+Đợt chuẩn bị M7 dùng các archive local khớp pin để lắp offline prefix và wheel layer mới. Pillow build lại từ sdist vào đường dẫn mới và đúng SHA-256. Cả năm extension Rust build offline với Cargo target trống, source và vendor cache đã ghim. Cả ELF và wheel tạo lại đều khớp SHA-256. Prefix tái lập cho 83 PASS và 1 SKIP dành riêng cho Windows. Ca mannequin áo khoác cho đúng SHA-256 của RC. Đợt kiểm chứng ngày 2026-12-10 ở trên bổ sung bằng chứng tải lại đầu vào từ cache dự án trống. [Hồ sơ chuẩn bị M7](M7_PREPARATION.md)
